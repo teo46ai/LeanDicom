@@ -107,6 +107,8 @@ impl PixelFormat {
                 ColorSource::Rgb => Photometric::Rgb,
                 ColorSource::YbrFull => Photometric::YbrFull,
                 ColorSource::YbrFull422 => Photometric::YbrFull422,
+                ColorSource::YbrRct => Photometric::YbrRct,
+                ColorSource::YbrIct => Photometric::YbrIct,
             },
             color: Some(layout),
         })

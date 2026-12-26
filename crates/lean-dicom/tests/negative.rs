@@ -352,8 +352,10 @@ fn compressed_and_unsupported_transfer_syntaxes() {
     for (uid, ts) in [
         ("1.2.840.10008.1.2.4.57", TransferSyntax::JpegLossless),
         ("1.2.840.10008.1.2.4.70", TransferSyntax::JpegLosslessSv1),
-        ("1.2.840.10008.1.2.4.80", TransferSyntax::JpegLs),
-        ("1.2.840.10008.1.2.4.90", TransferSyntax::Jpeg2000),
+        ("1.2.840.10008.1.2.4.80", TransferSyntax::JpegLsLossless),
+        ("1.2.840.10008.1.2.4.81", TransferSyntax::JpegLsNear),
+        ("1.2.840.10008.1.2.4.90", TransferSyntax::Jpeg2000Lossless),
+        ("1.2.840.10008.1.2.4.91", TransferSyntax::Jpeg2000),
     ] {
         let mut s = Synth::ct();
         s.transfer_syntax(uid).pixel_encapsulated(vec![9; 8]);
@@ -369,6 +371,23 @@ fn compressed_and_unsupported_transfer_syntaxes() {
             assert_eq!(
                 decode_err(&s.build()),
                 DicomError::InvalidJpegLossless("soi")
+            );
+            continue;
+        }
+        // The same for the codecs of `tests/codestream.rs`.
+        let marker = match ts {
+            TransferSyntax::JpegLsLossless | TransferSyntax::JpegLsNear => {
+                cfg!(feature = "jpeg-ls").then_some("soi")
+            }
+            TransferSyntax::Jpeg2000Lossless | TransferSyntax::Jpeg2000 => {
+                cfg!(feature = "jpeg-2000").then_some("soc")
+            }
+            _ => None,
+        };
+        if let Some(reason) = marker {
+            assert_eq!(
+                decode_err(&s.build()),
+                DicomError::InvalidCodestream(reason)
             );
             continue;
         }

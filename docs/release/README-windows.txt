@@ -17,16 +17,27 @@ The full text is in DISCLAIMER.md.
 
 RUNNING
 
-LeanDicom.exe is a single file. It needs no installation and runs without
-the other files of this folder. Drop a DICOM folder on the window or choose
+Unpack the whole ZIP into a folder of your own, for example in Documents, and
+start LeanDicom.exe. It needs no installation and no administrator rights.
+Keep vcruntime140.dll next to the program. Drop a DICOM folder on the window or choose
 one with "Open Folder".
 
 Requirements
   - Windows 10 or Windows 11, 64 bit
   - A graphics adapter with Direct3D 12 or Vulkan
 
-The program works locally and offline. It opens no network connection and
-does not look for updates.
+The program is not signed with a Windows code signing certificate, so Windows
+may show a warning at the first start. Compare the checksum of the ZIP with
+SHA256SUMS.txt on the release page before you decide to run it.
+
+
+UPDATES
+
+The program works locally and offline. "Check for Updates" in Settings, About
+asks GitHub for a newer version; GitHub then sees your IP address, nothing
+about you or your studies is sent. A daily check can be switched on there; it
+is off by default. A new version is installed only after you confirm it and
+only if its signature is valid. If it does not start, the old one is put back.
 
 Settings are kept in  %LOCALAPPDATA%\LeanDicom-RS
 (the folder name of earlier versions; existing profiles are read as they are).
@@ -43,6 +54,8 @@ text burned into the image. Check a file before you pass it on.
 FILES IN THIS FOLDER
 
   LeanDicom.exe                the program
+  vcruntime140.dll             Microsoft Visual C++ runtime, unmodified
+  MICROSOFT-RUNTIME.txt        terms of that file
   LICENSE                      Apache License 2.0, the license of LeanDicom
   NOTICE                       attribution notice of LeanDicom
   DISCLAIMER.md                intended use

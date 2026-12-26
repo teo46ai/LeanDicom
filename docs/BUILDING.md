@@ -26,7 +26,10 @@ The program is `target\release\lean-viewer.exe`. It is a single file and needs n
 ### Decoder features
 
 `jpeg-color` is on by default: three-component JPEG Baseline for ultrasound and secondary capture. A
-build without it: `--no-default-features --features projection`. Two more decoders are experimental
+build without it: `--no-default-features --features projection`. `jpeg-ls` and `jpeg-2000` are on by
+default too, and each can be left out. The program of a Windows release is built with the same
+default features; it differs from your own build only in neutral folder names and in carrying the
+Visual C++ runtime file. Two more decoders are experimental
 and off by default; they add monochrome files and change nothing for color:
 
 ```
@@ -37,6 +40,8 @@ cargo build --release --locked -p lean-viewer --features jpeg-lossless,jpeg-base
 | Feature | Adds |
 |---|---|
 | `jpeg-color` (default) | JPEG Baseline (`1.2.840.10008.1.2.4.50`), lossy, 8-bit color, single pictures and clips, 2D only |
+| `jpeg-ls` (default) | JPEG-LS Lossless (`1.2.840.10008.1.2.4.80`) and Near-Lossless (`1.2.840.10008.1.2.4.81`, 2D only) |
+| `jpeg-2000` (default) | JPEG 2000 Part 1, lossless only (`1.2.840.10008.1.2.4.90`) and general (`1.2.840.10008.1.2.4.91`, 2D only) |
 | `jpeg-lossless` | JPEG Lossless, Process 14 (`1.2.840.10008.1.2.4.57`) and SV1 (`1.2.840.10008.1.2.4.70`) |
 | `jpeg-baseline` | JPEG Baseline (`1.2.840.10008.1.2.4.50`), lossy, 8-bit monochrome, 2D only |
 

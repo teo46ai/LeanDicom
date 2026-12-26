@@ -96,7 +96,8 @@ impl DicomMetadata {
                                     && d.bits_stored == 8
                                     && d.pixel_representation == 0
                             }
-                            None => false,
+                            Some(c) if c.codestream() => p.length.is_none(),
+                            _ => false,
                         }
                 })
                 && PixelFormat::from_descriptor(&d, limits).is_ok()

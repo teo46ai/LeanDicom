@@ -65,11 +65,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # `jpeg-color` is a default feature: every job has it. The last entry is the build without it.
+        # `jpeg-color`, `jpeg-ls` and `jpeg-2000` are default features: every job of the list has them.
+        # The entries below are builds without all or some of them, and the test mode of the updater.
         features: ["lean-viewer/jpeg-lossless", "lean-viewer/jpeg-baseline", "lean-viewer/jpeg-lossless,lean-viewer/jpeg-baseline"]
         include:
           - features: "lean-viewer/projection"
             defaults: "--no-default-features"
+          - features: "lean-viewer/projection,lean-viewer/jpeg-ls,lean-viewer/jpeg-baseline"
+            defaults: "--no-default-features"
+          - features: "lean-viewer/update-test"
+            defaults: ""
     env:
       FEATURES: ${{ matrix.features }}
       DEFAULTS: ${{ matrix.defaults }}

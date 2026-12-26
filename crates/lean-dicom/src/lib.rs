@@ -8,6 +8,8 @@
 
 pub mod backend;
 pub mod calibration;
+#[cfg(any(feature = "jpeg-ls", feature = "jpeg-2000"))]
+mod codestream;
 pub mod color;
 #[cfg(any(feature = "jpeg-lossless", feature = "jpeg-baseline"))]
 mod encapsulated;

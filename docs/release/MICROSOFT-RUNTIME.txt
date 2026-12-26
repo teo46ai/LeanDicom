@@ -1,0 +1,17 @@
+vcruntime140.dll
+
+This file is the Microsoft Visual C++ runtime, copyright Microsoft Corporation. It is not part of
+LeanDicom and is not covered by the Apache License 2.0. It is included unmodified, with Microsoft's
+digital signature, as "Distributable Code" of Microsoft Visual Studio, so that LeanDicom starts on a
+Windows without a separately installed runtime.
+
+You may use it only together with LeanDicom. You may not modify, reverse engineer, decompile or
+disassemble it, except and only as far as the law allows this in spite of this limitation, nor remove
+or change Microsoft's notices in it. It is provided "as is", without any warranty by Microsoft. If you
+pass LeanDicom on with this file, the same terms go with it.
+
+List of distributable files:
+https://learn.microsoft.com/visualstudio/releases/2026/redistribution
+
+If the Microsoft Visual C++ Redistributable (x64, version 14.51 or later) is installed, you can
+delete the file; LeanDicom then uses the installed one.

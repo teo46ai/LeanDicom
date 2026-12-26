@@ -1,0 +1,9 @@
+lean-dicom-update 1
+product LeanDicom
+version 0.1.10
+target windows-x86_64
+package LeanDicom-v0.1.10-windows-x86_64.zip
+size 321
+sha256 4a70fe9aa6436e02c2dea340fbd1e352e4ef2d8ce6ca52ad25d4b95471fc8bf2
+file 5 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824 LeanDicom.exe
+file 3 ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad LICENSE

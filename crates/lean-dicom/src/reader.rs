@@ -14,7 +14,7 @@ use std::rc::Rc;
 use crate::backend::{Backend, DicomRs};
 use crate::color::{Carrier, ColorSource};
 use crate::error::{DicomError, InvalidReason, LimitKind, PixelFormatIssue, Result, RleDefect};
-use crate::frames;
+use crate::frames::{self, Start};
 use crate::limits::ReadLimits;
 use crate::metadata::{DicomMetadata, FileInfo, build};
 use crate::pixel::{DecodedFrame, PixelBuffer, PixelFormat, stored_value};
@@ -289,6 +289,12 @@ impl<B: Backend> DicomReader<B> {
         if px.tag != PIXEL_DATA {
             return Err(DicomError::UnsupportedMultiframeProfile("piksel-etiketi"));
         }
+        #[cfg(any(feature = "jpeg-ls", feature = "jpeg-2000"))]
+        if let Some(codec) = meta.file.transfer_syntax.pixel_codec()
+            && codec.codestream()
+        {
+            return self.decode_stream(source, len, meta, (codec, frame), control);
+        }
         let Some(declared) = px.length else {
             return Err(DicomError::UnsupportedMultiframeProfile(
                 "sikistirilmis-cok-kare",
@@ -382,6 +388,10 @@ impl<B: Backend> DicomReader<B> {
             return issue(PixelFormatIssue::DoubleFloatPixelData);
         }
         debug_assert_eq!(px.tag, PIXEL_DATA);
+        #[cfg(any(feature = "jpeg-ls", feature = "jpeg-2000"))]
+        if codec.codestream() {
+            return self.decode_stream(source, len, meta, (codec, 0), control);
+        }
         if codec == PixelCodec::Rle {
             if px.length.is_some() {
                 return Err(DicomError::InvalidRle(RleDefect::NotEncapsulated));
@@ -517,6 +527,44 @@ impl<B: Backend> DicomReader<B> {
 }
 
 impl<B: Backend> DicomReader<B> {
+    /// A gray JPEG-LS or JPEG 2000 frame of a single image or a clip.
+    #[cfg(any(feature = "jpeg-ls", feature = "jpeg-2000"))]
+    fn decode_stream<R: Read + Seek>(
+        &self,
+        mut source: R,
+        len: u64,
+        meta: &DicomMetadata,
+        (codec, frame): (PixelCodec, u32),
+        control: &DecodeControl<'_>,
+    ) -> Result<(DecodedFrame, u64)> {
+        use crate::codestream as stream;
+        let no_pixels = DicomError::UnsupportedPixelFormat(PixelFormatIssue::NoPixelData);
+        let (Some(desc), Some(px)) = (meta.image, meta.file.pixel_data) else {
+            return Err(no_pixels);
+        };
+        if px.length.is_some() {
+            return Err(stream::bad("kapsullenmemis"));
+        }
+        let format = PixelFormat::from_descriptor(&desc, &self.limits)?;
+        ReadLimits::check(
+            LimitKind::DecodedPixelBytes,
+            format.frame_bytes()?,
+            self.limits.max_decoded_pixel_bytes,
+        )?;
+        let kind = stream::start(codec);
+        let frames = desc.number_of_frames;
+        let index = frames::index(&mut source, &px, len, frames, kind, control, stream::bad)?;
+        let (pixels, read) = stream::decode_gray(
+            &mut source,
+            (&index, frame),
+            codec,
+            &format,
+            &self.limits,
+            control,
+        )?;
+        Ok((DecodedFrame { format, pixels }, read))
+    }
+
     /// 8-bit color frame. Only the bytes of the target frame are read (for encapsulated Pixel Data
     /// also the Item headers, once per `FrameIndexStore`); YBR becomes RGB in ONE place only,
     /// `color::ybr_full_to_rgb`. The second value is the number of pixel bytes read.
@@ -554,7 +602,8 @@ impl<B: Backend> DicomReader<B> {
         let carrier = meta.color_carrier()?;
         if carrier == Carrier::Rle {
             let bad = crate::rle::index_defect;
-            let index = frames::index(&mut source, &px, len, frames, false, control, bad)?;
+            let index =
+                frames::index(&mut source, &px, len, frames, Start::Fragment, control, bad)?;
             let at = frames::single(&index, frame, bad)?;
             let mut rgb = crate::rle::decode_color(
                 &mut source,
@@ -572,13 +621,37 @@ impl<B: Backend> DicomReader<B> {
         #[cfg(feature = "jpeg-color")]
         if carrier == Carrier::Jpeg {
             use crate::jpeg_color as jpeg;
-            let index = frames::index(&mut source, &px, len, frames, true, control, jpeg::bad)?;
+            let index = frames::index(
+                &mut source,
+                &px,
+                len,
+                frames,
+                Start::Soi,
+                control,
+                jpeg::bad,
+            )?;
             let (rgb, read) = jpeg::decode(
                 &mut source,
                 &index,
                 frame,
                 (desc.columns, desc.rows),
                 layout,
+                &self.limits,
+                control,
+            )?;
+            let pixels = PixelBuffer::Rgb8(rgb);
+            return Ok((DecodedFrame { format, pixels }, read));
+        }
+        #[cfg(any(feature = "jpeg-ls", feature = "jpeg-2000"))]
+        if let Carrier::Stream(codec) = carrier {
+            use crate::codestream as stream;
+            let kind = stream::start(codec);
+            let index = frames::index(&mut source, &px, len, frames, kind, control, stream::bad)?;
+            let (rgb, read) = stream::decode_color(
+                &mut source,
+                (&index, frame),
+                codec,
+                ((format.columns(), format.rows()), layout.source),
                 &self.limits,
                 control,
             )?;

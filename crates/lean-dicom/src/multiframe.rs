@@ -73,6 +73,8 @@ impl DicomMetadata {
         match self.file.transfer_syntax.pixel_codec() {
             Some(PixelCodec::Native)
                 if self.file.pixel_data.is_some_and(|p| p.length.is_some()) => {}
+            Some(c)
+                if c.codestream() && self.file.pixel_data.is_some_and(|p| p.length.is_none()) => {}
             _ => return Err("sikistirilmis-cok-kare"),
         }
         if d.samples_per_pixel != 1 {

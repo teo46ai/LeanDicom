@@ -26,8 +26,10 @@ program you build yourself; both are experimental.
 | JPEG Extended, `…1.2.4.51` | no | no | no | – |
 | JPEG Lossless Process 14, `…1.2.4.57` | no | single frame, monochrome | no | S |
 | JPEG Lossless SV1, `…1.2.4.70` | no | single frame, monochrome | no | S |
-| JPEG-LS, `…1.2.4.80` and `.81` | no | no | no | – |
-| JPEG 2000, `…1.2.4.90` and `.91` | no | no | no | – |
+| JPEG-LS Lossless, `…1.2.4.80` | monochrome 8 to 16 bit and 8-bit color, single frame and clips (`jpeg-ls`, on by default) | same | same | S |
+| JPEG-LS Near-Lossless, `…1.2.4.81` | the same, unsigned only, lossy, 2D only | same | same | S |
+| JPEG 2000 Lossless Only, `…1.2.4.90` | monochrome 8 to 16 bit and 8-bit color, single frame and clips (`jpeg-2000`, on by default) | same | same | S |
+| JPEG 2000, `…1.2.4.91` | the same, possibly lossy, 2D only | same | same | S |
 | HTJ2K, MPEG, H.264, H.265 and others | no | no | no | – |
 | Explicit VR Big Endian, Deflated | no, the header is refused too | no | no | – |
 

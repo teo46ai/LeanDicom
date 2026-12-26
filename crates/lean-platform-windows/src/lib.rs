@@ -21,6 +21,8 @@
 pub mod path_text;
 #[cfg(all(windows, feature = "shell"))]
 pub mod shell;
+#[cfg(all(windows, feature = "update"))]
+pub mod update;
 
 use lean_resources::{MemoryProvider, MemorySnapshot, ProviderError};
 

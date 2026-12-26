@@ -50,6 +50,7 @@ mod clips;
 mod daily;
 mod saves;
 mod sheets;
+mod streams;
 mod studies;
 mod tissue;
 

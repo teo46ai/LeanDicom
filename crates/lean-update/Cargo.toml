@@ -1,0 +1,14 @@
+[package]
+name = "lean-update"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+lean-platform-windows = { path = "../lean-platform-windows", features = ["update"] }
+
+[features]
+# For tests of the whole way on one computer: a server on 127.0.0.1 and the public test key are
+# accepted. Never on in a published build; `tools/release.py verify` looks for it.
+local-test = ["lean-platform-windows/local-http"]

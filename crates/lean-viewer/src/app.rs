@@ -119,6 +119,8 @@ pub struct Options {
     /// Compressed color checks (`--codec-smoke`, `--codec-bench`).
     pub codec: bool,
     pub codec_bench: bool,
+    /// Synthetic folder of `--stream-smoke`, `--stream-bench` and `--stream-volume`.
+    pub stream: Option<PathBuf>,
     /// Budget of the window's GPU pixel cache in MiB (default 192; `--gpu-budget` for testing).
     /// `None`: chosen by the adapter ([`auto_budget`]).
     pub gpu_budget_mib: Option<u64>,
@@ -215,11 +217,16 @@ pub struct Options {
     pub first_notice: bool,
     /// 12H.2 diagnostics: the times of the start and the window counters, written once at exit.
     pub window_report: Option<PathBuf>,
+    /// First start of a new version: the token the installing process waits for.
+    pub after_update: Option<String>,
+    /// The previous version after an update that did not start.
+    pub update_failed: bool,
 }
 
 pub type FrameResult = Result<Output, (Request, String)>;
 
 pub enum Ev {
+    Update(Box<crate::update::Event>),
     Roi(Box<roi_job::Done>),
     Font(Result<Vec<u8>, String>),
     Gpu(InitEvent),
@@ -290,7 +297,7 @@ pub struct Shown {
     pub spacing_assumed: bool,
     /// The presented frame comes from a lossy `.50` source; the info area shows "Lossy JPEG ·
     /// Experimental".
-    pub lossy: bool,
+    pub lossy: Option<lean_dicom::PixelCodec>,
     /// The file of the presented frame declares a lossy compression history (0028,2110 = 01).
     pub lossy_recorded: bool,
     pub right: Option<char>,
@@ -348,6 +355,8 @@ pub enum Dialog {
     /// One study of the patient (`Part::id`).
     ClosePart(u64),
     CloseApp,
+    /// The check for a new version and its installation.
+    Update,
     Settings,
     /// DICOM information (the text snapshot `info_text`).
     Info,
@@ -384,6 +393,7 @@ struct SharpBefore {
 /// Commands issued by the interface.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Act {
+    Update(crate::update::Step),
     /// The series panel width was released (the drag ended, or a double-click).
     SeriesWidth(u16),
     Undo,
@@ -573,7 +583,8 @@ pub struct Times {
 
 pub struct App {
     pub options: Options,
-    proxy: EventLoopProxy<Ev>,
+    pub(crate) proxy: EventLoopProxy<Ev>,
+    pub updates: crate::update::Updates,
     pub start: Instant,
     pub window: Option<Arc<Window>>,
     pub ctx: egui::Context,
@@ -884,6 +895,7 @@ impl App {
             .prefs_dir
             .clone()
             .map_or_else(crate::prefs::Store::memory, crate::prefs::Store::open);
+        let updates = crate::update::Updates::new(options.prefs_dir.as_deref());
         let usage_due = options.first_notice && crate::usage::due(options.prefs_dir.as_deref());
         let memory_limit = options
             .memory_mib
@@ -981,10 +993,16 @@ impl App {
             check.color_bench = options.color_bench;
             check.codec = options.codec;
             check.codec_bench = options.codec_bench;
+            check.stream = options.stream.clone();
             check
         });
         let mpr_check = if options.mpr_smoke.is_some() && options.tabs_smoke {
             Some(crate::mpr::check::MprCheck::tabs(options.mpr_shots.clone()))
+        } else if let (Some(_), Some(dir)) = (&options.mpr_smoke, &options.stream) {
+            Some(crate::mpr::check::MprCheck::streams(
+                options.mpr_shots.clone(),
+                dir.clone(),
+            ))
         } else if options.mpr_smoke.is_some() && options.save_smoke {
             Some(crate::mpr::check::MprCheck::saves(
                 options.mpr_shots.clone(),
@@ -1252,6 +1270,7 @@ impl App {
             place: None,
             place_dirty: false,
             under: None,
+            updates,
             picks: Vec::new(),
             pick_from: None,
             series_view: 0,
@@ -3612,6 +3631,7 @@ impl App {
                 self.cine.set_fps(fps);
                 self.status = format!("Cine target: {} fps", self.cine.fps());
             }
+            Act::Update(step) => self.update_step(step),
             Act::Settings => self.open_settings(),
             Act::SettingsAt(cat) => {
                 self.open_settings();
@@ -4656,6 +4676,7 @@ impl App {
                 }
                 self.dialog = match self.dialog {
                     Some(Dialog::CloseApp) => self.under.take(),
+                    Some(Dialog::Update) => self.updates.back.take(),
                     _ => None,
                 };
             }
@@ -6242,6 +6263,7 @@ impl ApplicationHandler<Ev> for App {
 
     fn user_event(&mut self, el: &ActiveEventLoop, event: Ev) {
         match event {
+            Ev::Update(e) => self.update_event(*e),
             Ev::Mpr => self.mpr_poll(),
             Ev::Slab => self.slab_poll(),
             Ev::Cinematic => self.cinematic_poll(),
@@ -6547,6 +6569,7 @@ impl ApplicationHandler<Ev> for App {
         self.cinematic_service(el);
         self.vessel_service(el);
         self.endo_service(el);
+        self.update_service();
         let saving = self.save_service();
         if !self.dropped.is_empty() {
             // All folders and files of one drop go into a single combined scan; open tabs are not

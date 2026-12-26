@@ -401,6 +401,29 @@ impl GridCheck {
                     self.overlay_checks(app, "Compact 3×3");
                     let saved = app.prefs.saved.clone();
                     app.apply_prefs(&saved);
+                    // The update dialog with an invented version; nothing is asked or loaded.
+                    app.updates.state = crate::update::State::Offered(lean_update::Offer {
+                        version: lean_update::Version(99, 0, 0),
+                        size: 9_800_000,
+                        news: "Example text of a release.\n- First change\n- Second change".into(),
+                        installable: true,
+                    });
+                    app.dialog = Some(crate::app::Dialog::Update);
+                    app.redraw();
+                    self.next();
+                }
+            }
+            20 => {
+                if self.rest(500) {
+                    self.wait();
+                    self.next();
+                }
+            }
+            21 => {
+                if self.rest(300) {
+                    self.shot(app, "11_guncelleme_1366x768");
+                    app.act(Act::Update(crate::update::Step::Later));
+                    self.check("Later closes the update dialog", app.dialog.is_none());
                     self.write_report(app);
                     self.finish(app);
                 }

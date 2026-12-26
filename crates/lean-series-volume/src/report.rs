@@ -47,6 +47,8 @@ pub const INCONSISTENT_CLASS: &str = "catalog class is not regular";
 pub const INCONSISTENT_GEOMETRY: &str = "catalog geometry differs";
 pub const INCONSISTENT_SOURCE: &str = "no source record";
 pub const PIXELS_LOSSY_50: &str = "lossy JPEG (.50): volume/MPR/MIP/3D disabled in this version";
+pub const PIXELS_LOSSY: &str =
+    "lossy or possibly lossy (.81, .91): volume/MPR/MIP/3D disabled in this version";
 
 /// Classified rejection. In no case is there a silent correction, slice filling or unit guessing.
 #[derive(Debug, Clone, PartialEq)]
@@ -161,6 +163,7 @@ impl Rejection {
             (PIXELS_BITS, "pixels_bit_depth"),
             (PIXELS_TRANSFER_SYNTAX, "pixels_transfer_syntax"),
             (PIXELS_LOSSY_50, "pixels_lossy_jpeg_50"),
+            (PIXELS_LOSSY, "pixels_lossy"),
         ]
         .iter()
         .find(|(c, _)| c == w)
@@ -635,6 +638,10 @@ pub(crate) fn source_checks(
     // single frame is dropped).
     if sig.transfer_syntax == lean_dicom::TransferSyntax::JpegBaseline {
         return Err(Rejection::UnsupportedPixels(PIXELS_LOSSY_50));
+    }
+    // `.81` and `.91`: the same, also if the stream could be a lossless one.
+    if sig.transfer_syntax.lossy() {
+        return Err(Rejection::UnsupportedPixels(PIXELS_LOSSY));
     }
     if key.study.uid().is_none() {
         return Err(Rejection::MissingUid("study"));

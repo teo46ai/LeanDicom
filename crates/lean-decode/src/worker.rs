@@ -263,6 +263,8 @@ pub(crate) fn decode(
                     DicomError::UnsupportedJpegLossless(r) => DecodeError::Unsupported(r),
                     DicomError::InvalidJpegBaseline(r) => DecodeError::JpegBaseline(r),
                     DicomError::UnsupportedJpegBaseline(r) => DecodeError::Unsupported(r),
+                    DicomError::InvalidCodestream(r) => DecodeError::Codestream(r),
+                    DicomError::UnsupportedCodestream(r) => DecodeError::Unsupported(r),
                     DicomError::UnsupportedMultiframeProfile(r) => DecodeError::Unsupported(r),
                     DicomError::UnsupportedColorProfile(r) => DecodeError::Unsupported(r),
                     DicomError::InvalidDicom(InvalidReason::FileChanged)
@@ -308,7 +310,11 @@ pub(crate) fn decode(
             geometry: meta.geometry,
             identity,
             instance: crate::frame::next_instance(),
-            lossy: meta.file.transfer_syntax.lossy(),
+            lossy: meta
+                .file
+                .transfer_syntax
+                .pixel_codec()
+                .filter(|c| c.lossy()),
             lossy_recorded: meta.lossy_history == lean_dicom::LossyHistory::Lossy,
         }))
     })();
@@ -318,7 +324,8 @@ pub(crate) fn decode(
             e @ (DecodeError::Dicom(_)
             | DecodeError::Rle(_)
             | DecodeError::Jpeg(_)
-            | DecodeError::JpegBaseline(_)),
+            | DecodeError::JpegBaseline(_)
+            | DecodeError::Codestream(_)),
         ) => match stat_problem(&key.path, &key.revision) {
             Some(s @ DecodeError::Source(_)) => Err(s),
             _ => Err(e),

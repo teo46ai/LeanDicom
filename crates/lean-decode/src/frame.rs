@@ -134,7 +134,7 @@ pub struct DecodedFrame {
     pub(crate) instance: u64,
     /// The transfer syntax of the file this frame was decoded from was lossy (`.50`). The label is
     /// published on screen together with the frame; it is read from the file at decode time.
-    pub(crate) lossy: bool,
+    pub(crate) lossy: Option<lean_dicom::PixelCodec>,
     /// The file declares (0028,2110) = "01" (the method is unknown; Native included).
     pub(crate) lossy_recorded: bool,
 }
@@ -190,6 +190,10 @@ impl DecodedFrame {
     /// Decoded from a lossy compressed source (JPEG Baseline `.50`). `false` for other formats;
     /// this is not a "lossless" claim (the history of the source is unknown).
     pub fn lossy(&self) -> bool {
+        self.lossy.is_some()
+    }
+    /// The codec behind `lossy`; `.91` counts although its stream may be lossless.
+    pub fn lossy_codec(&self) -> Option<lean_dicom::PixelCodec> {
         self.lossy
     }
     /// The file declares a history of lossy compression (0028,2110 = 01). The method is unknown; if

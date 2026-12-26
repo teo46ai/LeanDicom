@@ -12,6 +12,8 @@ jpeg-lossless = ["lean-decode/jpeg-lossless", "lean-dicom/jpeg-lossless"]
 jpeg-baseline = ["lean-decode/jpeg-baseline", "lean-dicom/jpeg-baseline"]
 # Only passed on: a color series never becomes a volume.
 jpeg-color = ["lean-decode/jpeg-color", "lean-dicom/jpeg-color"]
+jpeg-ls = ["lean-decode/jpeg-ls", "lean-dicom/jpeg-ls"]
+jpeg-2000 = ["lean-decode/jpeg-2000", "lean-dicom/jpeg-2000"]
 
 [dependencies]
 lean-decode = { path = "../lean-decode" }

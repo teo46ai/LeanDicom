@@ -562,10 +562,8 @@ pub fn report(run: &Run, a: &Audit, d: &DecodeTally, vt: &VerifyTally) -> String
     );
     let _ = writeln!(
         w,
-        "Build: jpeg-lossless {}, jpeg-baseline {}, jpeg-color {}",
-        if classify::JPEG_LOSSLESS { "on" } else { "off" },
-        if classify::JPEG_BASELINE { "on" } else { "off" },
-        if classify::JPEG_COLOR { "on" } else { "off" }
+        "Build: {}",
+        classify::build_line(|on| if on { "on" } else { "off" })
     );
     if !run.partial.is_empty() {
         let _ = writeln!(
@@ -1152,10 +1150,8 @@ pub fn share(run: &Run, a: &Audit, d: &DecodeTally, vt: &VerifyTally) -> String 
     );
     let _ = writeln!(
         w,
-        "Build: jpeg-lossless {}, jpeg-baseline {}, jpeg-color {}",
-        u8::from(classify::JPEG_LOSSLESS),
-        u8::from(classify::JPEG_BASELINE),
-        u8::from(classify::JPEG_COLOR)
+        "Build: {}",
+        classify::build_line(|on| if on { "1" } else { "0" })
     );
     let instances = a.inventory.instances;
     let (files, objects) = share_totals(

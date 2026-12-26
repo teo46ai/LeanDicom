@@ -13,10 +13,14 @@ jpeg-lossless = ["dep:lean-jpeg-ll"]
 jpeg-baseline = ["dep:lean-jpeg-baseline"]
 # Three-component `.50` (US, SC). Independent of `jpeg-baseline`: gray `.50` stays off without it.
 jpeg-color = ["dep:lean-jpeg-baseline"]
+jpeg-ls = ["dep:lean-jpeg-ls"]
+jpeg-2000 = ["dep:lean-jpeg2000"]
 
 [dependencies]
 lean-jpeg-ll = { path = "../lean-jpeg-ll", optional = true }
 lean-jpeg-baseline = { path = "../lean-jpeg-baseline", optional = true }
+lean-jpeg-ls = { path = "../lean-jpeg-ls", optional = true }
+lean-jpeg2000 = { path = "../lean-jpeg2000", optional = true }
 lean-geometry = { path = "../lean-geometry" }
 dicom-object = { version = "=0.10.1", default-features = false }
 dicom-core = { version = "=0.10.1", default-features = false }

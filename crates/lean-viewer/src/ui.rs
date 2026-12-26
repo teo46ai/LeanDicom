@@ -4328,13 +4328,21 @@ fn dialog(app: &mut App, ctx: &egui::Context, acts: &mut Vec<Act>) {
     if kind == Dialog::Usage {
         return usage_dialog(ctx, acts);
     }
+    if kind == Dialog::Update {
+        return crate::update::dialog(app, ctx, acts);
+    }
     egui::Modal::new(Id::unique("confirm")).show(ctx, |ui| {
         ui.set_max_width(360.0);
         match kind {
             Dialog::ClosePatient | Dialog::ClosePart(_) | Dialog::CloseApp => {
                 confirm_dialog(app, kind, ui, acts)
             }
-            Dialog::Settings | Dialog::Info | Dialog::Export | Dialog::Manual | Dialog::Usage => {}
+            Dialog::Update
+            | Dialog::Settings
+            | Dialog::Info
+            | Dialog::Export
+            | Dialog::Manual
+            | Dialog::Usage => {}
         }
     });
 }
@@ -4736,12 +4744,16 @@ fn info_rows(ui: &mut Ui, text: &str) -> Vec<[egui::Rect; 2]> {
 /// declaration is "Lossy compression history" (the method is unknown). Without either there is no
 /// text: this is not a claim of losslessness.
 pub fn lossy_text(shown: &crate::app::Shown, compact: bool) -> Option<&'static str> {
+    use lean_dicom::PixelCodec as C;
     match (shown.lossy, shown.lossy_recorded, compact) {
-        (true, _, true) => Some("Lossy JPEG"),
-        (true, _, false) => Some("Lossy JPEG · Experimental"),
-        (false, true, true) => Some("Lossy history"),
-        (false, true, false) => Some("Lossy compression history"),
-        (false, false, _) => None,
+        (Some(C::JpegLsNear), ..) => Some("Lossy JPEG-LS"),
+        // The file does not say which of the two it is.
+        (Some(C::Jpeg2000), ..) => Some("JPEG 2000 · may be lossy"),
+        (Some(_), _, true) => Some("Lossy JPEG"),
+        (Some(_), _, false) => Some("Lossy JPEG · Experimental"),
+        (None, true, true) => Some("Lossy history"),
+        (None, true, false) => Some("Lossy compression history"),
+        (None, false, _) => None,
     }
 }
 

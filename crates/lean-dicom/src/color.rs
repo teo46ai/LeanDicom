@@ -62,6 +62,9 @@ pub enum ColorSource {
     Rgb,
     YbrFull,
     YbrFull422,
+    /// The component transformations of JPEG 2000; its decoder returns RGB.
+    YbrRct,
+    YbrIct,
 }
 
 /// A verified color layout.
@@ -88,6 +91,8 @@ impl ColorLayout {
             (ColorSource::YbrFull, false) => "YBR_FULL",
             (ColorSource::YbrFull, true) => "YBR_FULL planar",
             (ColorSource::YbrFull422, _) => "YBR_FULL_422",
+            (ColorSource::YbrRct, _) => "YBR_RCT",
+            (ColorSource::YbrIct, _) => "YBR_ICT",
         }
     }
 }
@@ -107,6 +112,8 @@ pub(crate) enum Carrier {
     Rle,
     #[cfg(feature = "jpeg-color")]
     Jpeg,
+    /// JPEG-LS or JPEG 2000.
+    Stream(PixelCodec),
 }
 
 /// SOP classes accepted in color: (UID, name).
@@ -196,6 +203,13 @@ impl DicomMetadata {
             TransferSyntax::JpegBaseline => Err(DicomError::InvalidJpegBaseline("kapsullenmemis")),
             _ => match ts.pixel_codec() {
                 Some(PixelCodec::Native) if !open => Ok(Carrier::Native),
+                Some(c) if c.codestream() => {
+                    if open {
+                        Ok(Carrier::Stream(c))
+                    } else {
+                        Err(DicomError::InvalidCodestream("kapsullenmemis"))
+                    }
+                }
                 None => Err(DicomError::UnsupportedTransferSyntax(ts)),
                 // JPEG Lossless, `.50` in a build with the gray feature only, undefined length.
                 _ => Err(unsupported("sikistirilmis-renk")),
@@ -217,7 +231,8 @@ impl DicomMetadata {
             Photometric::YbrPartial422 | Photometric::YbrPartial420 => {
                 return Err(unsupported("ybr-partial"));
             }
-            Photometric::YbrIct | Photometric::YbrRct => return Err(unsupported("ybr-ict-rct")),
+            Photometric::YbrRct => ColorSource::YbrRct,
+            Photometric::YbrIct => ColorSource::YbrIct,
             Photometric::PaletteColor => return Err(unsupported("palet")),
             Photometric::Monochrome1 | Photometric::Monochrome2 => {
                 return Err(DicomError::InvalidTagValue(SAMPLES));
@@ -241,6 +256,13 @@ impl DicomMetadata {
             Some(_) => {}
         }
         let carrier = self.color_carrier()?;
+        let j2k = matches!(
+            carrier,
+            Carrier::Stream(PixelCodec::Jpeg2000Lossless | PixelCodec::Jpeg2000)
+        );
+        if matches!(source, ColorSource::YbrRct | ColorSource::YbrIct) && !j2k {
+            return Err(unsupported("ybr-ict-rct"));
+        }
         match d.bits_allocated {
             8 => {}
             16 => return Err(unsupported("16-bit-renk")),
@@ -298,6 +320,15 @@ impl DicomMetadata {
                     return Err(unsupported("planar-profili"));
                 }
             }
+            // PS3.5 Tables 8.2.3-1 and 8.2.4-1. Planar Configuration says nothing here.
+            Carrier::Stream(c) => {
+                if source == ColorSource::YbrFull422 {
+                    return Err(unsupported("422-kod-akisi"));
+                }
+                if source == ColorSource::YbrIct && c == PixelCodec::Jpeg2000Lossless {
+                    return Err(unsupported("ict-kayipsiz-uid"));
+                }
+            }
             #[cfg(feature = "jpeg-color")]
             Carrier::Jpeg => {
                 if planar {
@@ -313,7 +344,10 @@ impl DicomMetadata {
             self.classic_timing(d.number_of_frames)
                 .map_err(unsupported)?;
         }
-        Ok(ColorLayout { source, planar })
+        Ok(ColorLayout {
+            source,
+            planar: planar && !matches!(carrier, Carrier::Stream(_)),
+        })
     }
 }
 
