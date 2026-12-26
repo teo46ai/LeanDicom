@@ -1,0 +1,95 @@
+[package]
+name = "lean-gpu"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[features]
+default = []
+# wgpu is built only with this feature; the default build and the CPU crates do not see the GPU stack.
+gpu = ["dep:wgpu"]
+
+projection = ["gpu", "dep:lean-volume"]
+# For one integration test only: it also decodes a `.70` file. Does not affect production code.
+jpeg-lossless = ["lean-dicom/jpeg-lossless", "lean-decode/jpeg-lossless", "lean-series-volume/jpeg-lossless"]
+
+[dependencies]
+lean-volume = { path = "../lean-volume", optional = true }
+lean-decode = { path = "../lean-decode" }
+lean-render = { path = "../lean-render" }
+lean-resources = { path = "../lean-resources" }
+# 30.x: egui-wgpu 0.38 asks for `wgpu ^30`. Only DX12 + Vulkan + WGSL input (the display shader).
+wgpu = { version = "30.0.2", default-features = false, features = ["std", "dx12", "vulkan", "wgsl"], optional = true }
+
+[dev-dependencies]
+lean-geometry = { path = "../lean-geometry" }
+lean-pixel = { path = "../.." }
+lean-dicom = { path = "../lean-dicom" }
+lean-index = { path = "../lean-index" }
+# The series → volume → Service test (tests only).
+lean-series-volume = { path = "../lean-series-volume" }
+
+[[example]]
+name = "gpu_probe"
+required-features = ["gpu"]
+
+[[example]]
+name = "gpu_bench"
+required-features = ["gpu"]
+
+[[example]]
+name = "gpu_window_bench"
+required-features = ["gpu"]
+
+[[example]]
+name = "compare_render"
+required-features = ["gpu"]
+
+[[example]]
+name = "bench_slab"
+required-features = ["projection"]
+
+[[example]]
+name = "bench_compare"
+required-features = ["projection"]
+
+[[test]]
+name = "integration_09d1"
+required-features = ["projection"]
+
+[[example]]
+name = "bench_service"
+required-features = ["projection"]
+
+[[example]]
+name = "bench_window"
+required-features = ["projection"]
+
+[[example]]
+name = "gpu_limits"
+required-features = ["projection"]
+
+[[example]]
+name = "submit_probe"
+required-features = ["projection"]
+
+[[example]]
+name = "bench_auto"
+required-features = ["projection"]
+
+[[example]]
+name = "mem_audit"
+required-features = ["projection"]
+
+[[test]]
+name = "dvr"
+required-features = ["projection"]
+
+[[test]]
+name = "ssd"
+required-features = ["projection"]
+
+[[test]]
+name = "cinematic"
+required-features = ["projection"]

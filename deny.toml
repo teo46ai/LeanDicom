@@ -1,0 +1,15 @@
+# A second, independent check beside `python tools/license_audit.py check`, which stays the enforced one.
+# Run in 13D with cargo-deny 0.22.3: `cargo deny check licenses bans sources advisories`, no error. The
+# tool is not needed to build and is not a dependency of the project.
+[graph]
+all-features = false
+
+[licenses]
+# Unlicense is deliberately absent: for "Unlicense OR MIT" the MIT branch is chosen.
+allow = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "Unicode-3.0", "CC0-1.0"]
+confidence-threshold = 0.93
+
+[licenses.private]
+# Only the workspace's own `publish = false` crates are skipped; no registry crate is.
+ignore = true
+registries = []

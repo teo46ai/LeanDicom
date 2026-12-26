@@ -1,0 +1,32 @@
+{
+ "comment": "Hand-written. Each entry: a locked package says it took code from another project and does not carry that project's notice. `python tools/fetch_license_texts.py extra` fetches the text at the named commit; `license_policy.json` makes it required.",
+ "notices": [
+  {
+   "id": "origin-chromium-accesskit",
+   "repo": "AccessKit/accesskit",
+   "commit": "f3026222559c7f5f46d8f25cb7404de68eb149f0",
+   "path": "LICENSE.chromium",
+   "packages": ["accesskit"],
+   "license": "BSD-3-Clause",
+   "reason": "accesskit src/lib.rs is derived from Chromium's accessibility abstraction and points at LICENSE.chromium, a file of the repository that the published archive leaves out. Commit: the one the archive names."
+  },
+  {
+   "id": "origin-tiny-skia-vello_cpu",
+   "repo": "linebender/tiny-skia",
+   "commit": "3f723f61b2553fef01a515086a013369c5e2661b",
+   "path": "LICENSE",
+   "packages": ["vello_cpu"],
+   "license": "BSD-3-Clause",
+   "reason": "vello_cpu src/fine/highp/blend.rs has helpers marked 'Adapted from tiny-skia' and carries no tiny-skia notice. The text is added as a precaution; which tiny-skia revision was used is not recorded upstream, the commit is the head of the repository on the day of the review."
+  },
+  {
+   "id": "origin-ttf-parser-read-fonts",
+   "repo": "harfbuzz/ttf-parser",
+   "commit": "0c7291223fe9e0bc2808f0255cb991066eedd796",
+   "path": "LICENSE-MIT",
+   "packages": ["read-fonts"],
+   "license": "MIT",
+   "reason": "read-fonts src/tables/glyf.rs has one function marked 'taken from ttf_parser' and carries no ttf-parser copyright line. The text is added as a precaution; the commit is the head of the repository on the day of the review."
+  }
+ ]
+}

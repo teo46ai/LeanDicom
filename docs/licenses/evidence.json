@@ -1,0 +1,1010 @@
+{
+ "schema": "leandicom-license-evidence/1",
+ "records": [
+  {
+   "id": "dicom-rs-LICENSE-MIT",
+   "kind": "license",
+   "url": "https://raw.githubusercontent.com/Enet4/dicom-rs/065cd3a8fb085a983790527eeab7cb07a7244194/LICENSE-MIT",
+   "packages": [
+    {
+     "name": "dicom-core",
+     "version": "0.10.1",
+     "checksum": "aa143c4f4294379852028025b897d398b0d4735a5694e7c46c92d80c5ad68e85"
+    },
+    {
+     "name": "dicom-dictionary-std",
+     "version": "0.10.1",
+     "checksum": "fd7263f5b14fa4149712c0ec01c0a6fdcbe37ad54d55df268a342fe68ef00444"
+    },
+    {
+     "name": "dicom-encoding",
+     "version": "0.10.1",
+     "checksum": "79b2af265310a0cd00114910fe94922a279a56202c8ad16fe927b0f6173614f7"
+    },
+    {
+     "name": "dicom-object",
+     "version": "0.10.1",
+     "checksum": "378b9d8872069f3a900c7ed66f1c3d55a647a2c29ccd3d3697b9e681e38601f8"
+    },
+    {
+     "name": "dicom-parser",
+     "version": "0.10.1",
+     "checksum": "515e403bfc31a96d639f6763794e9ca39315495f090dbc04ca66543fe6aa756b"
+    },
+    {
+     "name": "dicom-transfer-syntax-registry",
+     "version": "0.10.1",
+     "checksum": "93fccc295971fd942d8b1b3573229ca2d48746afd51df6650acf353313f1626f"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "Repository-root license at the commit recorded in each archive; no per-crate license or NOTICE file exists at that commit. MIT branch is selected.",
+   "license": "MIT",
+   "commit": "065cd3a8fb085a983790527eeab7cb07a7244194",
+   "upstream": {
+    "repo": "Enet4/dicom-rs",
+    "files": {
+     "dicom-core": {
+      ".gitignore": "f179307c24cfb1e919229a869280b1497649efd9",
+      "Cargo.toml.orig": "27b09df144eab42b4d15bbf846995970cb98c750",
+      "README.md": "a31ac4fb6178072fec1ee3655130668872afcc6b",
+      "src/dictionary/data_element.rs": "6705b09c6eff15cbdb6358d4240879b0454df386",
+      "src/dictionary/mod.rs": "7966e6ddf24fbe638ff6ad4b107a2a1a17cce019",
+      "src/dictionary/stub.rs": "ed7e5a157e083254e7082ac9e93845601da35570",
+      "src/dictionary/uid.rs": "6c605605af778b9c0708acbb8e988e59cd60f8be",
+      "src/header.rs": "4b55eab2611b09e71166953ce789687ba8e6b223",
+      "src/lib.rs": "29df99f51a0d75e0721e18b99687735a9278dcfe",
+      "src/ops.rs": "a6a4814319dd60ec2101a79c3ee800327794c92f",
+      "src/prelude.rs": "81281ec61929c8f73050d11cd554512293636c1c",
+      "src/value/deserialize.rs": "e1c09cf74beddfcd5bf1fe962f4b9aa2c7b7015a",
+      "src/value/fragments.rs": "7c16bb5efe429135dc10abacb483f94606613624",
+      "src/value/mod.rs": "305bdefb6aa9a50c18349c524fb30f12bae4eda6",
+      "src/value/partial.rs": "158ed91b15ed0e0dab3758cb0995769d651fcb82",
+      "src/value/person_name.rs": "7b07d31f0fff33c4183f9515359905c841976c2c",
+      "src/value/primitive/datetime.rs": "3f71b795d6210bd73dc2a8104035e4feef13a532",
+      "src/value/primitive/float.rs": "3a0574f570f437b245096b1f720cdb7e2e08a01e",
+      "src/value/primitive/int.rs": "0e7ed7793c4d9d9707f4ba90781bdd682ab59500",
+      "src/value/primitive/mod.rs": "aa7190d09c0fbaf139c1c7c99fa2c2961812c540",
+      "src/value/range.rs": "057c1a174f7f252b341e302519b28edfec031194",
+      "src/value/serialize.rs": "fdbf348d095235266d659809e8ec8f7d35a82938",
+      "tests/dicom_value.rs": "137aa6401e61992ba79fa753324cf21885ddd5b9",
+      "tests/using_prelude.rs": "6337b9bdf291a580294065205a92b2c13cbaa72c"
+     },
+     "dicom-dictionary-std": {
+      "Cargo.toml.orig": "3dcf1d9441be798e48bbe503405d02867fad221a",
+      "README.md": "92a48a21a6215fb8a40f9c7e20b697f6fc6f5ca6",
+      "src/data_element.rs": "c7c5130acdfaf90f7f97adf068e18bb4aa5cd62c",
+      "src/lib.rs": "a0dc4908f69b1727103d6dd2a05bfe2ab547b12d",
+      "src/sop_class.rs": "363e4035343e3d0b70cc6175cbd382f0ae7809ce",
+      "src/tags.rs": "24797e4d211634ec4e07bcf8c18143b1db4acceb",
+      "src/uids.rs": "4e062376ed8cbcf2e2dc9bbfd72a7e0c424b9892"
+     },
+     "dicom-encoding": {
+      "Cargo.toml.orig": "f6269c9e0829058448f4cfaaa2f88353ab1cccf5",
+      "README.md": "59ad5eaf4e79f4a1c53e2fd7e37af4112cd157a3",
+      "src/adapters.rs": "f97c2d88356734cea999c56e4da6da2aa491036a",
+      "src/decode/adaptive_le.rs": "7ec4c6f88a5677ca71d276865a96a29f537beaa9",
+      "src/decode/basic.rs": "1f2e08bd14a582c3f9dd5b7a77ca5ca1d253db16",
+      "src/decode/explicit_be.rs": "2717a5fe264662e73a41b3984d5318c145df642f",
+      "src/decode/explicit_le.rs": "07684aec10fde246ac664180d62b5eaaa9d90bdd",
+      "src/decode/implicit_le.rs": "60f0ccb2dadf06b960b7346242ce5cbfecffbe6b",
+      "src/decode/mod.rs": "cc45933b0330493b2f8ba42868bb27738384cfbc",
+      "src/encode/basic.rs": "7ee7bef2f13c29da85265dac7e1a4db83af8b0fb",
+      "src/encode/explicit_be.rs": "e6b22ee1e773b920318f88208b5b833af227a1de",
+      "src/encode/explicit_le.rs": "78603b496c089b37785a89b9217de60365d1885e",
+      "src/encode/implicit_le.rs": "47dae835d86f750d2d4fc537b20c4805988a004b",
+      "src/encode/mod.rs": "a431af3396937a507cc3d7ae102557d853c5de34",
+      "src/lib.rs": "36eacf9b2aa31dafa2b67a0dc19f1f4c334ba410",
+      "src/text.rs": "4e3f9220b1d3f75dd86d1b5e559f0c9f1912bbc0",
+      "src/transfer_syntax/mod.rs": "deb8b7f9b0c7be07ef72fa33a0d0ffb342a679d8"
+     },
+     "dicom-object": {
+      "Cargo.toml.orig": "2edd815927ea3057764292bd5cd2ba75f595ea16",
+      "README.md": "593ebb2b1c764ce557040545e386e2f726720c23",
+      "src/collector.rs": "9be81739344aa8a529a7d39cc69f6f89619d724b",
+      "src/file.rs": "cfaafaf64f9d0ccce45483b5036a69ed534d09b4",
+      "src/lib.rs": "d86799e92bc666696aa80f81de124e6063a41ba8",
+      "src/mem.rs": "f403b109b9fa8012d0c329c4d894c38f352d8624",
+      "src/meta.rs": "d08b15bc3af98f4a15bba846c46dd33aa9e3d59b",
+      "src/ops.rs": "b8d2bbd4f31b7f51d2ea8428d1095f2f829e0147",
+      "src/tokens.rs": "e32a4436ae25eee388ea25823ea0152ea1cffbd8",
+      "tests/integration_test.rs": "08255773cefa50bf7467201e16ea21a35b4b0056"
+     },
+     "dicom-parser": {
+      "Cargo.toml.orig": "59592900ade1bbb0cdcc7c5b10c1c93a7c714b28",
+      "README.md": "862193c19131845d74fb6f270ba04469b073b6cc",
+      "src/dataset/lazy_read.rs": "5c00bea8e175c92e224572e8f329cdcdd645404c",
+      "src/dataset/mod.rs": "18469caec78a10e2cd38126e50edcc22e71f3e61",
+      "src/dataset/read.rs": "3881303366859669b44a2a1a371e0696246b8272",
+      "src/dataset/write.rs": "751e8a0679f47e310dec89b3ed7820c59aa6da22",
+      "src/lib.rs": "36414f6f48e784b47e036b8b4048738a10f2f545",
+      "src/stateful/decode.rs": "03e6da787effcfb05a560593061c10ed22786381",
+      "src/stateful/encode.rs": "addfea469348ade2ab01bb3efc70ae33cec716a3",
+      "src/stateful/mod.rs": "1eacb4640c72b623fe5d4a211d9aa073ee2976c0",
+      "src/util.rs": "be7436aa5e07c7ea9df5d8c7d82c8145b04c1dae"
+     },
+     "dicom-transfer-syntax-registry": {
+      "Cargo.toml.orig": "d9e79170317445a868ca595f3860e905aefa13cb",
+      "README.md": "36948b3ea99a845e117de29643c3bd5adca9c060",
+      "src/adapters/deflated.rs": "1660f3b66af0a7d68689ea73e34ae74938c1ed18",
+      "src/adapters/encapsulated.rs": "9c43f19a3b7c92295a4bcf4e9512612819c31e00",
+      "src/adapters/jpeg.rs": "e17d35ed140bfde7753f40355acb88127104b7c8",
+      "src/adapters/jpeg2k.rs": "45fc48ed9bcec713a0fb0952afcbf500f6585776",
+      "src/adapters/jpegls.rs": "1fcf0496c3a6257e6c47e71f03249369c27e2be9",
+      "src/adapters/jpegxl.rs": "7a6766ee6a6205a94708a047e75e7618ea51d6f6",
+      "src/adapters/mod.rs": "e8c4ad631d058dae6ed22514c155852e60673417",
+      "src/adapters/rle_lossless.rs": "1aa43973b35151a72c47c463a2589f6a5520d0be",
+      "src/adapters/uncompressed.rs": "ddceae3093bf082deb04a2efcb8ad6d3e2990eb4",
+      "src/alloc.rs": "b22e006bb8b40c7bd554f01612c5f15542474b5a",
+      "src/deflate.rs": "eb32dd4d5470b0e276f0e1e52f2cefacb63dbf5a",
+      "src/entries.rs": "1f730ee168f7a792d8594d48f3e0dfe6d2661fc6",
+      "src/lib.rs": "f5d44670d5c1804bf9fbd26b0562f5455331570d",
+      "tests/adapters/mod.rs": "75c95c9779f4cf897fa8883ec0a638b8c962086c",
+      "tests/base.rs": "85453094c0962b8baba93fc55ed864bae39860f9",
+      "tests/deflate.rs": "08322a1f2324d23c9fb55aec5e8cc47084c3bb8b",
+      "tests/deflated_frame.rs": "3fb3c478663886268e9dd7129df1a63a6e46877a",
+      "tests/jpeg.rs": "410391903590e84678e447aa301a2b622875fa71",
+      "tests/jpegls.rs": "b3725ad1bb95c22eae996078d4f7e416a993a7ab",
+      "tests/jpegxl.rs": "b926b3d7d5686dde9a62394476815206852d2166",
+      "tests/rle.rs": "2f86dc1966ee9f705b8430892cc59f78e2a50584",
+      "tests/submit_dataset.rs": "26ad4753dd4f042b3ad9b3ce5074a1e5e5c80712",
+      "tests/submit_pixel.rs": "1b309fccd3980f1ff32b7a6e69181da7e59588b3",
+      "tests/submit_pixel_stub.rs": "3111675aa237626c48da59ecb864cad1ffa94773",
+      "tests/submit_replace.rs": "cf7839a92f37a797ed2465da01e833c266ce728f",
+      "tests/submit_replace_precondition.rs": "5286964eafcbd713fc1950c795c45d9e4a8fe6ed",
+      "tests/uncompressed_frame.rs": "73d4688f6bae1023adfceca7ecbd3137554a915b"
+     }
+    }
+   },
+   "path": "docs/licenses/dicom-rs/LICENSE-MIT",
+   "sha256": "77fbf925c55b05c210868fa639de038b4f01d9a19b9309f7db46f32ce0d5661f",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "dicom-rs-LICENSE-APACHE",
+   "kind": "license",
+   "url": "https://raw.githubusercontent.com/Enet4/dicom-rs/065cd3a8fb085a983790527eeab7cb07a7244194/LICENSE-APACHE",
+   "packages": [
+    {
+     "name": "dicom-core",
+     "version": "0.10.1",
+     "checksum": "aa143c4f4294379852028025b897d398b0d4735a5694e7c46c92d80c5ad68e85"
+    },
+    {
+     "name": "dicom-dictionary-std",
+     "version": "0.10.1",
+     "checksum": "fd7263f5b14fa4149712c0ec01c0a6fdcbe37ad54d55df268a342fe68ef00444"
+    },
+    {
+     "name": "dicom-encoding",
+     "version": "0.10.1",
+     "checksum": "79b2af265310a0cd00114910fe94922a279a56202c8ad16fe927b0f6173614f7"
+    },
+    {
+     "name": "dicom-object",
+     "version": "0.10.1",
+     "checksum": "378b9d8872069f3a900c7ed66f1c3d55a647a2c29ccd3d3697b9e681e38601f8"
+    },
+    {
+     "name": "dicom-parser",
+     "version": "0.10.1",
+     "checksum": "515e403bfc31a96d639f6763794e9ca39315495f090dbc04ca66543fe6aa756b"
+    },
+    {
+     "name": "dicom-transfer-syntax-registry",
+     "version": "0.10.1",
+     "checksum": "93fccc295971fd942d8b1b3573229ca2d48746afd51df6650acf353313f1626f"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "Repository-root license at the commit recorded in each archive; no per-crate license or NOTICE file exists at that commit. MIT branch is selected.",
+   "license": "Apache-2.0",
+   "commit": "065cd3a8fb085a983790527eeab7cb07a7244194",
+   "upstream": {
+    "repo": "Enet4/dicom-rs",
+    "files": {
+     "dicom-core": {
+      ".gitignore": "f179307c24cfb1e919229a869280b1497649efd9",
+      "Cargo.toml.orig": "27b09df144eab42b4d15bbf846995970cb98c750",
+      "README.md": "a31ac4fb6178072fec1ee3655130668872afcc6b",
+      "src/dictionary/data_element.rs": "6705b09c6eff15cbdb6358d4240879b0454df386",
+      "src/dictionary/mod.rs": "7966e6ddf24fbe638ff6ad4b107a2a1a17cce019",
+      "src/dictionary/stub.rs": "ed7e5a157e083254e7082ac9e93845601da35570",
+      "src/dictionary/uid.rs": "6c605605af778b9c0708acbb8e988e59cd60f8be",
+      "src/header.rs": "4b55eab2611b09e71166953ce789687ba8e6b223",
+      "src/lib.rs": "29df99f51a0d75e0721e18b99687735a9278dcfe",
+      "src/ops.rs": "a6a4814319dd60ec2101a79c3ee800327794c92f",
+      "src/prelude.rs": "81281ec61929c8f73050d11cd554512293636c1c",
+      "src/value/deserialize.rs": "e1c09cf74beddfcd5bf1fe962f4b9aa2c7b7015a",
+      "src/value/fragments.rs": "7c16bb5efe429135dc10abacb483f94606613624",
+      "src/value/mod.rs": "305bdefb6aa9a50c18349c524fb30f12bae4eda6",
+      "src/value/partial.rs": "158ed91b15ed0e0dab3758cb0995769d651fcb82",
+      "src/value/person_name.rs": "7b07d31f0fff33c4183f9515359905c841976c2c",
+      "src/value/primitive/datetime.rs": "3f71b795d6210bd73dc2a8104035e4feef13a532",
+      "src/value/primitive/float.rs": "3a0574f570f437b245096b1f720cdb7e2e08a01e",
+      "src/value/primitive/int.rs": "0e7ed7793c4d9d9707f4ba90781bdd682ab59500",
+      "src/value/primitive/mod.rs": "aa7190d09c0fbaf139c1c7c99fa2c2961812c540",
+      "src/value/range.rs": "057c1a174f7f252b341e302519b28edfec031194",
+      "src/value/serialize.rs": "fdbf348d095235266d659809e8ec8f7d35a82938",
+      "tests/dicom_value.rs": "137aa6401e61992ba79fa753324cf21885ddd5b9",
+      "tests/using_prelude.rs": "6337b9bdf291a580294065205a92b2c13cbaa72c"
+     },
+     "dicom-dictionary-std": {
+      "Cargo.toml.orig": "3dcf1d9441be798e48bbe503405d02867fad221a",
+      "README.md": "92a48a21a6215fb8a40f9c7e20b697f6fc6f5ca6",
+      "src/data_element.rs": "c7c5130acdfaf90f7f97adf068e18bb4aa5cd62c",
+      "src/lib.rs": "a0dc4908f69b1727103d6dd2a05bfe2ab547b12d",
+      "src/sop_class.rs": "363e4035343e3d0b70cc6175cbd382f0ae7809ce",
+      "src/tags.rs": "24797e4d211634ec4e07bcf8c18143b1db4acceb",
+      "src/uids.rs": "4e062376ed8cbcf2e2dc9bbfd72a7e0c424b9892"
+     },
+     "dicom-encoding": {
+      "Cargo.toml.orig": "f6269c9e0829058448f4cfaaa2f88353ab1cccf5",
+      "README.md": "59ad5eaf4e79f4a1c53e2fd7e37af4112cd157a3",
+      "src/adapters.rs": "f97c2d88356734cea999c56e4da6da2aa491036a",
+      "src/decode/adaptive_le.rs": "7ec4c6f88a5677ca71d276865a96a29f537beaa9",
+      "src/decode/basic.rs": "1f2e08bd14a582c3f9dd5b7a77ca5ca1d253db16",
+      "src/decode/explicit_be.rs": "2717a5fe264662e73a41b3984d5318c145df642f",
+      "src/decode/explicit_le.rs": "07684aec10fde246ac664180d62b5eaaa9d90bdd",
+      "src/decode/implicit_le.rs": "60f0ccb2dadf06b960b7346242ce5cbfecffbe6b",
+      "src/decode/mod.rs": "cc45933b0330493b2f8ba42868bb27738384cfbc",
+      "src/encode/basic.rs": "7ee7bef2f13c29da85265dac7e1a4db83af8b0fb",
+      "src/encode/explicit_be.rs": "e6b22ee1e773b920318f88208b5b833af227a1de",
+      "src/encode/explicit_le.rs": "78603b496c089b37785a89b9217de60365d1885e",
+      "src/encode/implicit_le.rs": "47dae835d86f750d2d4fc537b20c4805988a004b",
+      "src/encode/mod.rs": "a431af3396937a507cc3d7ae102557d853c5de34",
+      "src/lib.rs": "36eacf9b2aa31dafa2b67a0dc19f1f4c334ba410",
+      "src/text.rs": "4e3f9220b1d3f75dd86d1b5e559f0c9f1912bbc0",
+      "src/transfer_syntax/mod.rs": "deb8b7f9b0c7be07ef72fa33a0d0ffb342a679d8"
+     },
+     "dicom-object": {
+      "Cargo.toml.orig": "2edd815927ea3057764292bd5cd2ba75f595ea16",
+      "README.md": "593ebb2b1c764ce557040545e386e2f726720c23",
+      "src/collector.rs": "9be81739344aa8a529a7d39cc69f6f89619d724b",
+      "src/file.rs": "cfaafaf64f9d0ccce45483b5036a69ed534d09b4",
+      "src/lib.rs": "d86799e92bc666696aa80f81de124e6063a41ba8",
+      "src/mem.rs": "f403b109b9fa8012d0c329c4d894c38f352d8624",
+      "src/meta.rs": "d08b15bc3af98f4a15bba846c46dd33aa9e3d59b",
+      "src/ops.rs": "b8d2bbd4f31b7f51d2ea8428d1095f2f829e0147",
+      "src/tokens.rs": "e32a4436ae25eee388ea25823ea0152ea1cffbd8",
+      "tests/integration_test.rs": "08255773cefa50bf7467201e16ea21a35b4b0056"
+     },
+     "dicom-parser": {
+      "Cargo.toml.orig": "59592900ade1bbb0cdcc7c5b10c1c93a7c714b28",
+      "README.md": "862193c19131845d74fb6f270ba04469b073b6cc",
+      "src/dataset/lazy_read.rs": "5c00bea8e175c92e224572e8f329cdcdd645404c",
+      "src/dataset/mod.rs": "18469caec78a10e2cd38126e50edcc22e71f3e61",
+      "src/dataset/read.rs": "3881303366859669b44a2a1a371e0696246b8272",
+      "src/dataset/write.rs": "751e8a0679f47e310dec89b3ed7820c59aa6da22",
+      "src/lib.rs": "36414f6f48e784b47e036b8b4048738a10f2f545",
+      "src/stateful/decode.rs": "03e6da787effcfb05a560593061c10ed22786381",
+      "src/stateful/encode.rs": "addfea469348ade2ab01bb3efc70ae33cec716a3",
+      "src/stateful/mod.rs": "1eacb4640c72b623fe5d4a211d9aa073ee2976c0",
+      "src/util.rs": "be7436aa5e07c7ea9df5d8c7d82c8145b04c1dae"
+     },
+     "dicom-transfer-syntax-registry": {
+      "Cargo.toml.orig": "d9e79170317445a868ca595f3860e905aefa13cb",
+      "README.md": "36948b3ea99a845e117de29643c3bd5adca9c060",
+      "src/adapters/deflated.rs": "1660f3b66af0a7d68689ea73e34ae74938c1ed18",
+      "src/adapters/encapsulated.rs": "9c43f19a3b7c92295a4bcf4e9512612819c31e00",
+      "src/adapters/jpeg.rs": "e17d35ed140bfde7753f40355acb88127104b7c8",
+      "src/adapters/jpeg2k.rs": "45fc48ed9bcec713a0fb0952afcbf500f6585776",
+      "src/adapters/jpegls.rs": "1fcf0496c3a6257e6c47e71f03249369c27e2be9",
+      "src/adapters/jpegxl.rs": "7a6766ee6a6205a94708a047e75e7618ea51d6f6",
+      "src/adapters/mod.rs": "e8c4ad631d058dae6ed22514c155852e60673417",
+      "src/adapters/rle_lossless.rs": "1aa43973b35151a72c47c463a2589f6a5520d0be",
+      "src/adapters/uncompressed.rs": "ddceae3093bf082deb04a2efcb8ad6d3e2990eb4",
+      "src/alloc.rs": "b22e006bb8b40c7bd554f01612c5f15542474b5a",
+      "src/deflate.rs": "eb32dd4d5470b0e276f0e1e52f2cefacb63dbf5a",
+      "src/entries.rs": "1f730ee168f7a792d8594d48f3e0dfe6d2661fc6",
+      "src/lib.rs": "f5d44670d5c1804bf9fbd26b0562f5455331570d",
+      "tests/adapters/mod.rs": "75c95c9779f4cf897fa8883ec0a638b8c962086c",
+      "tests/base.rs": "85453094c0962b8baba93fc55ed864bae39860f9",
+      "tests/deflate.rs": "08322a1f2324d23c9fb55aec5e8cc47084c3bb8b",
+      "tests/deflated_frame.rs": "3fb3c478663886268e9dd7129df1a63a6e46877a",
+      "tests/jpeg.rs": "410391903590e84678e447aa301a2b622875fa71",
+      "tests/jpegls.rs": "b3725ad1bb95c22eae996078d4f7e416a993a7ab",
+      "tests/jpegxl.rs": "b926b3d7d5686dde9a62394476815206852d2166",
+      "tests/rle.rs": "2f86dc1966ee9f705b8430892cc59f78e2a50584",
+      "tests/submit_dataset.rs": "26ad4753dd4f042b3ad9b3ce5074a1e5e5c80712",
+      "tests/submit_pixel.rs": "1b309fccd3980f1ff32b7a6e69181da7e59588b3",
+      "tests/submit_pixel_stub.rs": "3111675aa237626c48da59ecb864cad1ffa94773",
+      "tests/submit_replace.rs": "cf7839a92f37a797ed2465da01e833c266ce728f",
+      "tests/submit_replace_precondition.rs": "5286964eafcbd713fc1950c795c45d9e4a8fe6ed",
+      "tests/uncompressed_frame.rs": "73d4688f6bae1023adfceca7ecbd3137554a915b"
+     }
+    }
+   },
+   "path": "docs/licenses/dicom-rs/LICENSE-APACHE",
+   "sha256": "ae8a8e2f408f02b92bbaa5a4b482209288ec1d9dac85b5722b001040f1f13a9d",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "rust-encoding-LICENSE",
+   "kind": "notice",
+   "url": "https://raw.githubusercontent.com/lifthrasiir/rust-encoding/779a7160e3a532a449a28d50c30bc9df76154227/LICENSE.txt",
+   "packages": [
+    {
+     "name": "encoding-index-japanese",
+     "version": "1.20141219.5",
+     "checksum": "04e8b2ff42e9a05335dbf8b5c6f7567e5591d0d916ccef4e0b1710d32a0d0c91"
+    },
+    {
+     "name": "encoding-index-korean",
+     "version": "1.20141219.5",
+     "checksum": "4dc33fb8e6bcba213fe2f14275f0963fd16f0a02c878e3095ecfdf5bee529d81"
+    },
+    {
+     "name": "encoding-index-simpchinese",
+     "version": "1.20141219.5",
+     "checksum": "d87a7194909b9118fc707194baa434a4e3b0fb6a5a757c73c3adb07aa25031f7"
+    },
+    {
+     "name": "encoding-index-singlebyte",
+     "version": "1.20141219.5",
+     "checksum": "3351d5acffb224af9ca265f435b859c7c01537c0849754d3db3fdf2bfe2ae84a"
+    },
+    {
+     "name": "encoding-index-tradchinese",
+     "version": "1.20141219.5",
+     "checksum": "fd0e20d5688ce3cab59eb3ef3a2083a5c77bf496cb798dc6fcdb75f323890c18"
+    },
+    {
+     "name": "encoding_index_tests",
+     "version": "0.1.4",
+     "checksum": "a246d82be1c9d791c5dfde9a2bd045fc3cbba3fa2b11ad558f27d01712f00569"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "Repository license (MIT, Kang Seonghoon). index_tests.rs refers to it; the index crates declare CC0-1.0. Kept so the copyright notice travels with the code.",
+   "license": "MIT",
+   "commit": "779a7160e3a532a449a28d50c30bc9df76154227",
+   "upstream": {
+    "repo": "lifthrasiir/rust-encoding",
+    "files": {
+     "encoding-index-japanese": {
+      "lib.rs": "823effe4d659f18511ce51d8fa0caf2a8dd3a1c3",
+      "Cargo.toml": "6d638cf38419d54649735a3d0eb3d6709a220d6c",
+      "jis0212.rs": "378c5e1470aff6081f68afbd479e11390402758b",
+      "jis0208.rs": "f3511017eeacfb7d999613894c9061396c9806d0"
+     },
+     "encoding-index-korean": {
+      "euc_kr.rs": "ced607af07f596a8393fb0dbe280b8dfc7c3e7b0",
+      "lib.rs": "857e40341650e27a2d884c97cbbe40a3aa0d596d",
+      "Cargo.toml": "e6e8afde171ba9756d5a4a59d8e1d2542d1604e9"
+     },
+     "encoding-index-simpchinese": {
+      "lib.rs": "ad04ecc1fb4c64103183f7d42a52c1b2268a1001",
+      "gb18030_ranges.rs": "490f3105a1ffbc116c90863fb2eadb0e388edb42",
+      "Cargo.toml": "cf08d24257c6f8e9bda64b24ca8bdcdcb2b1f253",
+      "gb18030.rs": "fdee2033a95678db18340b1b0d5c782ff8e7c2fe"
+     },
+     "encoding-index-singlebyte": {
+      "iso_8859_10.rs": "70ad7f19d856f73e525735c72b6f6d1242c6606b",
+      "koi8_r.rs": "05c535cc9201e31775dfc81df4f9cef2e7d4d2b9",
+      "windows_1256.rs": "a4e63043d0f94fe59900324420c7f63edfba07a0",
+      "lib.rs": "6daba7a8faa87ff2191052047a1b463da67ca6b5",
+      "windows_1253.rs": "f0d7a025f9010a79f438a26bab9cbb910a4d374f",
+      "windows_1254.rs": "b92dd6757add9e85eda55c48a91a93d978e436bc",
+      "windows_874.rs": "0c2ef2b4ceeed9280f4dc6a845de380e71c18301",
+      "iso_8859_8.rs": "82f99fd8327c46a7a2987e57e43728bd30c5350c",
+      "iso_8859_3.rs": "faec941b52c2971ef9322148a9199068165062a8",
+      "Cargo.toml": "4521ca04912ef39b9d311b3e292810acc53777b8",
+      "iso_8859_13.rs": "5a68c50ebf3cf06a5fbbb8354675c6c175de1e03",
+      "iso_8859_2.rs": "0c9a03659a77f8b4f359c1d6fe71eafe82867013",
+      "ibm866.rs": "2cd4e78c457fbf2b2ae10aaeaa0992b51ce090af",
+      "windows_1257.rs": "f7156ec9db1e55b965a5fb80f76003e80ea4684a",
+      "macintosh.rs": "d7035dd56653077e0e867e787f5e61e88671c863",
+      "windows_1258.rs": "d4587f81abb077466067214bfcc3271170ec9968",
+      "x_mac_cyrillic.rs": "98865c2cb1374483f9d50b72f52527bff4c937c8",
+      "iso_8859_7.rs": "013a6743b40fd84e843b023ab4d3327d5c80fb37",
+      "koi8_u.rs": "d49db8a1ee93b4d7b9ed2d9baf92f530db432ce2",
+      "windows_1252.rs": "8efcdd0c6357278d466b1215b9720a1f6cdf6052",
+      "iso_8859_14.rs": "078d6afdf832a6253abdade290eadbc472d4eb86",
+      "windows_1255.rs": "c93a0933e1babcba284803b9c16a39c0c138f123",
+      "iso_8859_15.rs": "3c7ca351cd763909eadfb2829b5bda9ffa374c52",
+      "iso_8859_5.rs": "191c0c2f613a38e3e33143a2eae77c3ef1209bb8",
+      "windows_1250.rs": "e25ff39103f940b2a4b5d8a5dc2ba0be102b2a23",
+      "iso_8859_4.rs": "0015f542ffdbff13adf70081ef966f9c636ba469",
+      "iso_8859_6.rs": "acdca54dc5699297196a8518aa40b44e088ee4cb",
+      "windows_1251.rs": "0c453b6b4371d3d0e7fb07d754ed2831d90e65dd",
+      "iso_8859_16.rs": "aa9a9586947aca07a3c2073df1e0c197d3de82c1"
+     },
+     "encoding-index-tradchinese": {
+      "big5.rs": "2ffe8c7a3e725612c43936a48d82e3698528c192",
+      "lib.rs": "a5451ef39dcdc6ba321d342806075221a4ad7854",
+      "Cargo.toml": "818befb40602b0b0bdfdc2cd86d585f4a62cb80e"
+     },
+     "encoding_index_tests": {
+      "Cargo.toml": "b6f5dbaeca16b5d9c7fbc20c16e0542eb04f8d81",
+      "index_tests.rs": "aba1dcb8c5b69ce787f45e2388e9ae63ac324788"
+     }
+    }
+   },
+   "path": "docs/licenses/rust-encoding/LICENSE.txt",
+   "sha256": "f35cb7760b1baf8636c53bf8fb1ffa1e7346d683c4de7788fae78c7de2d26b84",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "cc0-1.0-fragment",
+   "kind": "source-proof",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+   "packages": [
+    {
+     "name": "encoding-index-japanese",
+     "version": "1.20141219.5",
+     "checksum": "04e8b2ff42e9a05335dbf8b5c6f7567e5591d0d916ccef4e0b1710d32a0d0c91"
+    },
+    {
+     "name": "encoding-index-korean",
+     "version": "1.20141219.5",
+     "checksum": "4dc33fb8e6bcba213fe2f14275f0963fd16f0a02c878e3095ecfdf5bee529d81"
+    },
+    {
+     "name": "encoding-index-simpchinese",
+     "version": "1.20141219.5",
+     "checksum": "d87a7194909b9118fc707194baa434a4e3b0fb6a5a757c73c3adb07aa25031f7"
+    },
+    {
+     "name": "encoding-index-singlebyte",
+     "version": "1.20141219.5",
+     "checksum": "3351d5acffb224af9ca265f435b859c7c01537c0849754d3db3fdf2bfe2ae84a"
+    },
+    {
+     "name": "encoding-index-tradchinese",
+     "version": "1.20141219.5",
+     "checksum": "fd0e20d5688ce3cab59eb3ef3a2083a5c77bf496cb798dc6fcdb75f323890c18"
+    },
+    {
+     "name": "encoding_index_tests",
+     "version": "0.1.4",
+     "checksum": "a246d82be1c9d791c5dfde9a2bd045fc3cbba3fa2b11ad558f27d01712f00569"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "Legal code element cut from the official page.",
+   "page_sha256": "ead3ed533e9a2e2a9db04dac3ce360d769996092ebe533232026f961fd9fdf55",
+   "path": "docs/licenses/cc0-1.0/legal-code-body.html",
+   "sha256": "a3188ee084a25d66bf300e4ca1d23acc9664b083b08629977d47294c7b9b45d5",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "cc0-1.0-text",
+   "kind": "license",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+   "packages": [
+    {
+     "name": "encoding-index-japanese",
+     "version": "1.20141219.5",
+     "checksum": "04e8b2ff42e9a05335dbf8b5c6f7567e5591d0d916ccef4e0b1710d32a0d0c91"
+    },
+    {
+     "name": "encoding-index-korean",
+     "version": "1.20141219.5",
+     "checksum": "4dc33fb8e6bcba213fe2f14275f0963fd16f0a02c878e3095ecfdf5bee529d81"
+    },
+    {
+     "name": "encoding-index-simpchinese",
+     "version": "1.20141219.5",
+     "checksum": "d87a7194909b9118fc707194baa434a4e3b0fb6a5a757c73c3adb07aa25031f7"
+    },
+    {
+     "name": "encoding-index-singlebyte",
+     "version": "1.20141219.5",
+     "checksum": "3351d5acffb224af9ca265f435b859c7c01537c0849754d3db3fdf2bfe2ae84a"
+    },
+    {
+     "name": "encoding-index-tradchinese",
+     "version": "1.20141219.5",
+     "checksum": "fd0e20d5688ce3cab59eb3ef3a2083a5c77bf496cb798dc6fcdb75f323890c18"
+    },
+    {
+     "name": "encoding_index_tests",
+     "version": "0.1.4",
+     "checksum": "a246d82be1c9d791c5dfde9a2bd045fc3cbba3fa2b11ad558f27d01712f00569"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "Plain text derived from the fragment; license declared by each crate's own manifest.",
+   "license": "CC0-1.0",
+   "derived_from": "cc0-1.0-fragment",
+   "derivation": "html-text",
+   "path": "docs/licenses/cc0-1.0/CC0-1.0.txt",
+   "sha256": "b48541c45fbc000c4a07ea8ecec31f2f4c5871db6ae8438e145498100b3d1f23",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "dcmtk-COPYRIGHT",
+   "kind": "source-proof",
+   "url": "https://raw.githubusercontent.com/DCMTK/dcmtk/f108dbca0d9e23f9a499c4afbe2d248b5ce8d50a/COPYRIGHT",
+   "packages": [
+    {
+     "name": "dicom-dictionary-std",
+     "version": "0.10.1",
+     "checksum": "fd7263f5b14fa4149712c0ec01c0a6fdcbe37ad54d55df268a342fe68ef00444"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "Complete upstream file; only the general OFFIS section applies to the dictionary.",
+   "commit": "f108dbca0d9e23f9a499c4afbe2d248b5ce8d50a",
+   "path": "docs/licenses/dcmtk/COPYRIGHT",
+   "sha256": "6c8ade56fa8742607397cf1652ce18d04a94c97b2d7d68fe69ebd407b1f214a0",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "dcmtk-OFFIS-notice",
+   "kind": "notice",
+   "url": "https://raw.githubusercontent.com/DCMTK/dcmtk/f108dbca0d9e23f9a499c4afbe2d248b5ce8d50a/COPYRIGHT",
+   "packages": [
+    {
+     "name": "dicom-dictionary-std",
+     "version": "0.10.1",
+     "checksum": "fd7263f5b14fa4149712c0ec01c0a6fdcbe37ad54d55df268a342fe68ef00444"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "General DCMTK copyright, conditions and disclaimer (BSD-3-Clause form). dicom.dic refers to it. Other modules' terms are not applied: no DCMTK library is linked.",
+   "license": "BSD-3-Clause",
+   "commit": "f108dbca0d9e23f9a499c4afbe2d248b5ce8d50a",
+   "derived_from": "dcmtk-COPYRIGHT",
+   "derivation": "lines:1-45",
+   "path": "docs/licenses/dcmtk/OFFIS-notice.txt",
+   "sha256": "74dbb31d1e404863b1e972c7a396b2c720e8c2f189ceae56a4730cea3d775da4",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "dcmtk-dicom.dic",
+   "kind": "source-proof",
+   "url": "https://raw.githubusercontent.com/DCMTK/dcmtk/db37a58d69ff6b058eb99c93a17bc308819b0fbb/dcmdata/data/dicom.dic",
+   "packages": [
+    {
+     "name": "dicom-dictionary-std",
+     "version": "0.10.1",
+     "checksum": "fd7263f5b14fa4149712c0ec01c0a6fdcbe37ad54d55df268a342fe68ef00444"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "DICOM 2026d dictionary. All 5274 Tag constants of tags.rs occur in it; the previous revision (2026c) misses one. tags.rs was regenerated 2026-10-10, before any later dictionary. This is correspondence evidence, not a commit recorded by the publisher.",
+   "commit": "db37a58d69ff6b058eb99c93a17bc308819b0fbb",
+   "path": "docs/licenses/dcmtk/dicom.dic",
+   "sha256": "235128eca117534eb418487280f560285eb3322f1b5e773ffb9ece648fdf4634",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "nema-terms",
+   "kind": "reference",
+   "url": "https://www.dicomstandard.org/dicom-terms-conditions",
+   "packages": [
+    {
+     "name": "dicom-dictionary-std",
+     "version": "0.10.1",
+     "checksum": "fd7263f5b14fa4149712c0ec01c0a6fdcbe37ad54d55df268a342fe68ef00444"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "Website terms of the standard's publisher; no redistribution grant for data derived from PS3.6.",
+   "page_sha256": "8a3873060752f4c65988145d125510f2816bc7c6ffcfd719fd0fa49c70fedd12",
+   "quote": "any reproduction, distribution, or retransmission of any information contained on this site without the prior written consent of NEMA is prohibited",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "nema-ps3.6-notice",
+   "kind": "reference",
+   "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part06/chapter_Notice.html",
+   "packages": [
+    {
+     "name": "dicom-dictionary-std",
+     "version": "0.10.1",
+     "checksum": "fd7263f5b14fa4149712c0ec01c0a6fdcbe37ad54d55df268a342fe68ef00444"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "PS3.6 Notice and Disclaimer: contains no redistribution grant.",
+   "page_sha256": "41320b6cff786052cbc94ae2f6e68854cff36e8faf52bd905088ed29d137ff2b",
+   "quote": null,
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "linux-ioctl.rs",
+   "kind": "reference",
+   "url": "https://raw.githubusercontent.com/torvalds/linux/8a696a29c6905594e4abf78eaafcb62165ac61f1/rust/kernel/ioctl.rs",
+   "packages": [
+    {
+     "name": "libc",
+     "version": "0.2.191",
+     "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "File that libc's linux_like/mod.rs says it was adapted from.",
+   "page_sha256": "3f43863e1b53c6e4220df4ec3111cae79aa7408631a0b6ad073adf900c344dff",
+   "quote": "SPDX-License-Identifier: GPL-2.0",
+   "retrieved": "2026-12-16"
+  },
+  {
+   "id": "origin-chromium-accesskit",
+   "kind": "notice",
+   "origin": "third-party-origin",
+   "url": "https://raw.githubusercontent.com/AccessKit/accesskit/f3026222559c7f5f46d8f25cb7404de68eb149f0/LICENSE.chromium",
+   "packages": [
+    {
+     "name": "accesskit",
+     "version": "0.25.2",
+     "checksum": "4e883d1d28c5fd5568c79ed2d2bd48d9f2fd3945c8974ed0f53690ceddb051be"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "accesskit src/lib.rs is derived from Chromium's accessibility abstraction and points at LICENSE.chromium, a file of the repository that the published archive leaves out. Commit: the one the archive names.",
+   "license": "BSD-3-Clause",
+   "commit": "f3026222559c7f5f46d8f25cb7404de68eb149f0",
+   "path": "docs/licenses/origin/AccessKit__accesskit/f3026222559c/LICENSE.chromium",
+   "sha256": "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "origin-tiny-skia-vello_cpu",
+   "kind": "notice",
+   "origin": "third-party-origin",
+   "url": "https://raw.githubusercontent.com/linebender/tiny-skia/3f723f61b2553fef01a515086a013369c5e2661b/LICENSE",
+   "packages": [
+    {
+     "name": "vello_cpu",
+     "version": "0.4.0",
+     "checksum": "5d6b3db720c5d3aa8783cb1c042d8a77142df70bd0f742dc9005f6d6efe33ebf"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "vello_cpu src/fine/highp/blend.rs has helpers marked 'Adapted from tiny-skia' and carries no tiny-skia notice. The text is added as a precaution; which tiny-skia revision was used is not recorded upstream, the commit is the head of the repository on the day of the review.",
+   "license": "BSD-3-Clause",
+   "commit": "3f723f61b2553fef01a515086a013369c5e2661b",
+   "path": "docs/licenses/origin/linebender__tiny-skia/3f723f61b255/LICENSE",
+   "sha256": "6d41e05f1d54fe726997cb0334ec539f1dff50600b1d5d90462ec2b392770ced",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "origin-ttf-parser-read-fonts",
+   "kind": "notice",
+   "origin": "third-party-origin",
+   "url": "https://raw.githubusercontent.com/harfbuzz/ttf-parser/0c7291223fe9e0bc2808f0255cb991066eedd796/LICENSE-MIT",
+   "packages": [
+    {
+     "name": "read-fonts",
+     "version": "0.46.0",
+     "checksum": "bdaa4fffe9ff3ca2c353fa9729792805b9b3e324695ff5a081f860612e81b330"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "read-fonts src/tables/glyf.rs has one function marked 'taken from ttf_parser' and carries no ttf-parser copyright line. The text is added as a precaution; the commit is the head of the repository on the day of the review.",
+   "license": "MIT",
+   "commit": "0c7291223fe9e0bc2808f0255cb991066eedd796",
+   "path": "docs/licenses/origin/harfbuzz__ttf-parser/0c7291223fe9/LICENSE-MIT",
+   "sha256": "f3c9fe731c701ed77fd5fbaac573872af04dc5869385eb9bd5e3c73c42713814",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-AccessKit-accesskit-f3026222559c-LICENSE-MIT",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/AccessKit/accesskit/f3026222559c7f5f46d8f25cb7404de68eb149f0/LICENSE-MIT",
+   "packages": [
+    {
+     "name": "accesskit",
+     "version": "0.25.2",
+     "checksum": "4e883d1d28c5fd5568c79ed2d2bd48d9f2fd3945c8974ed0f53690ceddb051be"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "f3026222559c7f5f46d8f25cb7404de68eb149f0",
+   "path": "docs/licenses/upstream/AccessKit__accesskit/f3026222559c/LICENSE-MIT",
+   "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-aclysma-profiling-8271551172eb-LICENSE-MIT",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT",
+   "packages": [
+    {
+     "name": "profiling",
+     "version": "1.0.18",
+     "checksum": "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "8271551172eb6fa4cba47369aedd93790c623df9",
+   "path": "docs/licenses/upstream/aclysma__profiling/8271551172eb/LICENSE-MIT",
+   "sha256": "c8167fdeeed46d3f244d3f85c5bf998ce889343691c32be2c61a8bc4b5c08333",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-emilk-egui-4c9460b644b2-LICENSE-MIT",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/emilk/egui/4c9460b644b27168d16fdadf646f4390aab2250f/LICENSE-MIT",
+   "packages": [
+    {
+     "name": "ecolor",
+     "version": "0.38.1",
+     "checksum": "ad0cd7b06ea90f9f9dc0170e86e3965fbef8361954f934dd1eefb0d966e75da5"
+    },
+    {
+     "name": "egui",
+     "version": "0.38.1",
+     "checksum": "45edb9465240e7d8b3837bacfeb690bce8bf9d8a63a02de7e6c1f8ae7285db26"
+    },
+    {
+     "name": "egui-wgpu",
+     "version": "0.38.1",
+     "checksum": "e82e660b4546ed85f3130a3aed566861d59fa3b01ed2dc61c42b63224c64088e"
+    },
+    {
+     "name": "egui-winit",
+     "version": "0.38.1",
+     "checksum": "a9521a24eb1fa605e4243e1275f9eaeb82759bef4b6ce9da0eecd371e5bd9390"
+    },
+    {
+     "name": "emath",
+     "version": "0.38.1",
+     "checksum": "81529a8267210f2d5956e1b248113915992b98046a2815a1e3e9989bf30e2c75"
+    },
+    {
+     "name": "epaint",
+     "version": "0.38.1",
+     "checksum": "7e3c896059bf64a121101c8f6c2f45d067f95a8856e197f31a1b362c3e7380ba"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "4c9460b644b27168d16fdadf646f4390aab2250f",
+   "path": "docs/licenses/upstream/emilk__egui/4c9460b644b2/LICENSE-MIT",
+   "sha256": "95ca92f5f8ea5231f1580b3a2a799e8260af3114b900e1def5355a7f44bcf60c",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-gfx-rs-rspirv-8afc3d0ac8e1-LICENSE",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/gfx-rs/rspirv/8afc3d0ac8e158128cd1410bb2e4b4c26ab11bb4/LICENSE",
+   "packages": [
+    {
+     "name": "spirv",
+     "version": "0.4.0+sdk-1.4.341.0",
+     "checksum": "d9571ea910ebd84c86af4b3ed27f9dbdc6ad06f17c5f96146b2b671e2976744f"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "Apache-2.0",
+   "commit": "8afc3d0ac8e158128cd1410bb2e4b4c26ab11bb4",
+   "path": "docs/licenses/upstream/gfx-rs__rspirv/8afc3d0ac8e1/LICENSE",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-jni-rs-jni-rs-f396f5a9d215-LICENSE-MIT",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/jni-rs/jni-rs/f396f5a9d21583e62df38d78bb66b705167bdde3/LICENSE-MIT",
+   "packages": [
+    {
+     "name": "jni",
+     "version": "0.22.5",
+     "checksum": "4248e6ad2d64f22d2571c2797765524dd5b54edb4fa77179bdee2130d85baf34"
+    },
+    {
+     "name": "jni-macros",
+     "version": "0.22.5",
+     "checksum": "672258ce91341391d5c8d2cea722d54890592df5f63c388d8316d01814fb38f9"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "f396f5a9d21583e62df38d78bb66b705167bdde3",
+   "path": "docs/licenses/upstream/jni-rs__jni-rs/f396f5a9d215/LICENSE-MIT",
+   "sha256": "fea1d5bf3dd71605ce5d7d2ff695c1837e914c77195e523a86b5391716477960",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-jni-rs-jni-sys-64d77b7a5f11-LICENSE-MIT",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/jni-rs/jni-sys/64d77b7a5f119d7b55b4e2c169a4668067ff59e6/LICENSE-MIT",
+   "packages": [
+    {
+     "name": "jni-sys-macros",
+     "version": "0.4.1",
+     "checksum": "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "64d77b7a5f119d7b55b4e2c169a4668067ff59e6",
+   "path": "docs/licenses/upstream/jni-rs__jni-sys/64d77b7a5f11/LICENSE-MIT",
+   "sha256": "1d85bd754b04ceec93e98e890edd1fa3c6a22e81bcb32135806beeccefa51cd1",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-madsmtm-objc2-4fc083f1c6d6-LICENSE.txt",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt",
+   "packages": [
+    {
+     "name": "block2",
+     "version": "0.5.1",
+     "checksum": "2c132eebf10f5cad5289222520a4a058514204aed6d791f1cf4fe8088b82d15f"
+    },
+    {
+     "name": "objc-sys",
+     "version": "0.3.5",
+     "checksum": "cdb91bdd390c7ce1a8607f35f3ca7151b65afc0ff5ff3b34fa350f7d7c7e4310"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "4fc083f1c6d6784577e38b0ee8dbd344481e2fd2",
+   "path": "docs/licenses/upstream/madsmtm__objc2/4fc083f1c6d6/LICENSE.txt",
+   "sha256": "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-madsmtm-objc2-5237cbf081d0-LICENSE.txt",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/madsmtm/objc2/5237cbf081d04ef75a1f6a207b4018e7c1ae7438/LICENSE.txt",
+   "packages": [
+    {
+     "name": "objc2",
+     "version": "0.5.3",
+     "checksum": "19d5490aaf8f1d7cf7688dfa9b0ce07900e168852c45cd2c03f534dfd27cfd0b"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "5237cbf081d04ef75a1f6a207b4018e7c1ae7438",
+   "path": "docs/licenses/upstream/madsmtm__objc2/5237cbf081d0/LICENSE.txt",
+   "sha256": "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-madsmtm-objc2-e282618be4c3-LICENSE.txt",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/madsmtm/objc2/e282618be4c3a3b9542957e0c8540e9588472ce8/LICENSE.txt",
+   "packages": [
+    {
+     "name": "objc2-app-kit",
+     "version": "0.2.2",
+     "checksum": "e4e89ad9e3d7d297152b17d39ed92cd50ca8063a89a9fa569046d41568891eff"
+    },
+    {
+     "name": "objc2-cloud-kit",
+     "version": "0.2.2",
+     "checksum": "74dd3b56391c7a0596a295029734d3c1c5e7e510a4cb30245f8221ccea96b009"
+    },
+    {
+     "name": "objc2-contacts",
+     "version": "0.2.2",
+     "checksum": "a5ff520e9c33812fd374d8deecef01d4a840e7b41862d849513de77e44aa4889"
+    },
+    {
+     "name": "objc2-core-data",
+     "version": "0.2.2",
+     "checksum": "617fbf49e071c178c0b24c080767db52958f716d9eabdf0890523aeae54773ef"
+    },
+    {
+     "name": "objc2-core-image",
+     "version": "0.2.2",
+     "checksum": "55260963a527c99f1819c4f8e3b47fe04f9650694ef348ffd2227e8196d34c80"
+    },
+    {
+     "name": "objc2-core-location",
+     "version": "0.2.2",
+     "checksum": "000cfee34e683244f284252ee206a27953279d370e309649dc3ee317b37e5781"
+    },
+    {
+     "name": "objc2-foundation",
+     "version": "0.2.2",
+     "checksum": "0ee638a5da3799329310ad4cfa62fbf045d5f56e3ef5ba4149e7452dcf89d5a8"
+    },
+    {
+     "name": "objc2-link-presentation",
+     "version": "0.2.2",
+     "checksum": "a1a1ae721c5e35be65f01a03b6d2ac13a54cb4fa70d8a5da293d7b0020261398"
+    },
+    {
+     "name": "objc2-metal",
+     "version": "0.2.2",
+     "checksum": "dd0cba1276f6023976a406a14ffa85e1fdd19df6b0f737b063b95f6c8c7aadd6"
+    },
+    {
+     "name": "objc2-quartz-core",
+     "version": "0.2.2",
+     "checksum": "e42bee7bff906b14b167da2bac5efe6b6a07e6f7c0a21a7308d40c960242dc7a"
+    },
+    {
+     "name": "objc2-symbols",
+     "version": "0.2.2",
+     "checksum": "0a684efe3dec1b305badae1a28f6555f6ddd3bb2c2267896782858d5a78404dc"
+    },
+    {
+     "name": "objc2-ui-kit",
+     "version": "0.2.2",
+     "checksum": "b8bb46798b20cd6b91cbd113524c490f1686f4c4e8f49502431415f3512e2b6f"
+    },
+    {
+     "name": "objc2-uniform-type-identifiers",
+     "version": "0.2.2",
+     "checksum": "44fa5f9748dbfe1ca6c0b79ad20725a11eca7c2218bceb4b005cb1be26273bfe"
+    },
+    {
+     "name": "objc2-user-notifications",
+     "version": "0.2.2",
+     "checksum": "76cfcbf642358e8689af64cee815d139339f3ed8ad05103ed5eaf73db8d84cb3"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "e282618be4c3a3b9542957e0c8540e9588472ce8",
+   "path": "docs/licenses/upstream/madsmtm__objc2/e282618be4c3/LICENSE.txt",
+   "sha256": "e353f37b12aefbb9f9b29490e837cfee05d9bda70804b3562839a3285c1df1e5",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-rust-mobile-ndk-49bbbba16c58-LICENSE-MIT",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/rust-mobile/ndk/49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25/LICENSE-MIT",
+   "packages": [
+    {
+     "name": "ndk",
+     "version": "0.9.0",
+     "checksum": "c3f42e7bbe13d351b6bead8286a43aac9534b82bd3cc43e47037f012ebfd62d4"
+    },
+    {
+     "name": "ndk-sys",
+     "version": "0.6.0+11769913",
+     "checksum": "ee6cda3051665f1fb8d9e08fc35c96d5a244fb1be711a03b71118828afc9a873"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25",
+   "path": "docs/licenses/upstream/rust-mobile__ndk/49bbbba16c58/LICENSE-MIT",
+   "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+   "fetched": "2026-12-24"
+  },
+  {
+   "id": "up-rust-windowing-android-ndk-rs-10f2ba388fca-LICENSE-MIT",
+   "kind": "license",
+   "origin": "package-repository",
+   "url": "https://raw.githubusercontent.com/rust-windowing/android-ndk-rs/10f2ba388fca20f7349996ebae26ccda7a6fda5c/LICENSE-MIT",
+   "packages": [
+    {
+     "name": "ndk-context",
+     "version": "0.1.1",
+     "checksum": "27b02d87554356db9e9a873add8782d4ea6e3e58ea071a9adb9a2e8ddb884a8b"
+    }
+   ],
+   "scope": "all targets",
+   "reason": "The published archive has no license file. Text taken from the package's own repository at the commit the archive names in .cargo_vcs_info.json.",
+   "license": "MIT",
+   "commit": "10f2ba388fca20f7349996ebae26ccda7a6fda5c",
+   "path": "docs/licenses/upstream/rust-windowing__android-ndk-rs/10f2ba388fca/LICENSE-MIT",
+   "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+   "fetched": "2026-12-24"
+  }
+ ]
+}

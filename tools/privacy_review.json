@@ -1,0 +1,133 @@
+{
+ "_comment": "Review findings of tools/privacy_scan.py that a person has looked at, by category and place with the count seen. `python tools/release.py check` reports only what goes beyond this list. Written by hand after reading every hit; a new or grown entry has to be read before it is added. Blocking findings can never be listed here.",
+ "reviewed_by": "engineering review of phases 13B and 13C (AI-assisted), 2026-12-25",
+ "owner_confirmed": {
+  "by": "teo46ai",
+  "date": "2026-12-25",
+  "statement": "The project owner accepted the result of this engineering review as a whole: 111 places in the source tree and 1 in the Windows program. It does not say that every place was looked at one by one, and it does not cover later findings.",
+  "sha256": "3197715eb35ff2fcf36410b3d65b29df52331239f4402ac9e86d044846655f8b"
+ },
+ "owner_approved_pictures": {
+  "by": "teo46ai",
+  "date": "2026-12-26",
+  "statement": "The project owner approved publishing exactly these six pictures: three that the confirmation above already covered by name, and three added after it. The approval holds for the content each SHA-256 stands for, at the path it is given for. Another file, also under the same name, is not approved.",
+  "pictures": {
+   "docs/images/cinematic-render.png": "700f558bf6448b626a5edd5b8c6821e4ad36dcff7a69a773569744491078548a",
+   "docs/images/main-window.png": "9d86a61733de5206bfaed25b1ce98a40b4371ee07e35976611f95b7255094e71",
+   "docs/images/mpr.png": "003b036588214e4d32aeb07f43960ebac26dd285c89384c940ef97cb52579094",
+   "docs/images/vessel-analysis.png": "cbf73147df541632fe3a3daeeb0b0f710fb16fe37fa16cebb95238453cc047ba",
+   "docs/images/virtual-endoscopy.png": "034d496b27bdafb8003cb15ae53314c81101b4647c77786ff592618e221c3a8c",
+   "docs/images/volume-3d.png": "07fd41c93a79a32836c13e9055f04e1faa6ba85950ba7db2277dcfb53dbbf6d5"
+  }
+ },
+ "tree": {
+  "absolute-windows-path": {
+   "what": "Made-up folders in tests of the path guard and the folder chooser, the place the design package was read from in the icon generator's usage line, and example paths in tool tests. No folder of a user profile.",
+   "places": {
+    "crates/lean-viewer/src/audit/fsguard.rs": 5,
+    "crates/lean-viewer/src/open.rs": 1,
+    "docs/PHANTOM_TESTS.md": 1,
+    "docs/release/WINDOWS_RUNTIME_13B.md": 1,
+    "tools/10a/icons.py": 1,
+    "tools/provenance_scan.py": 1,
+    "tools/test_release.py": 1
+   }
+  },
+  "agent-mention": {
+   "what": "Names of files that stay private (listed so that they are kept out), the scanner's own word list and its test data, one pointer to the dependency process, and the statement how the application icon was made (13G).",
+   "places": {
+    ".gitignore": 1,
+    "docs/ICON_PROVENANCE_13B.md": 1,
+    "docs/LICENSE_DECISIONS_REQUIRED_13A.md": 1,
+    "docs/OPEN_SOURCE_READINESS_13A.md": 2,
+    "docs/UI_ARCHITECTURE.md": 1,
+    "docs/release/DISTRIBUTION_MANIFEST_13B.md": 1,
+    "docs/release/PRIVACY_AUDIT_13B.md": 1,
+    "tools/privacy_scan.py": 8,
+    "tools/project_findings.json": 4,
+    "tools/release_manifest.json": 1,
+    "tools/test_release.py": 4
+   }
+  },
+  "email-other": {
+   "what": "Addresses under example.org, example.com and example.net in the tool tests.",
+   "places": {
+    "tools/test_release.py": 3
+   }
+  },
+  "institution-word": {
+   "what": "Generic words of the institution list in the description of what the program does not do and in the license reports; one made-up institution name in a synthetic DICOM fixture.",
+   "places": {
+    "README.md": 2,
+    "crates/lean-viewer/src/fixture.rs": 1,
+    "docs/CODE_PROVENANCE_13B.md": 1,
+    "docs/COMMERCIAL_READINESS_13A.md": 1,
+    "docs/KNOWN_LIMITATIONS.md": 1,
+    "docs/LICENSE_COMPATIBILITY_13A.md": 3,
+    "docs/PRIVACY.md": 1,
+    "docs/RELEASE_13B.md": 1,
+    "docs/release/PRIVACY_AUDIT_13B.md": 2,
+    "tools/privacy_scan.py": 5,
+    "tools/project_findings.json": 2
+   }
+  },
+  "ipv4-like": {
+   "what": "A private-range address used as test data of the scanner.",
+   "places": {
+    "tools/test_release.py": 1
+   }
+  },
+  "onedrive-word": {
+   "what": "The folder chooser treats a desktop folder under a synced profile as a desktop; the reports name the folder kind, never a path.",
+   "places": {
+    "crates/lean-viewer/src/open.rs": 5,
+    "docs/OPEN_SOURCE_READINESS_13A.md": 1,
+    "docs/release/PRIVACY_AUDIT_13B.md": 4,
+    "tools/privacy_review.json": 2,
+    "tools/privacy_scan.py": 5
+   }
+  },
+  "picture": {
+   "what": "Screenshots of the README, made by the self-checks of the release program. They show only the synthetic data that the program generates (sample phantom, synthetic chest volume); no text chunk or other metadata is stored in the files.",
+   "places": {
+    "docs/images/cinematic-render.png": 1,
+    "docs/images/main-window.png": 1,
+    "docs/images/mpr.png": 1
+   }
+  },
+  "uid-like-not-standard": {
+   "what": "Identifiers the tests make up under a documentation root, and two made-up identifiers with a vendor-like prefix in tests of copying and of long text. No identifier of a real study.",
+   "places": {
+    "crates/lean-decode/tests/e2e.rs": 1,
+    "crates/lean-decode/tests/identity_subscribers.rs": 2,
+    "crates/lean-dicom/tests/support/mod.rs": 5,
+    "crates/lean-dicom/tests/valid.rs": 1,
+    "crates/lean-index/tests/common/mod.rs": 1,
+    "crates/lean-index/tests/grouping.rs": 4,
+    "crates/lean-platform-windows/src/shell/clipboard.rs": 1,
+    "crates/lean-series-volume/examples/bench_series.rs": 1,
+    "crates/lean-series-volume/tests/common/mod.rs": 1,
+    "crates/lean-viewer/src/audit/mod.rs": 1,
+    "crates/lean-viewer/src/demo.rs": 1,
+    "crates/lean-viewer/src/fixture.rs": 1,
+    "crates/lean-viewer/src/ui.rs": 1,
+    "docs/release/PRIVACY_AUDIT_13B.md": 1,
+    "tools/test_release.py": 1
+   }
+  },
+  "user-profile-path-synthetic": {
+   "what": "Paths with a made-up user name in tests of the folder chooser.",
+   "places": {
+    "crates/lean-viewer/src/open.rs": 8
+   }
+  }
+ },
+ "exe": {
+  "onedrive-word": {
+   "what": "The word the folder chooser looks for in a path; not a path of this machine.",
+   "places": {
+    "LeanDicom.exe": 1
+   }
+  }
+ }
+}

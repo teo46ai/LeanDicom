@@ -1,0 +1,19 @@
+[package]
+name = "lean-pixel"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license.workspace = true
+
+[workspace]
+resolver = "3"
+members = ["crates/lean-geometry", "crates/lean-dicom", "crates/lean-index", "crates/lean-resources", "crates/lean-platform-windows", "crates/lean-decode", "crates/lean-render", "crates/lean-gpu", "crates/lean-viewer", "crates/lean-jpeg-ll", "crates/lean-jpeg-baseline", "crates/lean-volume", "crates/lean-series-volume", "crates/lean-mpr"]
+
+[workspace.package]
+# The project's own code. Dependencies stay under their own licenses (THIRD_PARTY_NOTICES.md).
+license = "Apache-2.0"
+# The copyright holder and the address of the project. These two lines are the one place they are
+# set for the program: the About page and the properties of the Windows file read them from here,
+# and `python tools/release.py check` compares NOTICE, CITATION.cff and README.md with them.
+authors = ["teo46ai"]
+repository = "https://github.com/teo46ai/LeanDicom"

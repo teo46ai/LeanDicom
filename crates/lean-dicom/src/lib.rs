@@ -1,0 +1,47 @@
+#![forbid(unsafe_code)]
+//! Standalone DICOM reading layer: bounded metadata reading, verified local and RLE Lossless pixel
+//! decoding, calibration/padding, and `lean-geometry` integration.
+//!
+//! No type of the external reader library (currently `dicom-rs`) is visible in the public API. To
+//! replace it, implement `backend::Backend` and `backend::Dataset`.
+//! Details: `docs/DICOM_READER.md`.
+
+pub mod backend;
+pub mod calibration;
+pub mod color;
+#[cfg(any(feature = "jpeg-lossless", feature = "jpeg-baseline"))]
+mod encapsulated;
+pub mod error;
+pub mod geometry;
+pub mod identity;
+#[cfg(feature = "jpeg-baseline")]
+mod jpeg_baseline;
+#[cfg(feature = "jpeg-lossless")]
+mod jpeg_lossless;
+pub mod limits;
+pub mod metadata;
+pub mod multiframe;
+pub mod pixel;
+pub mod reader;
+mod rle;
+mod scan;
+pub mod transfer_syntax;
+
+pub use calibration::{Calibration, PixelPadding, PixelState, Rescale};
+pub use color::{ColorLayout, ColorSource};
+pub use error::{
+    CalibrationIssue, DicomError, GeometryProblem, InvalidReason, LimitKind, PixelFormatIssue,
+    Result, RleDefect, TagId,
+};
+pub use geometry::{Capabilities, image_plane};
+pub use identity::{FreeText, Identity, Uid};
+pub use limits::ReadLimits;
+pub use metadata::{
+    Acquisition, AnatomicalOrientation, ColorTags, Demographics, DicomMetadata, DisplayInfo,
+    FileInfo, General, GeometryTags, ImageDescriptor, LossyHistory, MrInfo, MultiFrameInfo,
+    PatientGroup, Photometric, PresentationLutShape, VoiLutFunction, WindowPreset, g6,
+};
+pub use pixel::{DecodedFrame, PixelBuffer, PixelFormat, stored_value};
+pub use reader::{DecodeControl, DicomReader, ReadStats, ScratchGuard};
+pub use scan::PixelDataInfo;
+pub use transfer_syntax::{PixelCodec, TransferSyntax};

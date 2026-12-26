@@ -1,0 +1,54 @@
+name: Bug report
+description: Something does not work as it should
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public. Never attach or paste patient data:** no real DICOM files (also not "anonymized" ones), no patient names or IDs, no UIDs, no names of institutions, no file or folder paths, no logs of real studies and no screenshots that show any of these.
+
+        Show the problem with generated data where you can: `lean-viewer.exe --demo`.
+
+        For a security problem, read [SECURITY.md](https://github.com/teo46ai/LeanDicom/blob/main/SECURITY.md) first and give no details here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start with --demo
+        2. Open MPR
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Settings, About. For your own build, also the commit and the optional features.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version and graphics adapter
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Properties of the data, if it happens only with your own files
+      description: Describe, do not attach. Modality, SOP class, transfer syntax, rows and columns, bits allocated and stored, photometric interpretation, number of frames.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Patient data
+      options:
+        - label: This report holds no real DICOM file, patient identity, UID, institution, file path or screenshot that shows them.
+          required: true

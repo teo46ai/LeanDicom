@@ -1,0 +1,16 @@
+[package]
+name = "lean-mpr"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+# The MPR core. No UI, window or GPU dependency; only computation and state. No external dependency.
+[dependencies]
+lean-geometry = { path = "../lean-geometry" }
+lean-resources = { path = "../lean-resources" }
+lean-volume = { path = "../lean-volume" }
+lean-pixel = { path = "../.." }
+
+[dev-dependencies]
+lean-platform-windows = { path = "../lean-platform-windows" }

@@ -1,0 +1,93 @@
+{
+ "comment": "Project policy, not legal advice. `allowed` is the whole list of licenses a dependency may be used under; the order is the order of preference. An expression listed under `expressions` is taken as written there. Every other expression is parsed (tools/spdx_expr.py: OR, AND, WITH, parentheses, the old `/`), and the alternative whose terms are all in `allowed` is selected; an expression with no such alternative is a finding. A selection recorded by hand in the approval list wins over both. The list is not widened to make a finding pass.",
+ "allowed": [
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "CC0-1.0"
+ ],
+ "expressions": {
+  "MIT": [
+   "MIT"
+  ],
+  "Apache-2.0": [
+   "Apache-2.0"
+  ],
+  "BSD-2-Clause": [
+   "BSD-2-Clause"
+  ],
+  "BSD-3-Clause": [
+   "BSD-3-Clause"
+  ],
+  "ISC": [
+   "ISC"
+  ],
+  "Zlib": [
+   "Zlib"
+  ],
+  "Unicode-3.0": [
+   "Unicode-3.0"
+  ],
+  "CC0-1.0": [
+   "CC0-1.0"
+  ],
+  "MIT OR Apache-2.0": [
+   "MIT"
+  ],
+  "Apache-2.0 OR MIT": [
+   "MIT"
+  ],
+  "Unlicense OR MIT": [
+   "MIT"
+  ]
+ },
+ "text_markers": {
+  "MIT": "Permission is hereby granted, free of charge",
+  "Apache-2.0": "Apache License",
+  "BSD-2-Clause": "Redistribution and use in source and binary forms",
+  "BSD-3-Clause": "Redistribution and use in source and binary forms",
+  "ISC": "Permission to use, copy, modify, and/or distribute this software",
+  "Zlib": "This software is provided 'as-is'",
+  "Unicode-3.0": "UNICODE LICENSE V3",
+  "CC0-1.0": "CC0 1.0 Universal"
+ },
+ "required_notices": [
+  {
+   "name": "DCMTK OFFIS",
+   "when_source_mentions": "DCMTK project",
+   "must_contain": [
+    "OFFIS e.V.",
+    "Redistributions in binary form must reproduce",
+    "Neither the name of OFFIS",
+    "\"AS IS\""
+   ]
+  },
+  {
+   "name": "Chromium (BSD-3-Clause)",
+   "when_source_mentions": "LICENSE.chromium",
+   "must_contain": [
+    "The Chromium Authors",
+    "Redistributions in binary form must reproduce"
+   ]
+  },
+  {
+   "name": "tiny-skia (BSD-3-Clause)",
+   "when_source_mentions": "Adapted from tiny-skia",
+   "must_contain": [
+    "Yevhenii Reizner",
+    "Redistributions in binary form must reproduce"
+   ]
+  },
+  {
+   "name": "ttf-parser (MIT)",
+   "when_source_mentions": "taken from ttf_parser",
+   "must_contain": [
+    "Permission is hereby granted, free of charge"
+   ]
+  }
+ ]
+}

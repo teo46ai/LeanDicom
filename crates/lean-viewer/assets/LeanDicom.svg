@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="bg" x2="0.4" y2="1"><stop stop-color="#194661"/><stop offset=".56" stop-color="#0a2540"/><stop offset="1" stop-color="#061529"/></linearGradient>
+<linearGradient id="arc" x1="0" y1=".85" x2=".9" y2=".2"><stop stop-color="#3479ff"/><stop offset=".48" stop-color="#24c8f8"/><stop offset="1" stop-color="#57ffe3"/></linearGradient>
+<linearGradient id="bed" x2="0" y2="1"><stop stop-color="#feffff"/><stop offset="1" stop-color="#bde7ff"/></linearGradient>
+</defs>
+<rect x="4" y="4" width="248" height="248" rx="56" fill="url(#bg)" stroke="#30607b" stroke-width="3"/>
+<path d="M65 183 A85 85 0 1 1 191 183" fill="none" stroke="url(#arc)" stroke-width="29" stroke-linecap="round"/>
+<path d="M83 135 A46 46 0 1 1 173 135" fill="none" stroke="#84e8ff" stroke-width="10" stroke-linecap="round"/>
+<circle cx="128" cy="121" r="15" fill="#f6ffff"/>
+<path d="M106 153 H150 Q156 153 158 159 L173 204 Q175 213 166 213 H90 Q81 213 83 204 L98 159 Q100 153 106 153Z" fill="url(#bed)"/>
+<path d="M99 190 H157" stroke="#2978a4" stroke-width="6" stroke-linecap="round"/>
+</svg>

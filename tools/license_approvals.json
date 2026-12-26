@@ -1,0 +1,1625 @@
+{
+ "review": "Engineering review (AI-assisted), iterations 06C and 06C.1. Not legal advice, not a release approval. Edit by hand only.",
+ "human_approval": {
+  "by": "teo46ai",
+  "date": "2026-12-25",
+  "statement": "The project owner accepted the prepared license table as a whole: the 122 packages linked into the Windows program, with the version, content and license choice each digest stands for. This is a decision of the owner. It does not say that every entry was read one by one, it is not a legal review, and it covers no package of another platform or of the build, and no later change.",
+  "packages": {
+   "accesskit@0.25.2": "8bc16837d1e817696706d1f7fd29d4ca29e84a71aa37b73bfdf66d2416713131",
+   "ahash@0.8.17": "7ed89009c74cf28b91ec3cbb1a2dc495d30011b6cbb3ba42680613af9eb0dad5",
+   "allocator-api2@0.2.22": "4abb34b744d98b464032611dd82233619f788b02bb7c85ff244344e0274d5601",
+   "arrayvec@0.7.9": "0f0eda5ccadb9baeaf2071fdb663139152e6975e4d3918262d25bb6099e36ea8",
+   "ash@0.38.0+1.3.281": "e786ed3e941fa2d476c7f4ba2614eab2feb19bcc5cec789fe0edc3579b7ee801",
+   "bit-set@0.10.0": "d465705614dea49c0a374fad8570e7abcb1c90b8c1e9e6bbf896852d8f783f4b",
+   "bit-vec@0.9.1": "183a62dd30243e3ee545f57498f3c2632b4baa059d160c142148d27300636aae",
+   "bitflags@2.13.2": "4fa9101a058e57a689c877cd9df210c219002f4b96afd2619741b90028a5abdd",
+   "bytemuck@1.25.2": "b5eda4befa3b4f593c38bbb4450e2f7cff6d3d8a58963aaf0d30cf451676bfe6",
+   "byteorder@1.5.1": "4ac5cdc9c44b479de789f82ed23ce752c764d5a133966cff3997e81cb2c13241",
+   "byteordered@0.6.0": "c597a975e70709ef4ed94c48aeb31fe400becd87aabd409e770d75decf164f88",
+   "cfg-if@1.0.5": "6df9b088acdf11a4ec829e031afad7a1b0720c2ac0668c34fcf54017b740140f",
+   "chrono@0.4.46": "2517d92ad4f8d5bc060198521cbcca4aa13cc7b6aa3c7d77e49695ffb6705060",
+   "codespan-reporting@0.13.1": "5b214f8cb31efdf8420594dbeb4ec07866ddeb39c9d3e359a79a4882531880fc",
+   "color@0.3.3": "3f5e2e543c56e5b20a4acf79aca5a41eb19bb5ada37a3f8e53c8f1792662aea8",
+   "cursor-icon@1.2.0": "b864b6e60fd2c4257bf3f5b5e6aa6e2df43213be40082ff2b0a364f3fae0df97",
+   "dicom-core@0.10.1": "c9a3f31bbdb933226d7aa69cd39f08ec5c1387291ba5c095551b0508c015be8c",
+   "dicom-dictionary-std@0.10.1": "635395b19e41e464dc5623411816aab072229e46667adf3aa8bdc9f1e4c17855",
+   "dicom-encoding@0.10.1": "3f0dae72cd0260044533e77eed10e1ed8a5b2f75aa96da24195609fcdd1293e5",
+   "dicom-object@0.10.1": "01ccce3a9e32eb1db0f9a6d575f6a1ffa33b92dfacc4cf55c198741de6adc22e",
+   "dicom-parser@0.10.1": "4e26b833108c7ccf0adb85f48a5d86b0d7a5f32359f3e15a2bcef32103f23c07",
+   "dicom-transfer-syntax-registry@0.10.1": "7381b7ebc56d55956522e4c6c40dca6213ee9ef4a6bf31803c93c3451c2da526",
+   "dpi@0.1.2": "c2d987565b9d2e14e65ddbb1ad9d1ab4ec1a9631944a22b2fabf623f91afc87b",
+   "ecolor@0.38.1": "6d6d41beae07b686bfa208c5cdc9278b8d43eb979b1dd43a797c23e8e1d79861",
+   "egui-wgpu@0.38.1": "d6350d4638339b37c68cde5f9b85684bfa14dc25711249f468e2e66b2c35489e",
+   "egui-winit@0.38.1": "5ddfc8ec509f84bec35e8c0b8104962ca952507bced1383f460bd6d3184ca0ce",
+   "egui@0.38.1": "1c2ce8669ebbbccdac86cd8f484e038bcdbe57d7715918c16aea44bd1267861f",
+   "either@1.19.0": "9d1855d4ad350ec627cb0bc66753eb6c92592ab6063447de9532594c3053146b",
+   "emath@0.38.1": "9154147342846ddd5a28c5a973f73e25e154330f5ddfa3331603d7f504bd0807",
+   "encoding-index-japanese@1.20141219.5": "665c8b9a66a48903a2c10471a1954e1d545df1fb5846a1e2ede36570d25d9334",
+   "encoding-index-korean@1.20141219.5": "6974005d4e459d1a5de67fdbd4ce0db5e73f08afd63f25b6508cbeafeeb0ea7e",
+   "encoding-index-simpchinese@1.20141219.5": "6bb6537fe091a447027bb4a0b9668fbeb0024ef7ef0cfe2171719b4b044294aa",
+   "encoding-index-singlebyte@1.20141219.5": "ddb4577b3e0ff62ba008cd3624295a2f07458f6123b3964d7f28b041b94e86a0",
+   "encoding-index-tradchinese@1.20141219.5": "e22196fa84fb0f66f6cf56fe893162c8041327c4b49b8958b28e4ce9bd8652cb",
+   "encoding@0.2.33": "b81727bca2156b38683635357a26b5217e044317e6429aced57b004f1c5d2edd",
+   "encoding_index_tests@0.1.4": "89a81e2d5250dec4c0669a29b0ae90a361d1df502dff6051b6b7aa86ee13929e",
+   "epaint@0.38.1": "af883c0992127e4aaac49072715020e9cd3798a3003e3fc1f785808ec34d524d",
+   "equivalent@1.0.3": "e40409b122f55197bb62e00fd5ed436cc807bc40ba615e02e6c3fff50686d22c",
+   "euclid@0.22.14": "e790c05cb385ab9c56f213265bba0f16a0c5a92cdffe6c377ef4d4b928e22730",
+   "fearless_simd@1.3.0": "e001ee50a37fff28b1dfc26dfb20af48321d9830d8749c47587935de2edd9c29",
+   "foldhash@0.2.0": "10b7d26507e0d7b0826c17e776cdc8ca4a1daee6ed6e775ffd4356c73008e04c",
+   "font-types@0.12.7": "22b05d86319cc8d24e5a6ac0b5936176c1106052905372043e0592a790d871e2",
+   "gpu-allocator@0.28.0": "4347ecf717c452f387d480a193d3fd9c8d647856e49de976cf409b614c168bda",
+   "guillotiere@0.7.0": "c77471b03a400f8c276c4ba74adff426759ee78374a3b9e868af19186c043b52",
+   "half@2.7.1": "1206f66fa982612b043327851827ea234b28651d47bd90990be56d2d2b79e06e",
+   "harfrust@0.15.0": "c4b8c9f791cd2b7c6ddf07309f83f81394f0887158becde04dd086724167757f",
+   "hashbrown@0.16.1": "81a4bf78b54e80e48d1f4c666ecfb94857d1374f3cac652fc0c96734597b45ae",
+   "hashbrown@0.17.2": "5668ceecb94e692fec7ff22102eb2671f26c8d32504bf7b1d2ffa41882ef761f",
+   "indexmap@2.15.0": "c75d628966a026061e5c8b7c74458cf7d77e784762aeca5452d2be27809373eb",
+   "itertools@0.15.0": "4f4c7bef96bedf96e4313ecee57a841b8e0cd4595a7a56db79335b51bbfcb430",
+   "kurbo@0.13.1": "fe5d6c7fb5c3741cc8903f52d44c1880b41ea51e3b1bb77396d15b61774e8247",
+   "lazy_static@1.5.1": "e78c7c4729b65543d5fdefc49ee686b5e9a293fd1f6b4c9b8e8fcddda6fc7b67",
+   "libloading@0.8.9": "a2e28ab825031d2e87028382d48a0da3c1edbea9954a8784098d1ff3b3ac1133",
+   "libm@0.2.16": "a4a1c5a0e045e06611946e806664376c040dc62478d5b0f6ecb728a1709e5e9b",
+   "linebender_resource_handle@0.1.1": "1e6372589a768b7cd0877a02a9f636959990a04f0345686b3798acbc0e2036ca",
+   "lock_api@0.4.14": "cf5e013b5f2378e79734964addc80c6a3164424bf2306d15d4b8a80190da02ab",
+   "log@0.4.35": "c48e212f28d6f465ab3a028f818b675c885fcf505ca031ed6204e8ecb816479d",
+   "naga-types@30.0.2": "7951a2349618a631e69c49ed4a6c66f7c23dcb250f05ffdd24bd8592531ec5d4",
+   "naga@30.0.2": "0c49fce9bab6743f84196b7bb73c4e7f08f57ccc8e376416a5f2ebf2dc98f081",
+   "nohash-hasher@0.2.0": "bf5f60203337e4be6c47d3c3a12ea1e19dd36265782f68bd252923a9fca90dc5",
+   "num-traits@0.2.19": "e6c7357007987f93931643fa0cea3ac0f6770e7c8432700967124026fd49144a",
+   "once_cell@1.21.4": "0b79d3bfcec1115a4baf12a52eaabc360e8546f5301897100eb994baa80febe8",
+   "ordered-float@5.5.1": "ab817706f313b365f7f8918b308fb9f0b16fc8093263324729d7bb6270be3d48",
+   "parking_lot@0.12.5": "b49665fb3388a2a47a6dca4cc7b6a1021ac14221eb35942ead33db659b66323e",
+   "parking_lot_core@0.9.12": "8bcfba15c751a5d3dcce1c6db4a21b1363f16337bd808150a8879ab4028b2987",
+   "peniko@0.6.1": "afeaa663a43a642b3a4a5f9613c980983bb75b663653acb3456458215dc6f737",
+   "pin-project-lite@0.2.19": "4557292509cb513c2dd2713e30e7f3b65987fa28becd48182289ff48b2cfc602",
+   "polycool@0.4.0": "5fa6af4294211cffd642bf53b3f1d715f6e31ca7af0a7bd5f071ae92cb8b1ae4",
+   "presser@0.3.1": "e809303889fab19aff2d2c4d0571cf6bac5e0d7d33bb83034d59e663d6d3739c",
+   "profiling@1.0.18": "e14d4360457bb110ac15fd27d98d1ee5b007d237c30023de0c2d176f1aa91da3",
+   "range-alloc@0.1.5": "3ede32076f99834f4b7ff805f328daa1cc08fb0f7bdd581e90b3f5eff0fd794b",
+   "raw-window-handle@0.6.2": "14bda105123a627bb0b913d584f590d69eccd9a880f7ec33f0d5e2e7f977c7c0",
+   "read-fonts@0.46.0": "bfdf884844c4beec803ae8c0fec714f9a3831d9d660e3aa1e2b1aded0923e861",
+   "renderdoc-sys@1.1.0": "df30920373b1c0e24c4b5d10c065e48e8c9b9b6ba19b12c0ec943c6f537cb1b7",
+   "rustc-hash@1.1.0": "d29b660a5cc4aac0fa77387a59603ec7ad19ec2b39f592563fdf05521388a146",
+   "rustc-hash@2.1.5": "cbf3fd03966ddfc884074e3ec00fab58e85f5f8bad45c8c41bc4127af40bcfa7",
+   "safe-transmute@0.11.3": "4fe0304aaf12d062bc66062eadc4ff950af85bf8253587c42aeaa5a1f2f081b7",
+   "scopeguard@1.2.0": "4d9689bba3d5db139427229d477580deb90a9716a07bafdc94810280cbeffa94",
+   "self_cell@1.3.0": "0c605c3986c7069065cbe2a2002d945a9ccd6576ccfdea63c0ca3b3beb411d99",
+   "skrifa@0.49.0": "c24f4070542901cc439678e85ef90ad8106b8df7e68e546a6809c669ef697086",
+   "smallvec@1.16.6": "cafcd7ca71b8caac8ee2e35104b4eb162effa0bdc996032124e3f09176263438",
+   "smol_str@0.2.2": "f14ae90e8e9c626f80175bba4b0467f6ae39479680d3746573ff4d3105699685",
+   "snafu@0.9.2": "19ec16c4780524d0e901f7a91c4fd9d974ae98883c34048b50df4d4fc4975c7c",
+   "spirv@0.4.0+sdk-1.4.341.0": "38f9fc165fc6463bdc94c4adb863765fa6d5068b83957ff4fe82ad91ad8fe711",
+   "stable_deref_trait@1.2.1": "741b35d9882e19ab253da05a04cbd32c8c122d2e996eede9c260f54bfffa7765",
+   "static_assertions@1.1.0": "214e608fd43eeec3d5fee8aa67f5a39502ecd1645e47805b67d74ed43879762b",
+   "thiserror@2.0.21": "e3d367e565af9431807f14f54b54157d03650cdd9b1f6f542760c255746d43a0",
+   "tracing-core@0.1.37": "dd1f0bd4ebb5f7fc7d7b95ffccc4093a15e1e71db22bfccaa937ba24b8cabd70",
+   "tracing@0.1.45": "bd89a777a543f47634c059fa758c082feb89a574bd4d0c607e8a4a7b274bbbc3",
+   "type-map@0.5.1": "d7e0e39f996ab75a02d75d747cca30a400965c930546e253c8ec6c28e8d2b102",
+   "unicode-general-category@1.1.0": "7629def4da291c0538f9a2a7eef2b71416ae07c3367e8ab579a18b51e8d6a027",
+   "unicode-ident@1.0.27": "029294f1389f33a7687431d49efc005d0b52b64a56611767faebf57f0c97b49e",
+   "unicode-properties@0.1.5": "39e6cd00f64e413e2d2a672fa62ada5cd6a4ce626f1a6bb59a874dc94fd6ebf9",
+   "unicode-segmentation@1.14.0": "319bc7bc2a23e0743a38abc2dc275f69baca6bcc0f72d90dd359b2638af177ad",
+   "unicode-width@0.2.3": "3864bb957b9b2086887863d2c8fd86606a4838afd583043450045401770c5e70",
+   "uuid@1.29.3": "5f604c4cb2ad43f36f4b51168ebd2f78827f0d82c51ddb3d5899dd94ff0af9db",
+   "vello_common@0.4.0": "c2a7725111e8f0312b204d759500aa4e61dcf167d73a34686e07acc4f9a51fe8",
+   "vello_cpu@0.4.0": "95a98b207ac6cbd28d471a2fffcfc4468db84719091b1320e3835a90b208a718",
+   "web-time@1.1.0": "886037ef30d8184ec80d575dd49280d44e236ef425891ace7fc29a1eacc6c0e2",
+   "wgpu-core-deps-windows-linux-android@30.0.2": "31a3cd7981055ca0fec25b00d6ebf237e0f07bd59373161329a96ffb6c8cf08d",
+   "wgpu-core@30.0.2": "4ace9b9b1a2110fd1772a1546f7325118c5a6caddbd137d8843aefa7845bb791",
+   "wgpu-hal@30.0.2": "8c0c520f121e7b0a8f438a481d104de9bb54cc826a0e4b4585e39766bb2dab41",
+   "wgpu-naga-bridge@30.0.2": "686f36caddd560afe82106dcd79e5fefc8c2f1b7691ea11dc9352cdd91ff09f8",
+   "wgpu-types@30.0.2": "7f3300bb55bc9ed7108ebf1fbdfb69f62974868b0a4bcbde174359294ec16f22",
+   "wgpu@30.0.2": "5047700e57a69f3fd8f718150449a74b1790ad44d3f2d576b279d3cb1e88fcc4",
+   "windows-collections@0.3.2": "1acc87f0628ae19f715c0e65399cea06bfc82b4f8a6ee3a5ad679814363d3ebf",
+   "windows-core@0.62.2": "3a63f2c798ddd5ac262469951c953ec3071a7b20ebe8951e180b7e8bdf7d7935",
+   "windows-future@0.3.2": "035c407bd4b86c7c94f80fd1761002c71a7931e166e9442123c6598e3f5e9de5",
+   "windows-link@0.2.1": "30f484198ff90a20b75b92ded888c4fad12b23c1e99ff4a5a150e4e425b5e77e",
+   "windows-numerics@0.3.1": "3fd7e1c19161ca32f24e8c63125965b88618ba891fdaf739379ac9927085aa24",
+   "windows-result@0.4.1": "837a6ea0040f3daa80a8f728ad7e3bf18c22e68f5c5c09c306b5ded59b5cba40",
+   "windows-strings@0.5.1": "ea99251f485f2e9ebd3131b271d0ce0543de8c5d30f8d1349e97c85c5eeaa389",
+   "windows-sys@0.52.0": "a8b63b67e053b8ae3b86355cf0e4aa87d7cb4497d43ac71e745c7627ede1a72a",
+   "windows-sys@0.61.2": "8853bf0b1e83faf574ac37638cba9937fe31562be6685a5b00027ef62896d013",
+   "windows-targets@0.52.6": "af5244b394c6b2f51f747041e85c9812132c898f9ecee22ebfdbe2230ef28eac",
+   "windows-threading@0.2.1": "1993e50deebcff585614da00f328c35928ba7f7bb9240e22bd3868e06446f1a4",
+   "windows@0.62.2": "28a81da9a08b1f84c37e17076b235088d61f3209fa8abd4e9c9e02965abbbb15",
+   "windows_x86_64_msvc@0.52.6": "4cdfe697b1f4900994360970ea8ae38405e166c34d91a3ba265063b18bfaad42",
+   "winit@0.30.13": "2d614f82371ba2876f2ddebfde6b66b55d3fa3e5b6728c0741d397404cb65d0a",
+   "yoke@0.8.4": "0de2750442bbce6b4adb3b6592d91b53b4d173a9376ca8c0a29719983b654b41",
+   "zerocopy@0.8.66": "fecabfae08685a251f352aad2fd491598fcd475c30584d77ac227fb757f781c0",
+   "zerofrom@0.1.8": "1a7966375cc82729484cd17dedfc95909832c5cba2f56d4de2568b5ab0f8c62a"
+  }
+ },
+ "packages": [
+  {
+   "name": "android_system_properties",
+   "version": "0.1.7",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06",
+    "LICENSE-MIT": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "autocfg",
+   "version": "1.5.2",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c",
+   "license_declared": "Apache-2.0 OR MIT",
+   "scopes": [
+    "build",
+    "dev"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "bumpalo",
+   "version": "3.20.4",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "65f94e99ddaf4f5d1782a6dae23f35d4293a9a01444a13135a6887017d353cee"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "byteorder",
+   "version": "1.5.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816",
+   "license_declared": "Unlicense OR MIT",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "default",
+    "i128",
+    "std"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "COPYING": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+    "LICENSE-MIT": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+    "UNLICENSE": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "byteordered",
+   "version": "0.6.0",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "bbf2cd9424f5ff404aba1959c835cbc448ee8b689b870a9981c76c0fd46280e6",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "LICENSE-MIT": "f58879f1835bd074e50f6762640e1b56cda865aa97a19f7e96e6ab06a8d7b777"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "cc",
+   "version": "1.14.0",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "cfg-if",
+   "version": "1.0.5",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "chrono",
+   "version": "0.4.46",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "alloc",
+    "clock",
+    "iana-time-zone",
+    "now",
+    "std",
+    "winapi",
+    "windows-link"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE.txt": "946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831"
+   },
+   "source_notices": {
+    "src/format/parse.rs": "0114cc8f7cee11af7fd091f874c609c71e2ba094e2d793459f440150bb3cb1ed",
+    "src/offset/local/tz_data.rs": "66103180947848260280c749a2e290f6f442e54c45d534d45eebf0fc5a45e531"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "Own-crate portions (J. Nagle) covered by the crate license notice, line reproduced; tz_data.rs (ported from AOSP) is cfg(android/ohos/test) only, not in the Windows build."
+  },
+  {
+   "name": "core-foundation-sys",
+   "version": "0.8.7",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "dicom-core",
+   "version": "0.10.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "aa143c4f4294379852028025b897d398b0d4735a5694e7c46c92d80c5ad68e85",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "dicom-rs-LICENSE-MIT": "77fbf925c55b05c210868fa639de038b4f01d9a19b9309f7db46f32ce0d5661f",
+    "dicom-rs-LICENSE-APACHE": "ae8a8e2f408f02b92bbaa5a4b482209288ec1d9dac85b5722b001040f1f13a9d"
+   },
+   "evidence": {},
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "dicom-dictionary-std",
+   "version": "0.10.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "fd7263f5b14fa4149712c0ec01c0a6fdcbe37ad54d55df268a342fe68ef00444",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "default"
+   ],
+   "external_evidence": {
+    "dicom-rs-LICENSE-MIT": "77fbf925c55b05c210868fa639de038b4f01d9a19b9309f7db46f32ce0d5661f",
+    "dicom-rs-LICENSE-APACHE": "ae8a8e2f408f02b92bbaa5a4b482209288ec1d9dac85b5722b001040f1f13a9d",
+    "dcmtk-COPYRIGHT": "6c8ade56fa8742607397cf1652ce18d04a94c97b2d7d68fe69ebd407b1f214a0",
+    "dcmtk-OFFIS-notice": "74dbb31d1e404863b1e972c7a396b2c720e8c2f189ceae56a4730cea3d775da4",
+    "dcmtk-dicom.dic": "235128eca117534eb418487280f560285eb3322f1b5e773ffb9ece648fdf4634",
+    "nema-terms": "8a3873060752f4c65988145d125510f2816bc7c6ffcfd719fd0fa49c70fedd12",
+    "nema-ps3.6-notice": "41320b6cff786052cbc94ae2f6e68854cff36e8faf52bd905088ed29d137ff2b"
+   },
+   "evidence": {},
+   "source_notices": {
+    "src/tags.rs": "560bb7dc417794b7925010643e3d315482cd752857304118e8b0ea6791aae9a7"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "tags.rs declares DCMTK adaptation; the OFFIS general notice is attached as external evidence.",
+   "open_issues": [
+    "Dictionary data is derived from DICOM PS3.6 (uids.rs from the PS3.6 DocBook, tags.rs via DCMTK). NEMA's website terms prohibit reproduction without written consent and the PS3.6 notice grants nothing (evidence nema-terms, nema-ps3.6-notice). Whether identifiers and names are protectable is a legal decision for a human."
+   ]
+  },
+  {
+   "name": "dicom-encoding",
+   "version": "0.10.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "79b2af265310a0cd00114910fe94922a279a56202c8ad16fe927b0f6173614f7",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "default"
+   ],
+   "external_evidence": {
+    "dicom-rs-LICENSE-MIT": "77fbf925c55b05c210868fa639de038b4f01d9a19b9309f7db46f32ce0d5661f",
+    "dicom-rs-LICENSE-APACHE": "ae8a8e2f408f02b92bbaa5a4b482209288ec1d9dac85b5722b001040f1f13a9d"
+   },
+   "evidence": {},
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "dicom-object",
+   "version": "0.10.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "378b9d8872069f3a900c7ed66f1c3d55a647a2c29ccd3d3697b9e681e38601f8",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "dicom-rs-LICENSE-MIT": "77fbf925c55b05c210868fa639de038b4f01d9a19b9309f7db46f32ce0d5661f",
+    "dicom-rs-LICENSE-APACHE": "ae8a8e2f408f02b92bbaa5a4b482209288ec1d9dac85b5722b001040f1f13a9d"
+   },
+   "evidence": {},
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "dicom-parser",
+   "version": "0.10.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "515e403bfc31a96d639f6763794e9ca39315495f090dbc04ca66543fe6aa756b",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "dicom-rs-LICENSE-MIT": "77fbf925c55b05c210868fa639de038b4f01d9a19b9309f7db46f32ce0d5661f",
+    "dicom-rs-LICENSE-APACHE": "ae8a8e2f408f02b92bbaa5a4b482209288ec1d9dac85b5722b001040f1f13a9d"
+   },
+   "evidence": {},
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "dicom-transfer-syntax-registry",
+   "version": "0.10.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "93fccc295971fd942d8b1b3573229ca2d48746afd51df6650acf353313f1626f",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "dicom-rs-LICENSE-MIT": "77fbf925c55b05c210868fa639de038b4f01d9a19b9309f7db46f32ce0d5661f",
+    "dicom-rs-LICENSE-APACHE": "ae8a8e2f408f02b92bbaa5a4b482209288ec1d9dac85b5722b001040f1f13a9d"
+   },
+   "evidence": {},
+   "source_notices": {
+    "src/adapters/rle_lossless.rs": "da2a2e47911948791967ea517de2671f3aeb760b1241683a7110936e545bf01c"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "rle_lossless.rs (pydicom, image-tiff portions) is behind feature `rle`, which is disabled."
+  },
+  {
+   "name": "either",
+   "version": "1.19.0",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "default",
+    "std",
+    "use_std"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "encoding",
+   "version": "0.2.33",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "6b0d943856b990d12d3b55b359144ff341533e516d94098b1d3fc1ac666d36ec",
+   "license_declared": "MIT",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE.txt": "f35cb7760b1baf8636c53bf8fb1ffa1e7346d683c4de7788fae78c7de2d26b84"
+   },
+   "source_notices": {
+    "examples/recode.rs": "e96328e4606dd5715a9bb59204d1b2343cacd5940864ae7ba835dda2231e9e43",
+    "src/all.rs": "59e212b045a9521079853e316ac73d031f942feee41784a5f8e753a646a1e308",
+    "src/codec/ascii.rs": "9950259de2cf955ac568a8ae83750431f88d213fad0f0f45be4790ba7f85fdda",
+    "src/codec/error.rs": "dfa55e488df9f7aeafc7f60293204c38fdc183427cf4d5ccc012fa1ea15e9314",
+    "src/codec/japanese.rs": "c443373b245f6aae5da7dc18166ee1d088c0da8535f048cd99ded7c02903e558",
+    "src/codec/korean.rs": "847cf6c1622d5b992e63f944ea4fd81c8fb6115831b8e76e7b7b27e1ea6253a3",
+    "src/codec/simpchinese.rs": "601b45c054bdee3407336b32389810c77667a7aae74b6b7f6a7f3c7690f1ec8c",
+    "src/codec/singlebyte.rs": "204afbc5b839177db9995b70ac6d5710b01fc626b6f5186862bfc10728c6f2b5",
+    "src/codec/tradchinese.rs": "fbcdd1618ab276a7de199efe9cfc7dccd607c620058eadcd26ba3dc08328f37a",
+    "src/codec/utf_16.rs": "08964b3e2d2225cf60ec276d97229dc46c8d60e9770aa0052949d2d7002e8252",
+    "src/codec/utf_8.rs": "ae07e609db9345a98e59b90624dba10dd7d0bd1c600e0e094b191d4e98f3cacc",
+    "src/codec/whatwg.rs": "69030440cf97d7ce94725bee97ec3ff0457d22b02c56c7827e36a95f77ccc3a9",
+    "src/label.rs": "9aa3b4aa7cb38f509798fa1757e80ef4a845340fce94e60509c2be02c1adf1af",
+    "src/lib.rs": "6984375ad3ef2d8dc616e7b1edd3b6af366da5bd06fc3d2cc3119032cdf5dc3a",
+    "src/testutils.rs": "c1ba29344e5f7ebfb762953947cdfbe45d233a3dd5ce548dccf0e997c05bf3b5",
+    "src/types.rs": "f752da1082964ed0e239647ce5b375bdd6550c69adec6b66e2561a50c22ea615",
+    "src/util.rs": "4c0abca2fbc51cfb1e458b9527ceab14d410cde4f85e822952b02764eead28df"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "utf_8.rs carries B. Hoehrmann's MIT-style permission text in full, reproduced in the notices; other headers are the crate author's."
+  },
+  {
+   "name": "encoding-index-japanese",
+   "version": "1.20141219.5",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "04e8b2ff42e9a05335dbf8b5c6f7567e5591d0d916ccef4e0b1710d32a0d0c91",
+   "license_declared": "CC0-1.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "rust-encoding-LICENSE": "f35cb7760b1baf8636c53bf8fb1ffa1e7346d683c4de7788fae78c7de2d26b84",
+    "cc0-1.0-fragment": "a3188ee084a25d66bf300e4ca1d23acc9664b083b08629977d47294c7b9b45d5",
+    "cc0-1.0-text": "b48541c45fbc000c4a07ea8ecec31f2f4c5871db6ae8438e145498100b3d1f23"
+   },
+   "evidence": {},
+   "source_notices": {
+    "jis0208.rs": "7bf79ac654f0690a8768eed59d213205055cc52f1ec5da5e3733cb3130c011be",
+    "jis0212.rs": "e27fb912d768c93b0f13808b90ecde3cdfbde6a7f4d48f0771729f4c9c162248",
+    "lib.rs": "5ad0e2c8d93aa6ee7512aecf2ab1e08e6f726fd6e75774b9739f426be30b7cc8"
+   },
+   "selected": [
+    "CC0-1.0"
+   ],
+   "source_notice_review": "Generated index tables carry a public-domain dedication comment, reproduced in the notices."
+  },
+  {
+   "name": "encoding-index-korean",
+   "version": "1.20141219.5",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "4dc33fb8e6bcba213fe2f14275f0963fd16f0a02c878e3095ecfdf5bee529d81",
+   "license_declared": "CC0-1.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "rust-encoding-LICENSE": "f35cb7760b1baf8636c53bf8fb1ffa1e7346d683c4de7788fae78c7de2d26b84",
+    "cc0-1.0-fragment": "a3188ee084a25d66bf300e4ca1d23acc9664b083b08629977d47294c7b9b45d5",
+    "cc0-1.0-text": "b48541c45fbc000c4a07ea8ecec31f2f4c5871db6ae8438e145498100b3d1f23"
+   },
+   "evidence": {},
+   "source_notices": {
+    "euc_kr.rs": "4ab74056f5249a702526794dce421a93309f08b2b7a031d1d3382965062e78a8",
+    "lib.rs": "b0072f2da5005c169b990632cf3c125f77a87100d379c08af13a82e8a81303c9"
+   },
+   "selected": [
+    "CC0-1.0"
+   ],
+   "source_notice_review": "Generated index tables carry a public-domain dedication comment, reproduced in the notices."
+  },
+  {
+   "name": "encoding-index-simpchinese",
+   "version": "1.20141219.5",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "d87a7194909b9118fc707194baa434a4e3b0fb6a5a757c73c3adb07aa25031f7",
+   "license_declared": "CC0-1.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "rust-encoding-LICENSE": "f35cb7760b1baf8636c53bf8fb1ffa1e7346d683c4de7788fae78c7de2d26b84",
+    "cc0-1.0-fragment": "a3188ee084a25d66bf300e4ca1d23acc9664b083b08629977d47294c7b9b45d5",
+    "cc0-1.0-text": "b48541c45fbc000c4a07ea8ecec31f2f4c5871db6ae8438e145498100b3d1f23"
+   },
+   "evidence": {},
+   "source_notices": {
+    "gb18030.rs": "a30819a2406fce44054a2cf8e69b6804f1ddfeb9e3172cad852f438a3b1411bc",
+    "gb18030_ranges.rs": "a00ebad95b750667529f96a40f52460183672752859e9493aade441ebcbc421b",
+    "lib.rs": "b90a5825bb7e04a772712769602ce804a7586249282913b3f463aecaa6395525"
+   },
+   "selected": [
+    "CC0-1.0"
+   ],
+   "source_notice_review": "Generated index tables carry a public-domain dedication comment, reproduced in the notices."
+  },
+  {
+   "name": "encoding-index-singlebyte",
+   "version": "1.20141219.5",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "3351d5acffb224af9ca265f435b859c7c01537c0849754d3db3fdf2bfe2ae84a",
+   "license_declared": "CC0-1.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "rust-encoding-LICENSE": "f35cb7760b1baf8636c53bf8fb1ffa1e7346d683c4de7788fae78c7de2d26b84",
+    "cc0-1.0-fragment": "a3188ee084a25d66bf300e4ca1d23acc9664b083b08629977d47294c7b9b45d5",
+    "cc0-1.0-text": "b48541c45fbc000c4a07ea8ecec31f2f4c5871db6ae8438e145498100b3d1f23"
+   },
+   "evidence": {},
+   "source_notices": {
+    "ibm866.rs": "1e0573ff6593b0fb8bd12e4c1aeda0e9f0fa76d16c17bac59a70f3279ba0155b",
+    "iso_8859_10.rs": "0b314e0742774e64bc537dbe44a31897bb9839fb4dd9f96c34de63ba1af2c96d",
+    "iso_8859_13.rs": "25bb18be9c100311986577bf7289134b29aac507377822bd499d6751ff6f043c",
+    "iso_8859_14.rs": "9901f7d05354b4e094c37c418f6412db2a4e28caf01d792d9fb76d36121088a1",
+    "iso_8859_15.rs": "954a3822cc70d9ba06acdc6881c51fd69a49d964b685336fcd732d2057c90559",
+    "iso_8859_16.rs": "3810250d08c3a21e5ab3b94b55a976a9f1871fa320e764e41a2213e6f5d230c9",
+    "iso_8859_2.rs": "c1c889065975a652db9a20f092518913e208cc3cabfcb7804c7f384fff3a833b",
+    "iso_8859_3.rs": "0a0469a9a29fe216daa4e1d5ae910dbfe6a357763345c5d4a8027153391f22d9",
+    "iso_8859_4.rs": "3087cc8f326cc6f1063d3b6edaea46f954abcffa99fb8f4097226b9c5a389e96",
+    "iso_8859_5.rs": "d956f8bb128df2e83e17caf17d774aec2a1aeec21572893af80da43b35e59d90",
+    "iso_8859_6.rs": "ef5330f81a91224a2b73542492d8aa0d39cd6e9d06a3abaff4e1bcf64049b89d",
+    "iso_8859_7.rs": "ab5feddcfc1fb882921af54fc14a3ca828a2aebb37535ad13b4b8e24f47ed0a8",
+    "iso_8859_8.rs": "4457b4a1647a07e2d97d7f9e9e133d843f96b76763ce3368918d8332a990c00f",
+    "koi8_r.rs": "ef402fe2994e6db2aabc5c92854248248914f6f773da8c6b8fe7c23dcdbe33b8",
+    "koi8_u.rs": "478652941e0c04c66fa1a565d9bd3fabd2158044830bf4e3c196e65f3ea2a35b",
+    "lib.rs": "ed084677adbec8935f8bbd5429649790ae49658847a38f9b4bfe992cf527f93d",
+    "macintosh.rs": "a96c619a775c4e80261eca7459c1ffd963e11526a92cdf3bf5eca752c6559eba",
+    "windows_1250.rs": "762cbbc41706fed7b14c75d3ada83420e9052c6dbc1a0fbe1df1cb13a29eeaa7",
+    "windows_1251.rs": "7718f616e4e9ae7f0caf0a4088f0aadb012aacfe095e9a174cee6c7c55e2facd",
+    "windows_1252.rs": "1b8194e59e16a762063a8617728f5f506c5f6747d6817112b704344971cdbc1b",
+    "windows_1253.rs": "1bb8c08663df1cbe29494ee2c3460e60ec7e3c9de863460e5aa1958762378de8",
+    "windows_1254.rs": "9f4733403ea6c4f6bc1b93eb7acfabd71482e5ec1ae7b1b7f4c66d0904abe267",
+    "windows_1255.rs": "7935eb8ea5089420bfecdea16cc26fc2ecf3bb3126619db2d94199335a14fbff",
+    "windows_1256.rs": "bbe4c3fe8c941be17d00c93fe4f34ab4dd45c9f340ca04a76f37e98f6248ce5b",
+    "windows_1257.rs": "2f7dd9c4ed83097e610592e5aeab3f0dfabcda0307e65789773b4f12eb69adb8",
+    "windows_1258.rs": "d116555b35305406334ba1be5d0573bd8cc3a1b24b5c7c1638e5584d92e7c388",
+    "windows_874.rs": "689a86edebe7afe8bee1a4069fd45f6b1a6ccb054796d523bfc491ff0398f29c",
+    "x_mac_cyrillic.rs": "8eb215751e619148c725604d7ff95dc2eb6c5079f44e959a53962d6c42bc8cb4"
+   },
+   "selected": [
+    "CC0-1.0"
+   ],
+   "source_notice_review": "Generated index tables carry a public-domain dedication comment, reproduced in the notices."
+  },
+  {
+   "name": "encoding-index-tradchinese",
+   "version": "1.20141219.5",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "fd0e20d5688ce3cab59eb3ef3a2083a5c77bf496cb798dc6fcdb75f323890c18",
+   "license_declared": "CC0-1.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "rust-encoding-LICENSE": "f35cb7760b1baf8636c53bf8fb1ffa1e7346d683c4de7788fae78c7de2d26b84",
+    "cc0-1.0-fragment": "a3188ee084a25d66bf300e4ca1d23acc9664b083b08629977d47294c7b9b45d5",
+    "cc0-1.0-text": "b48541c45fbc000c4a07ea8ecec31f2f4c5871db6ae8438e145498100b3d1f23"
+   },
+   "evidence": {},
+   "source_notices": {
+    "big5.rs": "14da8b45e1adae62e29a1963d9d847a023194fe8d142675de0b8a607115401ba",
+    "lib.rs": "2cc70282b785473ac835bc789f6165ce017a3c594624a62f2009d7b4c782bb31"
+   },
+   "selected": [
+    "CC0-1.0"
+   ],
+   "source_notice_review": "Generated index tables carry a public-domain dedication comment, reproduced in the notices."
+  },
+  {
+   "name": "encoding_index_tests",
+   "version": "0.1.4",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "a246d82be1c9d791c5dfde9a2bd045fc3cbba3fa2b11ad558f27d01712f00569",
+   "license_declared": "CC0-1.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {
+    "rust-encoding-LICENSE": "f35cb7760b1baf8636c53bf8fb1ffa1e7346d683c4de7788fae78c7de2d26b84",
+    "cc0-1.0-fragment": "a3188ee084a25d66bf300e4ca1d23acc9664b083b08629977d47294c7b9b45d5",
+    "cc0-1.0-text": "b48541c45fbc000c4a07ea8ecec31f2f4c5871db6ae8438e145498100b3d1f23"
+   },
+   "evidence": {},
+   "source_notices": {
+    "index_tests.rs": "84750177833f1014df0eabdb62f8c0e59d46ae5b3c9fdc3df3247d7b05241991"
+   },
+   "selected": [
+    "CC0-1.0"
+   ],
+   "source_notice_review": "Test helper by the crate author."
+  },
+  {
+   "name": "find-msvc-tools",
+   "version": "0.1.18",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+   },
+   "source_notices": {
+    "src/com.rs": "253efb916349185f5f1797f4887ec53fec9ba480dac9c5986db2ffe49aa98529",
+    "src/setup_config.rs": "f7920236487109b3875ad2b0a632d29b472c0bbacfc715390d778920aa1735ac",
+    "src/winapi.rs": "b2c1db5806205215536dc520a57934418fef6707b39e69996b3f3a9ced7dda7e"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "winapi-rs portions state MIT OR Apache-2.0, same choice as the crate."
+  },
+  {
+   "name": "futures-core",
+   "version": "0.3.34",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+    "LICENSE-MIT": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "futures-task",
+   "version": "0.3.34",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+    "LICENSE-MIT": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "futures-util",
+   "version": "0.3.34",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "275c491d6d1160553c32fd6127061d7f9606c3ea25abfad6ca3f6ed088785427",
+    "LICENSE-MIT": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "heck",
+   "version": "0.5.0",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "build",
+    "dev"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "iana-time-zone",
+   "version": "0.1.65",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "696759d65dfe558ff7d9f031c76db19ec5c0767470fb67c4e8d990820d1e99c9",
+    "LICENSE-MIT": "da28ccc6b158fc2d8cccc74e99794b1cff1d29bd7bbeb019442fcf0c04c6cad9"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "iana-time-zone-haiku",
+   "version": "0.1.2",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "696759d65dfe558ff7d9f031c76db19ec5c0767470fb67c4e8d990820d1e99c9",
+    "LICENSE-MIT": "da28ccc6b158fc2d8cccc74e99794b1cff1d29bd7bbeb019442fcf0c04c6cad9"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "itertools",
+   "version": "0.15.0",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "default",
+    "use_alloc",
+    "use_std"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "js-sys",
+   "version": "0.3.107",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "lazy_static",
+   "version": "1.5.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   },
+   "source_notices": {
+    "src/core_lazy.rs": "dfb195f44a62b19a32542297edfd281bc40837e48905603dfec20d62b12711d0",
+    "src/inline_lazy.rs": "cd8a9babcc3af7d0d39f9874dc575a1da000f0d6048a66296f3ca197c2c00b46",
+    "src/lib.rs": "9478f4130a4dca55df412267b892717047555e3da4d23ea4eae24c5e40b5e027"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "Crate authors' own header."
+  },
+  {
+   "name": "libc",
+   "version": "0.2.191",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {
+    "linux-ioctl.rs": "3f43863e1b53c6e4220df4ec3111cae79aa7408631a0b6ad073adf900c344dff"
+   },
+   "evidence": {
+    "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "LICENSE-MIT": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e"
+   },
+   "source_notices": {
+    "src/macros.rs": "92519010beaf1da30837df7ebc2c34f141edde96b2866d55654810c1822dfbf8",
+    "src/unix/linux_like/mod.rs": "39afa8f72bdb7f6afa0dc9bed7e35ae0e78015dcbe520809a6324b8e58f3ca3c"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "linux_like/mod.rs says it was adapted from the Linux kernel tree; macros.rs takes from bytemuck.",
+   "open_issues": [
+    "linux_like/mod.rs ioctl helpers say they were adapted from a Linux kernel file marked SPDX GPL-2.0 (evidence linux-ioctl.rs); libc declares MIT OR Apache-2.0. Not compiled for Windows. Needs a human provenance/licensing decision before shipping or vendoring for other targets."
+   ]
+  },
+  {
+   "name": "log",
+   "version": "0.4.35",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "num-traits",
+   "version": "0.2.19",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "default",
+    "std"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "once_cell",
+   "version": "1.21.4",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "alloc",
+    "default",
+    "race",
+    "std"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "pin-project-lite",
+   "version": "0.2.19",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+   "license_declared": "Apache-2.0 OR MIT",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "proc-macro2",
+   "version": "1.0.107",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "build",
+    "dev"
+   ],
+   "features": [
+    "default",
+    "proc-macro"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "quote",
+   "version": "1.0.47",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "build",
+    "dev"
+   ],
+   "features": [
+    "default",
+    "proc-macro"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "rustversion",
+   "version": "1.0.23",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "safe-transmute",
+   "version": "0.11.3",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "3944826ff8fa8093089aba3acb4ef44b9446a99a16f3bf4e74af3f77d340ab7d",
+   "license_declared": "MIT",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "alloc",
+    "default",
+    "std"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE": "6e51948e0ca7bff08eb8416043f9775efbe134a82921d9327ae64bfba675ce4a"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "shlex",
+   "version": "2.0.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "553fffcd9b1cb158bc3e9edc35da85ca5c3b3d7d2e61c883ebcfa8a65814b583",
+    "LICENSE-MIT": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
+   },
+   "source_notices": {
+    "src/bytes.rs": "14ac6d79be6cd93543de6cbba8a4c07181aacf7d02d01a1e5f51b63a89bf11c0",
+    "src/lib.rs": "d707a605a9dbe52b48c53f5d0209ab457d1db535f10acad060883b6c3d8d7a91"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "Crate author's own header."
+  },
+  {
+   "name": "slab",
+   "version": "0.4.12",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5",
+   "license_declared": "MIT",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE": "8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "smallvec",
+   "version": "1.16.6",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "snafu",
+   "version": "0.9.2",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "e45cb604038abb7b926b679887b3226d8d0f23874b66623625a0454be425a4b7",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "alloc",
+    "default",
+    "rust_1_81",
+    "std"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "53231f493e357180e66a7f5c5c6e5027726976bc5dbb75abcff37b4710fe0133",
+    "LICENSE-MIT": "7003375a1162b7510d6f053c4a505a0771bbc38d674c4d0687ff6063c000b175"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "snafu-derive",
+   "version": "0.9.2",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "287f59010008f0d7cf5e3b03196d666c1acc46c8d3e9cf34c28a1a7157601e72",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "build",
+    "dev"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "53231f493e357180e66a7f5c5c6e5027726976bc5dbb75abcff37b4710fe0133",
+    "LICENSE-MIT": "7003375a1162b7510d6f053c4a505a0771bbc38d674c4d0687ff6063c000b175"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "syn",
+   "version": "2.0.119",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "build",
+    "dev"
+   ],
+   "features": [
+    "clone-impls",
+    "derive",
+    "full",
+    "parsing",
+    "printing",
+    "proc-macro",
+    "visit-mut"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   },
+   "source_notices": {
+    "tests/test_derive_input.rs": "c8f5dbac6482dadd0fab30d0b1fe3254869256c48ea68ea484cad7f7406c8568"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "Only a test file that is never compiled here."
+  },
+  {
+   "name": "syn",
+   "version": "3.0.10",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "build",
+    "dev"
+   ],
+   "features": [
+    "clone-impls",
+    "default",
+    "derive",
+    "extra-traits",
+    "full",
+    "parsing",
+    "printing",
+    "proc-macro",
+    "visit",
+    "visit-mut"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   },
+   "source_notices": {
+    "tests/test_derive_input.rs": "ac6fff053bded4ca30f88343cbf984a319119b58805f56058bd6ad61a1f60972"
+   },
+   "selected": [
+    "MIT"
+   ],
+   "source_notice_review": "Only a test file that is never compiled here."
+  },
+  {
+   "name": "tracing",
+   "version": "0.1.45",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77",
+   "license_declared": "MIT",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "attributes",
+    "default",
+    "std",
+    "tracing-attributes"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE": "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "tracing-attributes",
+   "version": "0.1.32",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64",
+   "license_declared": "MIT",
+   "scopes": [
+    "build",
+    "dev"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE": "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "tracing-core",
+   "version": "0.1.37",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f",
+   "license_declared": "MIT",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [
+    "std"
+   ],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE": "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1",
+    "src/spin/LICENSE": "58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "unicode-ident",
+   "version": "1.0.27",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+   "license_declared": "(MIT OR Apache-2.0) AND Unicode-3.0",
+   "scopes": [
+    "build",
+    "dev"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "LICENSE-UNICODE": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT",
+    "Unicode-3.0"
+   ],
+   "manual_reason": "Parenthesised AND expression: MIT chosen for the OR part, Unicode-3.0 applies to the generated tables; both texts are in the package."
+  },
+  {
+   "name": "wasm-bindgen",
+   "version": "0.2.130",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "wasm-bindgen-macro",
+   "version": "0.2.130",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "wasm-bindgen-macro-support",
+   "version": "0.2.130",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "wasm-bindgen-shared",
+   "version": "0.2.130",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "windows-core",
+   "version": "0.62.2",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+    "license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "windows-implement",
+   "version": "0.60.2",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+    "license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "windows-interface",
+   "version": "0.59.3",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+    "license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "windows-link",
+   "version": "0.2.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+    "license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "windows-result",
+   "version": "0.4.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+    "license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  },
+  {
+   "name": "windows-strings",
+   "version": "0.5.1",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "checksum": "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091",
+   "license_declared": "MIT OR Apache-2.0",
+   "scopes": [
+    "other-target"
+   ],
+   "features": [],
+   "external_evidence": {},
+   "evidence": {
+    "license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+    "license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+   },
+   "source_notices": {},
+   "selected": [
+    "MIT"
+   ]
+  }
+ ]
+}

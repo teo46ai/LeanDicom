@@ -1,0 +1,10 @@
+/target/
+.serena/
+.claude/settings.local.json
+*.dcm
+*.dicom
+*.log
+.env
+/artifacts/
+__pycache__/
+/Derleme/

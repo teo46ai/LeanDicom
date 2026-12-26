@@ -1,0 +1,38 @@
+[package]
+name = "lean-viewer"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+# The application. The UI and GPU dependencies are in this package only; the CPU core does not see them.
+# Default features of the dependencies are off: no clipboard, link opening, accessibility bridge,
+# embedded font or X11/Wayland.
+# Experimental, OFF by default: JPEG Lossless SV1 (.70). Only passes the feature on to the decoding layers.
+[features]
+# GPU slab. When off, MIP/MinIP are computed on the CPU only.
+default = ["projection"]
+projection = ["lean-gpu/projection"]
+jpeg-lossless = ["lean-decode/jpeg-lossless", "lean-dicom/jpeg-lossless", "lean-series-volume/jpeg-lossless"]
+# Experimental, OFF by default: narrow JPEG Baseline (.50). Independent of `jpeg-lossless`.
+jpeg-baseline = ["lean-decode/jpeg-baseline", "lean-dicom/jpeg-baseline", "lean-series-volume/jpeg-baseline"]
+
+[dependencies]
+egui = { version = "0.38.1", default-features = false }
+egui-winit = { version = "0.38.1", default-features = false }
+egui-wgpu = { version = "0.38.1", default-features = false }
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+wgpu = { version = "30.0.2", default-features = false, features = ["std", "dx12", "vulkan", "wgsl"] }
+lean-decode = { path = "../lean-decode" }
+lean-dicom = { path = "../lean-dicom" }
+lean-geometry = { path = "../lean-geometry" }
+lean-gpu = { path = "../lean-gpu", features = ["gpu"] }
+lean-index = { path = "../lean-index" }
+lean-mpr = { path = "../lean-mpr" }
+lean-platform-windows = { path = "../lean-platform-windows", features = ["shell"] }
+lean-series-volume = { path = "../lean-series-volume" }
+lean-volume = { path = "../lean-volume" }
+lean-render = { path = "../lean-render" }
+lean-resources = { path = "../lean-resources" }

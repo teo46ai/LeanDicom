@@ -1,0 +1,8 @@
+# Verbatim third-party evidence: hashed byte for byte, never reformatted.
+docs/licenses/** -text -whitespace
+# Generated, reproduces third-party license texts verbatim.
+THIRD_PARTY_NOTICES.md -whitespace
+# Shell scripts and the format-1 preference fixture must keep LF on checkout.
+*.sh text eol=lf
+tools/12c/fixtures/** text eol=lf
+LICENSE -text -whitespace

@@ -1,0 +1,1323 @@
+{
+ "schema": "leandicom-icon-provenance/1",
+ "note": "Regeneration and trace search. 'No trace' is not a statement that a drawing is original.",
+ "generator": "tools/10a/icons.py",
+ "data_file": "crates/lean-viewer/src/icons/data.rs",
+ "icons": 62,
+ "from_own_drawings": 27,
+ "from_design_sources": 35,
+ "source_not_in_tree": [],
+ "regenerated_and_equal": 62,
+ "regenerated_and_different": [],
+ "drawings_in_data_file_without_a_listed_icon": [],
+ "icons_with_traces": {
+  "folder-open": [
+   "comment"
+  ]
+ },
+ "repeatable_from_repository": true,
+ "icon_rows": [
+  {
+   "icon": "folder-open",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "folder-open.svg",
+   "sha256": "c34625d7b5c61b34ebf5e854e3a6c291fd2c41a3dfe734d1dd1c901f85c1be37",
+   "matches_data_file": true,
+   "traces": [
+    "comment"
+   ],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "slice-scroll",
+   "origin_in_data_file": "12B redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "slice-scroll.svg",
+   "sha256": "21961ce6535d5f26a03203f6562ee7809101427adf9a6ea8fb925d5e56b0cc60",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "line",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "window-level",
+   "origin_in_data_file": "12B redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "window-level.svg",
+   "sha256": "dc6faf5d94e0d09f1a95c1c7caacf109127142ddd165f8640363904fb3e0108b",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "pan",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "pan.svg",
+   "sha256": "6b50aa1b02e7adc3828ecb436c983e69b150414b070299639d361b7d0f6b0b8b",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "zoom",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "zoom.svg",
+   "sha256": "6759e6c92a0125e91f8dd5016a680e784e26481e5654b94725b07bae513c28d7",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "line",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "area-zoom",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "area-zoom.svg",
+   "sha256": "e5cddef4be5b8cdf7ecb587e759b737853735f668410b62c1f6de3b46b9c9fd0",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "line",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "measure-length",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "measure-length.svg",
+   "sha256": "02f70f708508ce64b585b6fd5b8ee18d59b5e790864aceb51319e922c0fc98f6",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "line"
+    ]
+   }
+  },
+  {
+   "icon": "measure-angle",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "measure-angle.svg",
+   "sha256": "6de86ef6de88ed606708305d870460231bc2d8f494fd81336038e081688617d8",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "measure-cobb",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "measure-cobb.svg",
+   "sha256": "9e675764e67f4acb38a9ed57d4ca677694226211b2948dd8493b50145c4f3903",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "roi-rectangle",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "roi-rectangle.svg",
+   "sha256": "6cd69c24bbf975136f0df9464b6db8ea7d45b3135a26d531408ab40c3607fc55",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "roi-ellipse",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "roi-ellipse.svg",
+   "sha256": "b885ef29468550ca2bc6b4427294c85454db44aec4f0d9a2967fb6d0ada5ac8f",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "roi-polygon",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "roi-polygon.svg",
+   "sha256": "00d68671129ed0f85f04fece4d85178048de414448a6fbec53b13ca6021aa734",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "polygon"
+    ]
+   }
+  },
+  {
+   "icon": "erase",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "erase.svg",
+   "sha256": "b41de145fac78ed6ca1e08567da3fa707512d1a918832d1f84b167723e8db58c",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "line",
+     "polygon"
+    ]
+   }
+  },
+  {
+   "icon": "undo",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "undo.svg",
+   "sha256": "88ccb186899c6f77287d7a3bc997d3ef510da2abe57b3ed7e39e55c65cd65554",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "polyline"
+    ]
+   }
+  },
+  {
+   "icon": "reset",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "reset.svg",
+   "sha256": "4a71c7c2315c6d484014dedad5cc50431e224ddc097665c23864917a49ceecee",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "fit",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "fit.svg",
+   "sha256": "b9ee640c3a2559f3e9e7a6ff5d4239d6dda9b1be7dfec5150a939829bb2ec021",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "invert",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "invert.svg",
+   "sha256": "ad33a3534c5aff8bbb0e3728283d5da9e78af7adb9e68da71fd5716538dbcbf8",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "cine",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "cine.svg",
+   "sha256": "88e613341d5d0425f986421d20ede31412c817991be9c3334aca127bf7ec1eb9",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "g",
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "rotate",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "rotate.svg",
+   "sha256": "f429b7bcbbbd72a785de7f0a39b57703e38c0f96766a8691f2846cfda5f7b3ab",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "polyline"
+    ]
+   }
+  },
+  {
+   "icon": "layout-2x2",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "layout-2x2.svg",
+   "sha256": "56fb4a33b5eefd269287ae48f4dc1c87f6a078d8b9b4261978ea964c1ae6e255",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "reference-lines",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "reference-lines.svg",
+   "sha256": "6c285f34fd813963ee439e5d077bd11a19ea09f59b9cc578b80ab9e12ed14959",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "line"
+    ]
+   }
+  },
+  {
+   "icon": "sync-scroll",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "sync-scroll.svg",
+   "sha256": "d6839186b55ebe099655764ec9c5a0ed6e1860c19556a31b81c44aca0f58fb09",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "polygon",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "mpr",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "mpr.svg",
+   "sha256": "8ab559fa083d17db3810ebd3c7de2be520a90c3cc708be8f720e7d60d5bc8e47",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "mip",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "mip.svg",
+   "sha256": "06cdbec1a48190c45cb913a3e7393d14081ba9ac6ff043c1077bc46e62c651b7",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "line",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "minip",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "minip.svg",
+   "sha256": "6dc266e56397134d40d5e030f8b3d300aef871c4cd5bb93bf0abba97c83a6a74",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "g",
+     "line",
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "volume-3d",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "volume-3d.svg",
+   "sha256": "94ede2368db9d46de60315c76e48e8e4dca687277fce6380f5df761e41deeed6",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "settings",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "settings.svg",
+   "sha256": "2f8547409c611863b82675cfa6ac07f65df753c4f6deffa400deb2a742922b46",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "info",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "info.svg",
+   "sha256": "34aedd740a58e44e1c15df2435953327274cae4515f2b2e3776aeba7bda88e46",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "selection-remove",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "selection-remove.svg",
+   "sha256": "ee94cbaad4a87e73fc1c5255a05ee0ccd5caf77e64d588e9c161fe82306886f0",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "selection-keep",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "selection-keep.svg",
+   "sha256": "52be97cb4f836dd31de68c1c912b4b72e085d3817a88649dcd08b11344109479",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "reset-projection",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "reset-projection.svg",
+   "sha256": "093355b6a293e7c54bd1a533763641aefc4668aa36f0a0ae670b3432ec9fb6cb",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "polyline",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "slab-thickness",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "slab-thickness.svg",
+   "sha256": "6083dbd8b75f2cd3537462f57e5e99abd68a1b34e32a4a722a88545247e3826d",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "opacity",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "opacity.svg",
+   "sha256": "8078460c181a5cf9f759c1860ef4025c117f477fc95b3a70dcca5bf23014b5ec",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "brightness",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "brightness.svg",
+   "sha256": "abfd8c550cfca3cb8a5a588d4533ced022dc2789f3f30d2045cc7685a7986da3",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "line"
+    ]
+   }
+  },
+  {
+   "icon": "crosshair",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "crosshair.svg",
+   "sha256": "f4b785e6421434b7104e7bffe8e0fe95704c491a73eb88c3cda86d3effc3ed9e",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "camera",
+   "origin_in_data_file": "design",
+   "mirrored_from": null,
+   "source": "repository:design",
+   "file": "camera.svg",
+   "sha256": "b501c619eff1537c6d7619413bcaeea49a34f0e62759dcc7c70e5152a36641ed",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "chevron-down",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "chevron-down.svg",
+   "sha256": "086acd355381555df31cb8a876d9f662bef8c4d1127ccd293871115190f87e67",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "close",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "close.svg",
+   "sha256": "b088e9d000fe32ddbc278ec7cac64faf70f5dd57de96718c438ba654cc1b3124",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "mirror-vertical",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "mirror-vertical.svg",
+   "sha256": "cee398d43cd901beb6d987ec0cbb04384543a85514d6949ce00c278e849c2d55",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "mirror-horizontal",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "mirror-horizontal.svg",
+   "sha256": "a0c94e41f763d226f6e1760dd9d537d049677cae36836d2e2e858b6159915a73",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "rotate-fine",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "rotate-fine.svg",
+   "sha256": "76d9698d6baf3ef63c91a263256cf42b6111f57cf2e2f09e08dba642f2a212dc",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "mark-square",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "mark-square.svg",
+   "sha256": "884fe62fc3e9bfc8decf7f578efdee910da35c62927a9cd3021436dd85b8eeef",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "mark-oval",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "mark-oval.svg",
+   "sha256": "11bcf9eb074fb8e71d6005b672887551274517ce4c5b6fc51f3155f568352d72",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "ellipse"
+    ]
+   }
+  },
+  {
+   "icon": "image-file",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "image-file.svg",
+   "sha256": "a83c3d2f4a95f8f90f06f3ab8c6d890d2bfc0a9fe640b76522a1021abd544777",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "save-disk",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "save-disk.svg",
+   "sha256": "c2d66bf1f4e05c471c731bdcb5086753e0f736d7984d47d136db5944ab7a6f52",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "mark-rect",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "mark-rect.svg",
+   "sha256": "f2c940872fc9a7f0aa254b1f0bbd382b2b18357dd30591f4050429b1925cbd68",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "study-list",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "study-list.svg",
+   "sha256": "4f38da96d9c9b06f235c2acb630cf33d7b1868dbdf37d41dccf2ad994edf917e",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "line"
+    ]
+   }
+  },
+  {
+   "icon": "plans",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "plans.svg",
+   "sha256": "438cfc4863a2ec125ebf838e969cb5cae44eb10e20a4bd7a2548a93a533a229b",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "sheet-grid",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "sheet-grid.svg",
+   "sha256": "6988f060fdf6892d37964bcd920fb3ee7b7003235e8a8f0f7005a804d3d3cce5",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "cinematic",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "cinematic.svg",
+   "sha256": "d39f0c16da5bb76e440fb54d36d2f5fe4f937bbcc2973764adf809cd964cd13a",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle",
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "vessel",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "vessel.svg",
+   "sha256": "b5e414c9ad386ccd1db2c736831f778f21545a1088b2d842b5980c00714df776",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "endo",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "endo.svg",
+   "sha256": "3a9bb4cc5605245a9953d138420839dab9a182b45885b0bb58ff6819720184f3",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "circle"
+    ]
+   }
+  },
+  {
+   "icon": "media-first",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "media-first.svg",
+   "sha256": "0d9231d8f787fc449217e0231232444c7f0d14d2c4942a1966e3201295f72152",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "media-prev",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "media-prev.svg",
+   "sha256": "d2dcad2a1e5255e40bc9178e939f74a527c29e46b417023b6f463355d3579ee8",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "media-play",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "media-play.svg",
+   "sha256": "1cd5ae287f06d9d98fabeee167aeaae1c84c6db782094a57f8f59bf5b2859156",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "media-pause",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "media-pause.svg",
+   "sha256": "54062f2a82b9a299ff39486a4f0a1477cfc2517e0a65b0d025ed1d3a01eda4ab",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "media-stop",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "media-stop.svg",
+   "sha256": "43576815892ddb736043e23d4dc2a1460e5bcc0a8894c250e4e6f1519bf6c875",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "media-next",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "media-next.svg",
+   "sha256": "470125592b9b8cd9be6790888c16718aef9ecae54b0eecf0f71f7eb7e505caad",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "media-last",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "media-last.svg",
+   "sha256": "879420bd2dfa8b719a7f2377b2d8b07d335b771534ddf0f55ee004e42e21e519",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "media-loop",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "media-loop.svg",
+   "sha256": "d92e732466fd6504968148d71bc74666b12c4910568a1d73b71aff9765af5a68",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path"
+    ]
+   }
+  },
+  {
+   "icon": "copy",
+   "origin_in_data_file": "10A redrawn",
+   "mirrored_from": null,
+   "source": "repository:own",
+   "file": "copy.svg",
+   "sha256": "9ea8a8e32b5c02d31e2207175eb47eaac38f1d25a42afed057d07f10edbd4aaf",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "rect"
+    ]
+   }
+  },
+  {
+   "icon": "rotate-left",
+   "origin_in_data_file": "design `rotate` mirror",
+   "mirrored_from": "rotate",
+   "source": "repository:design",
+   "file": "rotate.svg",
+   "sha256": "f429b7bcbbbd72a785de7f0a39b57703e38c0f96766a8691f2846cfda5f7b3ab",
+   "matches_data_file": true,
+   "traces": [],
+   "shape": {
+    "viewBox": "0 0 24 24",
+    "stroke-width": "1.7",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "elements": [
+     "path",
+     "polyline"
+    ]
+   }
+  }
+ ],
+ "application_icon": {
+  "LeanDicom-64.rgba": {
+   "bytes": 16384,
+   "sha256": "bfe22b09d1b25b72aef49f20957c4b2b44ed37df8a4fd67adbee77f1288930c8"
+  },
+  "LeanDicom.ico": {
+   "bytes": 189126,
+   "sha256": "f158498670e11840ffbb6f6e202f1423af35ebdae76b8d72e1736b0770a99fa7",
+   "images": [
+    {
+     "px": "16x16",
+     "bits": 32,
+     "bytes": 1128
+    },
+    {
+     "px": "20x20",
+     "bits": 32,
+     "bytes": 1720
+    },
+    {
+     "px": "24x24",
+     "bits": 32,
+     "bytes": 2440
+    },
+    {
+     "px": "32x32",
+     "bits": 32,
+     "bytes": 4264
+    },
+    {
+     "px": "40x40",
+     "bits": 32,
+     "bytes": 6760
+    },
+    {
+     "px": "48x48",
+     "bits": 32,
+     "bytes": 9640
+    },
+    {
+     "px": "64x64",
+     "bits": 32,
+     "bytes": 16936
+    },
+    {
+     "px": "96x96",
+     "bits": 32,
+     "bytes": 38056
+    },
+    {
+     "px": "128x128",
+     "bits": 32,
+     "bytes": 67624
+    },
+    {
+     "px": "256x256",
+     "bits": 32,
+     "bytes": 40392
+    }
+   ]
+  },
+  "LeanDicom.svg": {
+   "bytes": 1174,
+   "sha256": "eb162ade6d3b6acd4dc9467b1e36b5b482149fcf28888882fea64ce675a1459f",
+   "traces": [
+    "attribute:id"
+   ],
+   "shape": {
+    "viewBox": "0 0 256 256",
+    "stroke-width": null,
+    "stroke-linecap": null,
+    "stroke-linejoin": null,
+    "elements": [
+     "circle",
+     "defs",
+     "path",
+     "rect",
+     "stop"
+    ]
+   }
+  }
+ }
+}

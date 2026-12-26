@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="3.8"/>
+  <line x1="12" y1="3.85" x2="12" y2="5.4"/>
+  <line x1="12" y1="18.6" x2="12" y2="20.15"/>
+  <line x1="3.85" y1="12" x2="5.4" y2="12"/>
+  <line x1="18.6" y1="12" x2="20.15" y2="12"/>
+  <line x1="6.24" y1="6.24" x2="7.33" y2="7.33"/>
+  <line x1="16.67" y1="16.67" x2="17.76" y2="17.76"/>
+  <line x1="17.76" y1="6.24" x2="16.67" y2="7.33"/>
+  <line x1="6.24" y1="17.76" x2="7.33" y2="16.67"/>
+</svg>

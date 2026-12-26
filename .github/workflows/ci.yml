@@ -1,0 +1,80 @@
+# Checks of the source on Windows x64. Reads the repository, uses no secrets, uploads and
+# publishes nothing. Tests that need a graphics adapter are marked #[ignore] and do not run here;
+# docs/BUILDING.md says how to run them on a computer that has one.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      experimental:
+        description: Also check the builds with the experimental JPEG features
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: always
+  # The tests compute a lot: light optimization, with debug assertions and overflow checks kept.
+  CARGO_PROFILE_TEST_OPT_LEVEL: "1"
+  CARGO_PROFILE_DEV_OPT_LEVEL: "1"
+  RUSTUP_TOOLCHAIN: 1.100.1-x86_64-pc-windows-msvc
+
+jobs:
+  check:
+    name: Format, clippy, tests, release build
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust version of the project
+        run: rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal --component clippy --component rustfmt
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Tests without a graphics adapter
+        run: cargo test --workspace --locked --no-fail-fast
+      - name: Tests of the tools
+        run: python -m unittest discover -s tools -p "test_*.py"
+      - name: Privacy, approved pictures, Cargo.lock against the license inventory
+        run: python tools/release.py guard
+      - name: Fetch the packages
+        run: cargo fetch --locked
+      - name: Release build
+        run: python tools/release.py build
+      - name: Check the built program
+        run: python tools/release.py verify
+
+  experimental-jpeg:
+    name: Experimental ${{ matrix.features }}
+    if: github.event_name == 'workflow_dispatch' && inputs.experimental
+    runs-on: windows-2025
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        features: ["lean-viewer/jpeg-lossless", "lean-viewer/jpeg-baseline", "lean-viewer/jpeg-lossless,lean-viewer/jpeg-baseline"]
+    env:
+      FEATURES: ${{ matrix.features }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust version of the project
+        run: rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal --component clippy
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked --features $env:FEATURES -- -D warnings
+      - name: Tests without a graphics adapter
+        run: cargo test --workspace --locked --no-fail-fast --features $env:FEATURES

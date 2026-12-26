@@ -1,0 +1,15 @@
+[package]
+name = "lean-render"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+lean-pixel = { path = "../.." }
+lean-dicom = { path = "../lean-dicom" }
+lean-decode = { path = "../lean-decode" }
+lean-resources = { path = "../lean-resources" }
+
+[dev-dependencies]
+lean-index = { path = "../lean-index" }

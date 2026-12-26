@@ -1,0 +1,25 @@
+[package]
+name = "lean-dicom"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+# Experimental, OFF by default: JPEG Lossless SV1 (.70) decoding. When off, `lean-jpeg-ll` is not built.
+[features]
+jpeg-lossless = ["dep:lean-jpeg-ll"]
+# Experimental, OFF by default: narrow JPEG Baseline (.50) decoding. Independent of `jpeg-lossless`;
+# neither turns the other on. When off, `lean-jpeg-baseline` is not built.
+jpeg-baseline = ["dep:lean-jpeg-baseline"]
+
+[dependencies]
+lean-jpeg-ll = { path = "../lean-jpeg-ll", optional = true }
+lean-jpeg-baseline = { path = "../lean-jpeg-baseline", optional = true }
+lean-geometry = { path = "../lean-geometry" }
+dicom-object = { version = "=0.10.1", default-features = false }
+dicom-core = { version = "=0.10.1", default-features = false }
+dicom-dictionary-std = { version = "=0.10.1", default-features = false }
+
+[[example]]
+name = "jpeg_verify"
+required-features = ["jpeg-lossless"]

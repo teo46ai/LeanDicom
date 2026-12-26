@@ -1,0 +1,22 @@
+# The author is given as an entity with one name: the copyright holder publishes under this name
+# only. No release date and no DOI are set, because no release has been published.
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "LeanDicom"
+abstract: >-
+  A DICOM viewer written in Rust for education, research, and software development: 2D viewing,
+  measurements, multiplanar reconstruction, MIP and MinIP, 3D volume views, path-traced
+  volume rendering, vessel analysis and virtual endoscopy. Not intended for clinical use.
+authors:
+  - name: "teo46ai"
+repository-code: "https://github.com/teo46ai/LeanDicom"
+url: "https://github.com/teo46ai/LeanDicom"
+version: "0.1.0"
+license: Apache-2.0
+keywords:
+  - DICOM
+  - medical imaging
+  - volume rendering
+  - multiplanar reconstruction
+  - Rust

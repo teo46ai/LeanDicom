@@ -1,0 +1,1244 @@
+{
+ "review": "Engineering review (AI-assisted), iteration 13A. Every block was read; the kind and the note say what it is and why it needs nothing more than its place in the notices. Not legal advice, not a human approval. Edit by hand only; a block whose text changes gets a new key and is unreviewed.",
+ "kinds": {
+  "own-header": "the crate authors' own copyright or license header",
+  "dual-header": "a header that repeats the crate license choice, possibly naming an earlier project under the same choice",
+  "dedication": "a public-domain dedication",
+  "permissive-embedded": "third-party code whose permissive terms are carried whole in the block",
+  "third-party-origin": "code or data taken from another project; the note says where its terms are",
+  "reference-only": "a pointer to a source that is not built into the product",
+  "false-positive": "not a notice"
+ },
+ "blocks": {
+  "2a3bf0b887c33a6e897f3acdd6c74f958376725ae2c87c89083ad22fac409192": {
+   "kind": "dual-header",
+   "first_seen": "accesskit@0.25.2:src/geometry.rs",
+   "uses": 1,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "e333beeaa12f1b291c877fe434e2a48ec4ed3d334aba6e9d83079f640d57b348": {
+   "kind": "third-party-origin",
+   "first_seen": "accesskit@0.25.2:src/geometry.rs",
+   "uses": 1,
+   "note": "Kurbo code under the same Apache-2.0/MIT choice; the header is reproduced in the notices."
+  },
+  "78bd5a262a7b130ff777290d7a9a4adc27c1a8dd2ff687ab3ab552c112740a75": {
+   "kind": "dual-header",
+   "first_seen": "accesskit@0.25.2:src/lib.rs",
+   "uses": 1,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "9d184f959fbe0532d3f46aa657414825c539c6cc2625053ad670a252c6876ee9": {
+   "kind": "third-party-origin",
+   "first_seen": "accesskit@0.25.2:src/lib.rs",
+   "uses": 1,
+   "note": "Chromium accessibility code, BSD-3-Clause. The file names LICENSE.chromium, which the archive lacks; that text is attached as an external notice."
+  },
+  "dfbe8c98ae9455533f0ca85e160ed47cd74cd9cbbd42b52f4f57ff98ecb8a1a2": {
+   "kind": "permissive-embedded",
+   "first_seen": "android-activity@0.6.1:android-games-sdk/game-activity/prefab-src/modules/game-activity/include/game-activity/GameActivity.h",
+   "uses": 4,
+   "note": "Android Games SDK sources under Apache-2.0; Android only, never built for Windows."
+  },
+  "7365f05b6ee455dad9d60417051247bcf2b4a135037d734a6e0cf3ab26fb65c5": {
+   "kind": "permissive-embedded",
+   "first_seen": "android-activity@0.6.1:android-games-sdk/game-activity/prefab-src/modules/game-activity/include/game-activity/GameActivityEvents.h",
+   "uses": 2,
+   "note": "Android Games SDK sources under Apache-2.0; Android only, never built for Windows."
+  },
+  "8b6a2094899460b30b4c099430457d6faa7f9c950070f3aa79a2b7e12a9a6313": {
+   "kind": "permissive-embedded",
+   "first_seen": "android-activity@0.6.1:android-games-sdk/game-activity/prefab-src/modules/game-activity/include/game-activity/GameActivityLog.h",
+   "uses": 1,
+   "note": "Android Games SDK sources under Apache-2.0; Android only, never built for Windows."
+  },
+  "52885a164c94f4c26d4b9265f0375ed57e29dca6ba5e02b251221087375cccbc": {
+   "kind": "permissive-embedded",
+   "first_seen": "android-activity@0.6.1:android-games-sdk/include/common/gamesdk_common.h",
+   "uses": 1,
+   "note": "Android Games SDK sources under Apache-2.0; Android only, never built for Windows."
+  },
+  "e2c86cc3d0d17f642c3b7deb89c42c61d9ec6361fe71db8c08e6a1122204d6ae": {
+   "kind": "permissive-embedded",
+   "first_seen": "android-activity@0.6.1:android-games-sdk/src/common/system_utils.h",
+   "uses": 1,
+   "note": "Android Games SDK sources under Apache-2.0; Android only, never built for Windows."
+  },
+  "cc68bf7a76c2c1a5ee5d685c2b3c6b0c5c3218119562c9d5208e695bca4363a9": {
+   "kind": "own-header",
+   "first_seen": "chrono@0.4.46:src/format/parse.rs",
+   "uses": 1,
+   "note": "Crate author's own header pointing at the crate license file."
+  },
+  "3fa903312d29f993744f8405fb925cdc65a653025d3b6282b42dcd4ed8b51ff5": {
+   "kind": "third-party-origin",
+   "first_seen": "chrono@0.4.46:src/offset/local/tz_data.rs",
+   "uses": 1,
+   "note": "Parser ported from AOSP (Apache-2.0); compiled for Android and OpenHarmony only, not for Windows."
+  },
+  "0f72f60a9073277019d4121efea6112ff445ea496a6c1421bd17c36092c00f69": {
+   "kind": "own-header",
+   "first_seen": "color@0.3.3:examples/gradient.rs",
+   "uses": 20,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "1944cf752e3a0685585fd1aa403cc38e676fe4c730ab4dbc92591e9492111b74": {
+   "kind": "third-party-origin",
+   "first_seen": "cursor-icon@1.2.0:src/lib.rs",
+   "uses": 1,
+   "note": "Names and descriptions from a W3C specification; the W3C license block that follows in the same file covers it."
+  },
+  "79e1efda38b5726c0d6d28d682d8fe7e9e7f883db3f249d633e891a35f66d498": {
+   "kind": "permissive-embedded",
+   "first_seen": "cursor-icon@1.2.0:src/lib.rs",
+   "uses": 1,
+   "note": "W3C Software and Document License text or notice, carried whole in the file and reproduced in the notices."
+  },
+  "56b822ed62ade22be81a03c9501abf59dc30418fb62b2be802ec8aff37f30174": {
+   "kind": "permissive-embedded",
+   "first_seen": "cursor-icon@1.2.0:src/lib.rs",
+   "uses": 1,
+   "note": "W3C Software and Document License text or notice, carried whole in the file and reproduced in the notices."
+  },
+  "d759a1ac62a565dbccf1cb1c1b1a0f4e7d023b869d8a8f982f6b0a0e52d050b6": {
+   "kind": "third-party-origin",
+   "first_seen": "dicom-dictionary-std@0.10.1:src/tags.rs",
+   "uses": 1,
+   "note": "Tag table adapted from DCMTK dicom.dic (OFFIS, BSD-3-Clause); the OFFIS notice is attached as external evidence. The DICOM dictionary data itself is the open issue recorded for this package."
+  },
+  "3e5da6605bfa4b189c381b40fcb9d8ec6e13778397b230e1393fcac9452811b1": {
+   "kind": "third-party-origin",
+   "first_seen": "dicom-transfer-syntax-registry@0.10.1:src/adapters/rle_lossless.rs",
+   "uses": 1,
+   "note": "pydicom and image-tiff portions (both MIT-style); the file is behind the feature `rle`, which this workspace does not enable."
+  },
+  "68520a33b4991747009c8e079d2b1fceff7224df3aee04cedcf0025f10ac550b": {
+   "kind": "third-party-origin",
+   "first_seen": "dicom-transfer-syntax-registry@0.10.1:src/adapters/rle_lossless.rs",
+   "uses": 1,
+   "note": "pydicom and image-tiff portions (both MIT-style); the file is behind the feature `rle`, which this workspace does not enable."
+  },
+  "0b03475274ec1ff2c78803be75f95d451801a463a928892b8c0f2c2d83b2f88e": {
+   "kind": "own-header",
+   "first_seen": "document-features@0.2.12:lib.rs",
+   "uses": 1,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "8b81825e79994d98ec79cbd234a3ddaadf94a53f679dfc20cd566da580395062": {
+   "kind": "permissive-embedded",
+   "first_seen": "dpi@0.1.2:src/libm.rs",
+   "uses": 1,
+   "note": "MIT notice of the libm crate and its musl/FreeBSD origins, carried in the file and reproduced in the notices."
+  },
+  "19145aa0b2d54e272e01d60bdad8561ca6ccddf8951bbb3d1415ea3279493540": {
+   "kind": "third-party-origin",
+   "first_seen": "dpi@0.1.2:src/libm.rs",
+   "uses": 1,
+   "note": "Small functions copied from the libm crate (MIT); the notice block at the top of the same file covers them."
+  },
+  "7e82f66b13f11471e61eb0fd28e56c4c348a48a32c093371b2b18afe177e144d": {
+   "kind": "third-party-origin",
+   "first_seen": "dpi@0.1.2:src/libm.rs",
+   "uses": 1,
+   "note": "Small functions copied from the libm crate (MIT); the notice block at the top of the same file covers them."
+  },
+  "3b5dea61469170f237a7e087b4fefe04fb03fa690e38e6c60193557c56f2e5a1": {
+   "kind": "third-party-origin",
+   "first_seen": "dpi@0.1.2:src/libm.rs",
+   "uses": 1,
+   "note": "Small functions copied from the libm crate (MIT); the notice block at the top of the same file covers them."
+  },
+  "f216f1b5f0912843daf5eb31765c10d047843aa054e35fd85498345a5eec6e39": {
+   "kind": "third-party-origin",
+   "first_seen": "dpi@0.1.2:src/libm.rs",
+   "uses": 1,
+   "note": "Small functions copied from the libm crate (MIT); the notice block at the top of the same file covers them."
+  },
+  "7adec582328db2896e1ab333c506c5acdb05d18acfbf492ba3831e05653f13ce": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-japanese@1.20141219.5:jis0208.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "e5bffe2ef8d559410a81b64abdd7c9c4e8b9bec341dd83e7fc284601605683ab": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-japanese@1.20141219.5:jis0212.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "109bee66e0d409915233bf76d03315c21ae7bed716ffc009985436a15c0824ad": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-japanese@1.20141219.5:lib.rs",
+   "uses": 5,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "d06ee4c5f2cb8b7941227434862e2838d3affeb74f0f28eb82799a7dce3bcd72": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-korean@1.20141219.5:euc_kr.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "e940291b056b66fcbaa9da37c364766b30400cfbc2d74d0c9f4de0f705294b1d": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-simpchinese@1.20141219.5:gb18030.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "1deda4ccdd0cb56f975ba2ef9340eb51a91f739f5db0fd4ab1e119d2c50abe13": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-simpchinese@1.20141219.5:gb18030_ranges.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "f2fb7e352a5d4db950d9bd5b06655cd2538f30fd8694e9a7072f195a1b468375": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:ibm866.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "3b22024982ac96a843115b33493d68fe6f7d732f19d9c31197b93b5acf29de97": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_10.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "49b59e30f25d3f5ed0bdf5fbfc8fcae7517b19d5b53c892fd3130764e4c288d8": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_13.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "6de4be1059f8db249b1e71ccfbbedf2cf123e551133449a65f0d5944f851bcd5": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_14.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "442c6693262f376621d1f651cdac5270b5745af1894fc711ea7bead0f83f9a77": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_15.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "f3a40aca62362bcfbebca424c3bd8fa975ca3619eec97c9d95f454301c0fcb7f": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_16.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "5abf7e34403654ca93b94d9069a6ed115b8a55a2d3df919455923f623751517f": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_2.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "ef13ca9e25f601747470d440ebd250d35ebc96dc9ead44d23a6be0897d4b1305": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_3.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "6acd18cefb31ec57b0d83f2f614d513b59108c65fec45ee3ef6fca50afdf4149": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_4.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "e1b5ee61798826a3b0ca9f1a84756e79c134d6870db396dfc29821ff4b5e682a": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_5.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "cbdfb1897f1473a66d1877c43a68a49d847306637f7f4daaad20fbd3e61c62aa": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_6.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "bd9a296d18e75100c2d45a82c553d41e42d67d21136e6d49131c4d24dbf1674d": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_7.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "710c7bc1566f8ad1bebf2b72958668b91d1caa733c5bb648f778d79f6bd17d8e": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:iso_8859_8.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "3ab20e1711358618308e21ee4fa0ce60bd5f336f38fc794e11e83163327a404a": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:koi8_r.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "4098335db908297260c4c88c18be3f61de24227547f63772c098fd274dac615f": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:koi8_u.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "f429bb6a205aecd7a6baab79d53d97325b63cdb0a458dee3d903d46db32b25df": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:macintosh.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "942c95959d8ebb4c2da2cac9a5b5cbcbc731bb5fddda978d4ae7e722f822e992": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_1250.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "fdbb59f42ae9f34c0434f40477716f8bffa98cb0086e9cbd3f0232e3389c4929": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_1251.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "0b5f6a3f7fb08f5b42d102d5d43d23727e4a6e8243a9d0cb06bca1eb0489058f": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_1252.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "625d9de8eea4a64b941947be56f0ea2ebf2d17dd5b7fdfb1fafdfb8eadea0ff8": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_1253.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "270efaeee2b0eca7fe3203b399a4e714f9d291a0a1da63b5346a817417662331": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_1254.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "54504ef3669f9aa582e9198c1a1a113774c4fa710f570149ac6b3bcb7b3b9beb": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_1255.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "f58b0829f42725398653eacf7877d00192a0ab95001677741139308607f78c29": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_1256.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "4e288dfcb0eb06a574ff8ed3a5d558626829a3b8f2c90563dd70d9c01b9c195f": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_1257.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "8ac22a6dadb8a9f93c3c5e26d62c988dd5bb83940379dbdb87b34fba8e77175b": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_1258.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "93687fec62deba036649c68b07fde29354261afc53fdc47eebdb19faad3025f9": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:windows_874.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "e144684c002d00eb6191326ea69b9d8918f34b065f130c7f16144afa5cc611eb": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-singlebyte@1.20141219.5:x_mac_cyrillic.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "3c23e1f74a335f7dc2ccf297be502a25cdc23c4e2bec7d0746cbe079baefb41a": {
+   "kind": "dedication",
+   "first_seen": "encoding-index-tradchinese@1.20141219.5:big5.rs",
+   "uses": 1,
+   "note": "Public-domain (CC0) dedication of generated index data; reproduced in the notices."
+  },
+  "6ef16a1a8aa736fd8114fc7e681b41029f3f32d4aaa754ba908dab8893261dd3": {
+   "kind": "own-header",
+   "first_seen": "encoding@0.2.33:examples/recode.rs",
+   "uses": 1,
+   "note": "Crate author's own header pointing at the crate license file."
+  },
+  "0750ef6217d07e0d2eb6b4d190caa28c618c2e7eb199970516b18a0175d4df7e": {
+   "kind": "own-header",
+   "first_seen": "encoding@0.2.33:src/all.rs",
+   "uses": 1,
+   "note": "Crate author's own header pointing at the crate license file."
+  },
+  "b98d81dc718d769b6380fd50541844d61642d8075d897a2ce6ef43fb9346375c": {
+   "kind": "own-header",
+   "first_seen": "encoding@0.2.33:src/codec/ascii.rs",
+   "uses": 15,
+   "note": "Crate author's own header pointing at the crate license file."
+  },
+  "fcdfc11949529ec0c07f2f9f5fba207aa68197c1be2ab8e8475d1eaa0308a78d": {
+   "kind": "permissive-embedded",
+   "first_seen": "encoding@0.2.33:src/codec/utf_8.rs",
+   "uses": 1,
+   "note": "MIT-style permission text carried whole in the file and reproduced in the notices."
+  },
+  "5b37449585feb0d6fb4e9ef3f481d8e575c364c512dbdb8b9a912a75db65afe2": {
+   "kind": "third-party-origin",
+   "first_seen": "errno@0.3.15:src/unix.rs",
+   "uses": 1,
+   "note": "Adapted from the Rust standard library (MIT OR Apache-2.0, the same choice as the crate)."
+  },
+  "986de99769f1263f202aa22234ded9de013edae80aa1dcea6ec3f1581c71b5f6": {
+   "kind": "third-party-origin",
+   "first_seen": "errno@0.3.15:src/wasi.rs",
+   "uses": 1,
+   "note": "Adapted from the Rust standard library (MIT OR Apache-2.0, the same choice as the crate)."
+  },
+  "0d52b66c13d4f1b0c85028c504e5bdf17576e3ae7d358f90fb9714ba22aed261": {
+   "kind": "third-party-origin",
+   "first_seen": "errno@0.3.15:src/windows.rs",
+   "uses": 1,
+   "note": "Adapted from the Rust standard library (MIT OR Apache-2.0, the same choice as the crate)."
+  },
+  "f232d0ae98196752b3ec83dccb9fbd3929f045fb04479e8e3fa67351fab91558": {
+   "kind": "own-header",
+   "first_seen": "fearless_simd@1.3.0:examples/disable_avx2_for_one_function.rs",
+   "uses": 5,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "22b3be1c3c1d651073ea3009588d6c30194114c18b8f31d300e1d73a46936d2f": {
+   "kind": "own-header",
+   "first_seen": "fearless_simd@1.3.0:examples/sigmoid.rs",
+   "uses": 5,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "66ca87060bbd1550ec80a999c053721c6ca029d7aede7bd0e7da0f9b47ffc7dc": {
+   "kind": "own-header",
+   "first_seen": "fearless_simd@1.3.0:src/generated.rs",
+   "uses": 14,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "1f69791f113ff4ac5ecee35aa754afa92f46a84ae3ee3d20d702b75022fb5e7a": {
+   "kind": "dual-header",
+   "first_seen": "find-msvc-tools@0.1.18:src/com.rs",
+   "uses": 2,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "18d3e7d4e8e71ed6256ece99759e35db45eee6b2ef161872762d25bfcfdddf61": {
+   "kind": "dual-header",
+   "first_seen": "find-msvc-tools@0.1.18:src/winapi.rs",
+   "uses": 1,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "de57884d49c842d82fcb70bb13078d55e2bddd2813d47c0eb3b31d8d175efd68": {
+   "kind": "false-positive",
+   "first_seen": "font-types@0.12.7:src/name_id.rs",
+   "uses": 1,
+   "note": "Documentation of a font name identifier called \"Copyright\"; not a notice."
+  },
+  "82f8f58a1190c07ad6efc91a975a5e55d41509022fb7de4f2f2916f599e50909": {
+   "kind": "third-party-origin",
+   "first_seen": "getrandom@0.4.4:src/backends/rdrand.rs",
+   "uses": 1,
+   "note": "A self-test idea credited to a Linux kernel file (GPL-2.0). The RDRAND backend is not built for Windows; relevant only if another target is ever shipped."
+  },
+  "0add68d3984db764c95fde62aab9ec0192645a97f2f7896b050697280d9bf6ab": {
+   "kind": "own-header",
+   "first_seen": "glifo@0.5.0:src/atlas/cache.rs",
+   "uses": 26,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "8e6ebc155e813d5e5eda2af90ee02ab51fbf9c9fd9faccd481b258c93d330e7f": {
+   "kind": "own-header",
+   "first_seen": "glifo@0.5.0:src/colr.rs",
+   "uses": 4,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "4170b9c2b928d783bd4bd9adabfabd1b1cb4c9bd548b6f976df22e1ef1f9e9aa": {
+   "kind": "own-header",
+   "first_seen": "glifo@0.5.0:src/renderer.rs",
+   "uses": 1,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "3251fca3905bd2eb32177dea39de98bc70fe31d86188212d7e0be57da58da176": {
+   "kind": "reference-only",
+   "first_seen": "indexmap@2.15.0:src/map/tests.rs",
+   "uses": 4,
+   "note": "Test adapted from the Rust standard library tests; tests are not built into the product."
+  },
+  "b1bb707c91a44e7b2bd99241fa5c6c180f0f525d8cacaea40b5a3655334af04d": {
+   "kind": "reference-only",
+   "first_seen": "indexmap@2.15.0:src/map/tests.rs",
+   "uses": 2,
+   "note": "Test adapted from the Rust standard library tests; tests are not built into the product."
+  },
+  "ef29a58911e7d90c5cccfdaa4b886b676cd4ab9590033786e71589e89bbf3a21": {
+   "kind": "own-header",
+   "first_seen": "kurbo@0.13.1:benches/cubic.rs",
+   "uses": 9,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "937752c3b5310162385a465364de024c1f2c8fd59bf87b3c80dc0b85d69acab4": {
+   "kind": "own-header",
+   "first_seen": "kurbo@0.13.1:benches/cubic_arclen.rs",
+   "uses": 14,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "4fb32767b563b87cac2a4103e952759bca1c1594596ee94fe6288faa1d3b400a": {
+   "kind": "own-header",
+   "first_seen": "kurbo@0.13.1:benches/rect_expand.rs",
+   "uses": 3,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "327cd33e490e4a8992ef26189dead0058bac52c88bad0fc3d837c51213c82488": {
+   "kind": "own-header",
+   "first_seen": "kurbo@0.13.1:examples/circle.rs",
+   "uses": 10,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "20cca6b6d43dc59103fadfd6bbb95959bbc7fe14f93f073d32cbe76ea4752c47": {
+   "kind": "own-header",
+   "first_seen": "kurbo@0.13.1:examples/stroke.rs",
+   "uses": 15,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "667a3b2a73a26a8895c42ff230d28e95e11755fc667e8a3030a57756ea818732": {
+   "kind": "own-header",
+   "first_seen": "kurbo@0.13.1:src/expand.rs",
+   "uses": 1,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "620db15bacb1c7c7b914080ced608dbc86abcc01230f0cdfa5868a215aa18cf1": {
+   "kind": "own-header",
+   "first_seen": "kurbo@0.13.1:src/mindist.rs",
+   "uses": 3,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "0f949aac3cba540b012c8698fda314303ad776219bf692f0675edacb299e386c": {
+   "kind": "reference-only",
+   "first_seen": "kurbo@0.13.1:src/quadbez.rs",
+   "uses": 1,
+   "note": "Refers to a published analytical formula; no code origin is named."
+  },
+  "c9478e72e9d931815bb7896567ef3c3a401399be180628c75cd341124fa37497": {
+   "kind": "own-header",
+   "first_seen": "kurbo@0.13.1:src/stroke.rs",
+   "uses": 1,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "588665fcd1a77a03dcd2431ece0030652a2a4cbb55e72149778a4ac9d81582ba": {
+   "kind": "own-header",
+   "first_seen": "kurbo@0.13.1:src/triangle.rs",
+   "uses": 1,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "6a3c014a78d253b9056207a1812f9a36633486ae97ac454f92955d8c574888dc": {
+   "kind": "dual-header",
+   "first_seen": "lazy_static@1.5.1:src/core_lazy.rs",
+   "uses": 3,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "12d73c643c821d30cbfc9c6624b6dab17d58ed88afc3d72e256847fbac96cacb": {
+   "kind": "third-party-origin",
+   "first_seen": "libc@0.2.191:src/macros.rs",
+   "uses": 1,
+   "note": "A macro taken from bytemuck (Zlib OR Apache-2.0 OR MIT); libc is not built for Windows."
+  },
+  "1c1bb2094b206c5a6a3ee7aed6492619dae5918c7b62193d09c1cfd8377a58b0": {
+   "kind": "third-party-origin",
+   "first_seen": "libc@0.2.191:src/unix/linux_like/mod.rs",
+   "uses": 1,
+   "note": "ioctl helpers adapted from a Linux kernel file marked GPL-2.0; not built for Windows. This is the open issue recorded for libc."
+  },
+  "8b86f911178a927ec98ed85603c682840512ee7bb911c3818707a7fe15724ce9": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/acos.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "f689a5b32136c2b94555d2ff53c3e42f80cf079fc1f8674224529eff018d48f1": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/acosf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "7a7b1f622d33fe7fa4edf8bb47b7e41fe776a349f081eb421e3ee0b40a46638b": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/asin.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "4f805718e989edbbf62176d988c4e35179e52daef30b70be2d5274dd14bd2d74": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/asinf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "42919caf5d37204d3af709e8dacef3a03736d6a9817071b44ea76ae1b85f1dd2": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/atan.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "03efc34fcd2912764910a23cb07bab000b6b01169c1b42e05691a5155b623e0f": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/atan2.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "6d9b973277afe75e409fb3ef032d0854c226d93681853b5a288ca1fd33ca8841": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/atan2f.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "c94272f413ea3697c2d6f8b477e60339bb939a01d78682d8f082125137dcd92e": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/atanf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "949d458f7a96c93cad8a6438fbb4488ce2d528b0004ff2c6ca8cc751b559c416": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/cbrt.rs",
+   "uses": 1,
+   "note": "core-math routine, MIT, copyright line carried in the file and reproduced in the notices."
+  },
+  "14b555c3bc63ac1891b3ff7b57103d8e1c0978f91951d9e0400d066a195b4acf": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/cbrtf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "f53a3c97c9531345379adbe79db501062242feefd51de57162178585ea62788f": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/cos.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "f31fc3cb11f4e8ff98a6805b7117f4ab801ae76c5e46124a14a3202d4f2efe5a": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/cosf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "1c25cb925723bbdffee079e05075af75920ecfe0b557f30594b7c78370ee186d": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/erf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "0ec188d2afa3cc1d8f68a343458495474e3214982203168a61772ce0175c4dbc": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/erff.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "a94dcf195d33cf641a7d42c8ce5c08339e4c5b036ffa615ee970f3f59048bb51": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/exp.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "b24dea27b63aa91f44ce04d53d6e84d8b7a76faef78a2224ed2a751a6aa6c0bd": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/exp2.rs",
+   "uses": 1,
+   "note": "BSD terms carried whole in the file and reproduced in the notices."
+  },
+  "9b9ce313edd1fd1cdd9e16ec7ffe26e9b4ea644d4da334618edef2ef79d180fd": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/exp2f.rs",
+   "uses": 1,
+   "note": "BSD terms carried whole in the file and reproduced in the notices."
+  },
+  "a7cf90075284ef976dc37a4ee2cffdc886f8cb46c37b45af6108b6dc1e556f9a": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/expf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "a79ed076e0fe7d579c22afcc0b653a9499147adadec3c50b4e7c990b26fcf430": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/expm1.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "f273fa31c9f8406dd9fd0bfa51608460d8da804aa4072b49f7913e7119835ead": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/expm1f.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "36fcd181fb152e1716ef3b0c4fc384f2dd01e7d296e6c365867918e44856d720": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/j0.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "1581af5c2434b0539779e0db1bbf2e9638ef76f6aeba5cd8ca72e6615d5d87d1": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/j0f.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "6455581f61de53de9d70aa0cfe917a18a89d64e2cac9a9499d784d8ec1dc7ad0": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/j1.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "7816ffadcb2a7dad8927f20336dc3fa1a5146f484df3d554816c6cf7fbb8082e": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/j1f.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "6ada1facd44cb9ea05029f626c2d614aa1296d45ca88228e7c605b71499f2b07": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/jn.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "5cfe02808371b32df7637367b19dccb56e95ab1518fe74714656bc0f371c86a3": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/jnf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "50dc54cee8b36780c535e15a6d30d75226fe2bdb81d450e375118e42bd3bc659": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/k_cos.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "4861b9600e822ddb00613f269b8311a6d5704cc584672448a70f2a2084e1aaf5": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/k_cosf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "a04bfa8426560b34a6dc330fb3f55ebc8def1092f0cf2faf86093bcd5d7c82aa": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/k_sin.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "7e5218c69ead39c2e35ca636cbe0bbb0822008db29bb63eb8718a1578751067e": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/k_sinf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "68726120d836ef745923a5412ad99f724cec7a97e053c0b1c1dd6639336c167e": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/k_tan.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "5be9ed68118a8122e6b6dc2b76ea2bd7025387b8abae255501036c08fbc8243b": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/k_tanf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "65615dfd8bf16a44f33e234cfb7af23fc1e621de014e19cbed30245bf0e5b96b": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/lgamma_r.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "c58bd8ba167a60a694821a12ec057e2aba3e7d6c28a8676dad52fa3a0218ba22": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/lgammaf_r.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "92afd4a3e7ec55bf3cd4002cb06fb30bf7317e26f1d210ac31c1694b5ed7a7f1": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/log.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "fae265bf7f0e13750cdf710149f5f0c1ea9609ce54674b2529644d68e9bbd681": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/log10.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "11b50a616f4c26da65b7709429faaa7f8d7688fb1cd56a41307edd8d0d160e69": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/log10f.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "8aa62edd474e4d8397d3ce2e4a798a40dfb1cbbabf26be4be823ee56912c4f1e": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/log1p.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "6bbabcce221d819b7898c9be83ecd6368373d59d7aec91fccdd6ec22007d3c94": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/log1pf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "b76c4ab1e75c01803e846ae26a8aefe9cb6fa6b5fbd15b16cf0193e0bdd1ed2c": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/log2.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "f4a67e279e7b6faffd3db096f9401f062d69716730a7d3f9a7949aaa1463caa2": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/log2f.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "ca6ba06b1cf1fd8402827f88a97c9fd18c870eac0f710e279de46c2761c9b292": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/logf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "9e3aaf9a88fd80b3a08b2928d56677ffb5b10c24c6e45adac1bbeade2bb533ab": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/pow.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "9d2b6a1e5ff462a4662482f8f2f1d43e54af082d42d384f96c2807517f422050": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/powf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "370d3d0ecd600731cb6b225e4a037d18d9ab48fac6a463563f088227c2fd0964": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/rem_pio2.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "3124b8bf9738e484a25b6093e36125354ee5d0eaf8429a65c07889b8224186ea": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/rem_pio2_large.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "2ad22ff8abb47927c3735fd43f956346e7cccc569a4f91aba714598dc3514c78": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/rem_pio2f.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "aa31720e0a22f01d45849f4f5badc7a75fbabc8073b08df329baa9305cf2c682": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/sin.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "b3bf6af09fdf95e4b646a7f935eace3bb6a1360f8d16454c5736970e207f09cb": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/sincos.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "582a399b680a86bbf1c225828171737a0568cb0df31d7debb3bd1d556f9dca0f": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/sincosf.rs",
+   "uses": 2,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "55f8c07ba50f2632bd68ae5e36f2acbc349aa9f8b890ffaeb99a5cb39b8fbf49": {
+   "kind": "third-party-origin",
+   "first_seen": "libm@0.2.16:src/math/support/hex_float.rs",
+   "uses": 1,
+   "note": "Debug formatting routine adapted from hexfloat2 (declared MIT, author Eric Seppanen). That repository has no license file at the named commit, so no text can be attached; the credit line stays in the notices."
+  },
+  "3c85590cea896eaab7cb8a8f4474902c6b44fb0d67ee569737cac1942f9933a9": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/tan.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "7e590eb28a437f3dfc3a25bf850fff94d445cd0a0954ad906d70e19d82ad7e26": {
+   "kind": "permissive-embedded",
+   "first_seen": "libm@0.2.16:src/math/tanf.rs",
+   "uses": 1,
+   "note": "Math routine from FreeBSD msun; the Sun permission notice is carried in the file and reproduced in the notices."
+  },
+  "acab8008b87055fbbeb0961c264d6c6726aa2732890b893a3c8eb25999458a4f": {
+   "kind": "own-header",
+   "first_seen": "linebender_resource_handle@0.1.1:src/blob.rs",
+   "uses": 2,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "e6911086fe2be8d6479b5cb139a8adecfd1f2182b8f217baaa34b0ae3097ad1f": {
+   "kind": "own-header",
+   "first_seen": "linebender_resource_handle@0.1.1:src/lib.rs",
+   "uses": 1,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "a89b64bf8560d44b77070ff7c8ab3a8b9eca8fbcc8360a3d8e8e9ab0dbc7a521": {
+   "kind": "dual-header",
+   "first_seen": "lock_api@0.4.14:src/lib.rs",
+   "uses": 3,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "903fb9aff6d1777a054067b53a00092a74507afc78aaeac3638e27b230c6e796": {
+   "kind": "dual-header",
+   "first_seen": "lock_api@0.4.14:src/rwlock.rs",
+   "uses": 28,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "478ce73d24624b2a125102805fe5caca47c9da0bd0f7a2d813f04ce69bc1fa75": {
+   "kind": "dual-header",
+   "first_seen": "nohash-hasher@0.2.0:src/lib.rs",
+   "uses": 1,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "e67b3c331060c54370022a3557e68574180dab36857526b73d1fa3d21824b7e1": {
+   "kind": "third-party-origin",
+   "first_seen": "orbclient@0.3.55:src/renderer.rs",
+   "uses": 1,
+   "note": "Line routine adapted from a Rosetta Code page (site content is under the GNU FDL). Redox only, never built for Windows."
+  },
+  "01a987c497de49692d4882670b01bf573f57f833c57743b877357b0987173b64": {
+   "kind": "own-header",
+   "first_seen": "peniko@0.6.1:src/blend.rs",
+   "uses": 6,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "4df4ffb24d63efe5b3a28b17c04fe2de9ff0d2299547225865cfa21168e09c8f": {
+   "kind": "own-header",
+   "first_seen": "peniko@0.6.1:src/impl_bytemuck.rs",
+   "uses": 1,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "8e568b115abf729c390b6d8ae0b50ec5e35f8bea9c6db1d97cfcb7f1db18ca87": {
+   "kind": "third-party-origin",
+   "first_seen": "polling@3.12.0:src/iocp/mod.rs",
+   "uses": 2,
+   "note": "Taken from the Rust repository (MIT OR Apache-2.0); not built for Windows in this graph."
+  },
+  "e4e995ff3589f3233ab15d44c17107818ec428c3067b676e8deef46f539e8d7f": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic-util@0.2.8:src/arc.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "7bf5f86f92caba9b51a85e3025518067cbe54f48d85e6542a6bffe9566553daa": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic-util@0.2.8:src/task.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "9e2bf2a77250d0fd995692e5102d8f71d9b0acc60e0d392f496941cc05a17ebc": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic@1.15.0:build.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "a7c0d5dbacff932067b5fda46be99d33ff236fb329feaba9bd4bed767816bf68": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic@1.15.0:src/imp/fallback/mod.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "7304e3560badfb5be68f0c4280f5551fb54860b5b5068cc825ba231b90f11557": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic@1.15.0:src/imp/fallback/seq_lock.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "d9c9ad95f07877d0ac7604d6b1a3ef15be3ca35b6d9d835cb6b3621ef9d1f69e": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic@1.15.0:src/imp/fallback/seq_lock_common.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "886a456ae1a4c98af9d1bc78ecabbe8659085af5aa00575aeee4ccf313dce7b6": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic@1.15.0:src/imp/fallback/seq_lock_wide.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "086dc51fc4810406d378fb6270d2ef8b087493fde030761b7c4a50b49617c08d": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic@1.15.0:src/imp/fallback/utils.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "740e45a56123f6de6d1aa29e4d1ce795e4008aca1c98aa41f30fd57105fd13e6": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic@1.15.0:src/imp/fallback/utils.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "b3d378b4f835b7e34dc430c941314ec113823f2ddb2734341dbae45cb291811c": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic@1.15.0:src/utils.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "3074fd0b867c47612cf2c4f014c777050f2a83b127396296b630bb3bd8c8a701": {
+   "kind": "third-party-origin",
+   "first_seen": "portable-atomic@1.15.0:src/utils.rs",
+   "uses": 1,
+   "note": "Based on the Rust standard library, crossbeam, memchr or atomic-maybe-uninit, all under permissive terms; not built for Windows in this graph."
+  },
+  "fe0a2b67da6abc69a697533b8e85fc64b39eec92f6c396e8cee36c70778bca7a": {
+   "kind": "false-positive",
+   "first_seen": "read-fonts@0.46.0:src/ps/cff/v1.rs",
+   "uses": 1,
+   "note": "Documentation of a font name identifier called \"Copyright\"; not a notice."
+  },
+  "d2f5ca0f30b82d4d0a0bf7b8d19b6eb10056bbaad0f79074cd55ba6b60efd5b6": {
+   "kind": "reference-only",
+   "first_seen": "read-fonts@0.46.0:src/tables/aat.rs",
+   "uses": 1,
+   "note": "Test data or a test adapted from a reference manual, a font or fontTools; inside #[cfg(test)], not built into the product."
+  },
+  "0f94a7360f05e236238cd92f5bd5f0a85d1ad3ef1d23aa48b295c22c6b319024": {
+   "kind": "reference-only",
+   "first_seen": "read-fonts@0.46.0:src/tables/aat.rs",
+   "uses": 1,
+   "note": "Test data or a test adapted from a reference manual, a font or fontTools; inside #[cfg(test)], not built into the product."
+  },
+  "670477bc753fafb2585451f399c1fdcc3e0170efd901304ceac7a419172c6a3a": {
+   "kind": "third-party-origin",
+   "first_seen": "read-fonts@0.46.0:src/tables/glyf.rs",
+   "uses": 1,
+   "note": "One function taken from ttf-parser (MIT OR Apache-2.0) without its copyright line; the ttf-parser license text is attached as an external notice."
+  },
+  "29e7e7a66c1d6aaab1c9e0fb0c37cc149045f383a1769e8f43e5b4bee0a79848": {
+   "kind": "reference-only",
+   "first_seen": "read-fonts@0.46.0:src/tables/glyf/bytecode/decode.rs",
+   "uses": 1,
+   "note": "Test data or a test adapted from a reference manual, a font or fontTools; inside #[cfg(test)], not built into the product."
+  },
+  "672ecb7774bb1beb0e628ebda4f38996fc70d6bcfc6a7c954d61db3b0743c563": {
+   "kind": "reference-only",
+   "first_seen": "read-fonts@0.46.0:src/tables/variations.rs",
+   "uses": 1,
+   "note": "Test data or a test adapted from a reference manual, a font or fontTools; inside #[cfg(test)], not built into the product."
+  },
+  "42bad60312b985576cd40e859a7afe6dc6b2d5e048a2193e34d2f03577ba78fe": {
+   "kind": "dual-header",
+   "first_seen": "rustc_version@0.4.1:src/lib.rs",
+   "uses": 1,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "b7090253cf5f1c2845eb4432f31d8dcda83dd3e3229aae0d534b94af331fc776": {
+   "kind": "dual-header",
+   "first_seen": "shlex@2.0.1:src/bytes.rs",
+   "uses": 2,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "b9ebd258c34bf2f4b7525714cea038ec31d26a0d717166891ce177eec3f40e08": {
+   "kind": "own-header",
+   "first_seen": "stable_deref_trait@1.2.1:src/lib.rs",
+   "uses": 1,
+   "note": "Crate author's own copyright line."
+  },
+  "86aeab9669f3b62ae6921d4f0e6b93f9e6d3302b83c0e81ec77fd6ebc6538e91": {
+   "kind": "reference-only",
+   "first_seen": "syn@2.0.119:tests/test_derive_input.rs",
+   "uses": 2,
+   "note": "Only a test file that is never compiled here."
+  },
+  "239617059bad030aafc0ae08c0da7d14fc1dbd545f0684deb3b2784e377c0a8e": {
+   "kind": "dual-header",
+   "first_seen": "uuid@1.29.3:src/builder.rs",
+   "uses": 6,
+   "note": "File header with the same Apache-2.0/MIT choice as the crate."
+  },
+  "ffa49894dba6ef052655193a58cffe525759097d1fbb2807697da2f00f39ad1b": {
+   "kind": "own-header",
+   "first_seen": "vello_common@0.4.0:src/blurred_rounded_rect.rs",
+   "uses": 55,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "97654e3134f785c0c02a7993578f373d0492629c061b1902fc2101a3f7ecadcb": {
+   "kind": "own-header",
+   "first_seen": "vello_common@0.4.0:src/pico_svg.rs",
+   "uses": 1,
+   "note": "Crate authors' own file header naming the crate license."
+  },
+  "39101246d3c2ccbd45df637453ea6d492c59d4475e740d112e1ea39e1d1a7590": {
+   "kind": "third-party-origin",
+   "first_seen": "vello_cpu@0.4.0:src/fine/highp/blend.rs",
+   "uses": 1,
+   "note": "Blend helpers adapted from tiny-skia (BSD-3-Clause, with Skia origins) without its notice; the tiny-skia license text is attached as an external notice."
+  },
+  "b75bd6e796f8feb12809448d2992d686c66dde854812890134b149b35097f8bf": {
+   "kind": "false-positive",
+   "first_seen": "web-time@1.1.0:src/lib.rs",
+   "uses": 1,
+   "note": "Crate documentation; the match is on its license section."
+  },
+  "ec3deaf5729770f052dba1f803421fb42462b0169a9cad4d0fe26a8bf54c13a1": {
+   "kind": "third-party-origin",
+   "first_seen": "winit@0.30.13:src/keyboard.rs",
+   "uses": 1,
+   "note": "Names and descriptions from a W3C specification; the W3C license block that follows in the same file covers it."
+  },
+  "428d8ae505f2254ec4825242ed11dd71e74bcaa046f5809316bfdac4ec2556a5": {
+   "kind": "permissive-embedded",
+   "first_seen": "winit@0.30.13:src/keyboard.rs",
+   "uses": 1,
+   "note": "W3C Software and Document License text or notice, carried whole in the file and reproduced in the notices."
+  },
+  "02c137054e2845cdb5362b72c31d329429b41a0bb3721d73f92aa4860e092013": {
+   "kind": "permissive-embedded",
+   "first_seen": "winit@0.30.13:src/keyboard.rs",
+   "uses": 1,
+   "note": "W3C Software and Document License text or notice, carried whole in the file and reproduced in the notices."
+  },
+  "5b35008d5c91a72448fae1da59d6dfe8edca96f39e39c12012053837d0aa42c9": {
+   "kind": "reference-only",
+   "first_seen": "winit@0.30.13:src/platform_impl/web/cursor.rs",
+   "uses": 1,
+   "note": "Refers to code of the same project; web target only."
+  },
+  "9341546465e9f9719d5b0cf1c20f7ae8c95cf94856da280876960599d91ce1f3": {
+   "kind": "own-header",
+   "first_seen": "xkeysym@0.2.1:examples/x11rb.rs",
+   "uses": 1,
+   "note": "Crate author's own header naming the crate license."
+  },
+  "b0a4d15a18d2999d1ca652809a21bba17a88e5a13ba7f6d332e25ba07f9af698": {
+   "kind": "own-header",
+   "first_seen": "xkeysym@0.2.1:src/automatically_generated.rs",
+   "uses": 1,
+   "note": "Crate author's own header naming the crate license."
+  },
+  "7129d765679de596df6c95565851bebeebd42ab14e0915cd6ca9edce59403af1": {
+   "kind": "own-header",
+   "first_seen": "xkeysym@0.2.1:src/lib.rs",
+   "uses": 1,
+   "note": "Crate author's own header naming the crate license."
+  },
+  "b10f10f50b330032d27d4ffe985901a8bb906fd37ebcab3ace16f9a48f00678d": {
+   "kind": "permissive-embedded",
+   "first_seen": "xkeysym@0.2.1:src/lib.rs",
+   "uses": 1,
+   "note": "MIT/X11 permission text carried whole in the file; not built for Windows."
+  },
+  "7e1d26e2d548b5c0de9bfbdc734061c564e70c608e22b7eacfb271cdf24b5163": {
+   "kind": "own-header",
+   "first_seen": "zerocopy-derive@0.8.66:src/derive/project.rs",
+   "uses": 2,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "e80ef9dba1f158022e0d2bf95c621d071a0e56cb122ae0c67ea42f7d881365b9": {
+   "kind": "third-party-origin",
+   "first_seen": "zerocopy-derive@0.8.66:src/output_tests/mod.rs",
+   "uses": 1,
+   "note": "Test helper adapted from synstructure (MIT); tests are not built into the product."
+  },
+  "d082470b0a6ae5408d62469054d71695907e820f88770da368455178f91f0a36": {
+   "kind": "own-header",
+   "first_seen": "zerocopy-derive@0.8.66:tests/issue_2835.rs",
+   "uses": 3,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "7bfe7aee6944e09e3cd439c545e3f66e806037488b356ac06202fc1d76718671": {
+   "kind": "own-header",
+   "first_seen": "zerocopy-derive@0.8.66:tests/project.rs",
+   "uses": 1,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "b5218bac209bd7b50810416b08e3aff21a6d5a85adaed4034ecc547b165e039d": {
+   "kind": "own-header",
+   "first_seen": "zerocopy-derive@0.8.66:tests/project_enum.rs",
+   "uses": 2,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "12899c840240ebaeb8e98b073fa2e99e2c8600be2f92b1c52c7d9dc05225289c": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:benches/ref_type_bytes_dynamic_padding.rs",
+   "uses": 52,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "4226cb981918e528e86110581f56c49028c8b61c3bf377a9e851b769f7dd120c": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:build.rs",
+   "uses": 7,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "d4c4c8721609b655f6bd4355ff48591bf98df7f846c8b4e6c538f22f2898cdd2": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:src/byte_slice.rs",
+   "uses": 3,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "8473470dcdf30e2b2adc789ad0fd4d3fa2675fa0bb324257e0551000f97f3955": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:src/byteorder.rs",
+   "uses": 4,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "0a11122fc5b97dc63f1134055ad9cd46d8b362ceb32fb91cf346afcd386366fa": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:src/doctests.rs",
+   "uses": 2,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "a83068bac88669bc1759058fbc73611bdcea0c2a6dfa48ee5428ac46c87c8594": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:src/lib.rs",
+   "uses": 1,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "67e153dcd491227a22891f89cd19d5185cb1a05ffe7cd32110aee6a62f7b9a42": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:src/pointer/mod.rs",
+   "uses": 5,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "57b540adfaa4c1f77cfca3e8052da0ea6ade176d29e9d8194b3e0e50342dc442": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:src/pointer/transmute.rs",
+   "uses": 1,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "503bf172ec20b95f2fa5a67a819f82773e11c8efe35697d4789b178ff6497ae4": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:src/util/macro_util.rs",
+   "uses": 1,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "aa0f74abeba6a788f81691f9c1ed32ada995b8c48c309b49419de01d50fdb6d1": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:tests/ui.rs",
+   "uses": 23,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "f2fb2618e190dc53cf8e28398bc5f649748f54800580e9c5d14be17bcf31b421": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:tests/ui/diagnostic-not-implemented.rs",
+   "uses": 4,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "0006e5b21befc8f9b2de61a84b803294754d03d61d5cbb064b87ecf7a7a54ee9": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:tests/ui/include_value.rs",
+   "uses": 14,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "d53e56e635097107ef939fbdb040d4430420a78a7f9b309c462655ff118fb411": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:tests/ui/ptr-is-invariant-over-v.rs",
+   "uses": 1,
+   "note": "Crate authors' own header naming the crate license choice."
+  },
+  "0a25de49c8803df2953b5cb0af004132c01cdcebfef974560f14d84f7b03d489": {
+   "kind": "own-header",
+   "first_seen": "zerocopy@0.8.66:tests/ui/try_transmute_mut.rs",
+   "uses": 10,
+   "note": "Crate authors' own header naming the crate license choice."
+  }
+ }
+}

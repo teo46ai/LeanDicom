@@ -1,0 +1,10 @@
+[package]
+name = "lean-volume"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+lean-geometry = { path = "../lean-geometry" }
+lean-resources = { path = "../lean-resources" }

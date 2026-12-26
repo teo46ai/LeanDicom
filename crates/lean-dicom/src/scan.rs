@@ -1,0 +1,516 @@
+//! Structural preflight.
+//!
+//! Before the external library parses, it walks the top-level and sequence structure of the file:
+//! - verifies that every defined length stays within its container and the file (a lying length
+//!   cannot turn into a huge allocation request in the library),
+//! - enforces the metadata byte budget and the sequence depth,
+//! - finds the position of PixelData (or Float/DoubleFloat) and stops there: value bytes are not
+//!   read, they are skipped.
+//!
+//! The file body (pixels) is never read. Read cost ≈ number of element headers.
+
+use std::io::{BufReader, Read, Seek, SeekFrom};
+
+use dicom_core::Tag;
+use dicom_core::dictionary::{DataDictionary, DataDictionaryEntry};
+use dicom_core::header::VR;
+use dicom_dictionary_std::StandardDataDictionary;
+
+use crate::error::{DicomError, InvalidReason, LimitKind, Result, TagId};
+use crate::limits::ReadLimits;
+use crate::transfer_syntax::TransferSyntax;
+
+const UNDEFINED: u32 = 0xFFFF_FFFF;
+const ITEM: (u16, u16) = (0xFFFE, 0xE000);
+const ITEM_DELIM: (u16, u16) = (0xFFFE, 0xE00D);
+const SEQ_DELIM: (u16, u16) = (0xFFFE, 0xE0DD);
+
+/// PixelData family tags.
+pub(crate) const PIXEL_DATA: TagId = TagId(0x7FE0, 0x0010);
+pub(crate) const FLOAT_PIXEL_DATA: TagId = TagId(0x7FE0, 0x0008);
+pub(crate) const DOUBLE_FLOAT_PIXEL_DATA: TagId = TagId(0x7FE0, 0x0009);
+
+/// Location in the file of the pixel data element.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PixelDataInfo {
+    pub tag: TagId,
+    /// File offset where the element header starts.
+    pub header_offset: u64,
+    /// File offset where the value starts.
+    pub value_offset: u64,
+    /// Declared value length; `None` = undefined (encapsulated).
+    pub length: Option<u32>,
+    /// Extended Offset Table (7FE0,0001) seen at the top level.
+    pub extended_offsets: bool,
+    /// Extended Offset Table Lengths (7FE0,0002) seen at the top level.
+    pub extended_lengths: bool,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Layout {
+    pub transfer_syntax: TransferSyntax,
+    pub pixel: Option<PixelDataInfo>,
+    /// Offset where the metadata bytes end: the pixel header or end of file. If the transfer syntax
+    /// cannot be walked, `dataset_offset`.
+    pub metadata_end: u64,
+}
+
+#[derive(Clone, Copy)]
+enum Undefined {
+    Sequence,
+    Unknown,
+    Fragments,
+}
+
+#[derive(Clone, Copy)]
+enum End {
+    File,
+    At(u64),
+    UntilItemDelimiter,
+}
+
+struct Scanner<'a, R: Read + Seek> {
+    r: &'a mut BufReader<R>,
+    pos: u64,
+    len: u64,
+    limits: ReadLimits,
+    dataset_offset: u64,
+    elements_seen: u64,
+}
+
+/// DICOM Part 5 VRs. For an unknown VR the width of the length field is ambiguous: if the preflight
+/// and the back end interpret it differently, the stream shifts and the back end may read an
+/// arbitrary "length". Therefore an unknown VR is rejected.
+fn known_vr(vr: [u8; 2]) -> bool {
+    matches!(
+        &vr,
+        b"AE"
+            | b"AS"
+            | b"AT"
+            | b"CS"
+            | b"DA"
+            | b"DS"
+            | b"DT"
+            | b"FL"
+            | b"FD"
+            | b"IS"
+            | b"LO"
+            | b"LT"
+            | b"OB"
+            | b"OD"
+            | b"OF"
+            | b"OL"
+            | b"OV"
+            | b"OW"
+            | b"PN"
+            | b"SH"
+            | b"SL"
+            | b"SQ"
+            | b"SS"
+            | b"ST"
+            | b"SV"
+            | b"TM"
+            | b"UC"
+            | b"UI"
+            | b"UL"
+            | b"UN"
+            | b"UR"
+            | b"US"
+            | b"UT"
+            | b"UV"
+    )
+}
+
+fn long_vr(vr: [u8; 2]) -> bool {
+    matches!(
+        &vr,
+        b"OB"
+            | b"OD"
+            | b"OF"
+            | b"OL"
+            | b"OV"
+            | b"OW"
+            | b"SQ"
+            | b"UC"
+            | b"UR"
+            | b"UT"
+            | b"UN"
+            | b"SV"
+            | b"UV"
+    )
+}
+
+impl<R: Read + Seek> Scanner<'_, R> {
+    fn need(&self, n: u64) -> Result<()> {
+        if self.pos.checked_add(n).is_none_or(|e| e > self.len) {
+            Err(DicomError::TruncatedData)
+        } else {
+            Ok(())
+        }
+    }
+
+    fn read(&mut self, buf: &mut [u8]) -> Result<()> {
+        self.need(buf.len() as u64)?;
+        self.r.read_exact(buf)?;
+        self.pos += buf.len() as u64;
+        Ok(())
+    }
+
+    fn u16(&mut self) -> Result<u16> {
+        let mut b = [0u8; 2];
+        self.read(&mut b)?;
+        Ok(u16::from_le_bytes(b))
+    }
+
+    fn u32(&mut self) -> Result<u32> {
+        let mut b = [0u8; 4];
+        self.read(&mut b)?;
+        Ok(u32::from_le_bytes(b))
+    }
+
+    fn tag(&mut self) -> Result<(u16, u16)> {
+        Ok((self.u16()?, self.u16()?))
+    }
+
+    fn skip(&mut self, n: u64) -> Result<()> {
+        self.need(n)?;
+        if n > 0 {
+            let delta = i64::try_from(n).map_err(|_| DicomError::ArithmeticOverflow)?;
+            self.r.seek_relative(delta)?;
+            self.pos += n;
+        }
+        Ok(())
+    }
+
+    fn rewind(&mut self, n: u64) -> Result<()> {
+        let delta = i64::try_from(n).map_err(|_| DicomError::ArithmeticOverflow)?;
+        self.r.seek_relative(-delta)?;
+        self.pos -= n;
+        Ok(())
+    }
+
+    fn budget(&self) -> Result<()> {
+        ReadLimits::check(
+            LimitKind::MetadataBytes,
+            self.pos.saturating_sub(self.dataset_offset),
+            self.limits.max_metadata_bytes,
+        )
+    }
+
+    fn explicit_vr(&mut self) -> Result<[u8; 2]> {
+        let mut vr = [0u8; 2];
+        self.read(&mut vr)?;
+        if !known_vr(vr) {
+            return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+        }
+        Ok(vr)
+    }
+
+    /// File meta information (group 0002, always Explicit VR Little Endian).
+    fn file_meta(&mut self) -> Result<TransferSyntax> {
+        let mut ts = None;
+        let mut group_end: Option<u64> = None;
+        loop {
+            if group_end.is_some_and(|e| self.pos >= e) || self.pos + 8 > self.len {
+                break;
+            }
+            let (g, e) = self.tag()?;
+            if g != 0x0002 {
+                self.rewind(4)?;
+                break;
+            }
+            let vr = self
+                .explicit_vr()
+                .map_err(|_| DicomError::InvalidMetaHeader)?;
+            let length = if long_vr(vr) {
+                self.skip(2)?;
+                self.u32()?
+            } else {
+                u32::from(self.u16()?)
+            };
+            if length == UNDEFINED {
+                return Err(DicomError::InvalidMetaHeader);
+            }
+            self.budget()?;
+            self.need(u64::from(length))?;
+            match (e, &vr) {
+                (0x0000, b"UL") if length == 4 && group_end.is_none() => {
+                    let l = self.u32()?;
+                    group_end = Some(self.pos + u64::from(l));
+                }
+                (0x0010, _) => {
+                    if length == 0 || length > 128 {
+                        return Err(DicomError::InvalidMetaHeader);
+                    }
+                    let mut buf = [0u8; 128];
+                    let n = length as usize;
+                    self.read(&mut buf[..n])?;
+                    let uid = core::str::from_utf8(&buf[..n])
+                        .map_err(|_| DicomError::InvalidMetaHeader)?;
+                    ts = Some(TransferSyntax::from_uid(uid));
+                }
+                _ => self.skip(u64::from(length))?,
+            }
+        }
+        ts.ok_or(DicomError::InvalidMetaHeader)
+    }
+
+    /// The same dictionary lookup the back end uses for Implicit VR (same crate version).
+    fn dictionary_vr(&self, tag: (u16, u16)) -> Option<VR> {
+        StandardDataDictionary
+            .by_tag(Tag(tag.0, tag.1))
+            .map(|e| e.vr().relaxed())
+    }
+
+    fn is_sequence_implicit(&mut self, tag: (u16, u16), length: u32) -> Result<bool> {
+        let vr = self.dictionary_vr(tag);
+        match vr {
+            Some(VR::SQ) => Ok(true),
+            Some(_) => Ok(false),
+            // Unknown/private tag: if the first 4 bytes are an Item tag, count it as a sequence.
+            None if length >= 8 => {
+                self.need(4)?;
+                let mut peek = [0u8; 4];
+                self.r.read_exact(&mut peek)?;
+                self.r.seek_relative(-4)?;
+                Ok(peek == [0xFE, 0xFF, 0x00, 0xE0])
+            }
+            None => Ok(false),
+        }
+    }
+
+    /// Walks the element sequence. At the top level it stops at the PixelData family.
+    fn elements(
+        &mut self,
+        end: End,
+        implicit: bool,
+        depth: u32,
+        top: bool,
+    ) -> Result<Option<PixelDataInfo>> {
+        let (mut extended_offsets, mut extended_lengths) = (false, false);
+        loop {
+            match end {
+                End::File | End::At(_) => {
+                    let limit = if let End::At(e) = end { e } else { self.len };
+                    if self.pos == limit {
+                        return Ok(None);
+                    }
+                    if self.pos > limit {
+                        return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+                    }
+                }
+                End::UntilItemDelimiter => {}
+            }
+            self.budget()?;
+            let header_offset = self.pos;
+            let (g, e) = self.tag()?;
+            if end_is_delim(end) && (g, e) == ITEM_DELIM {
+                self.skip(4)?;
+                return Ok(None);
+            }
+            if g == 0xFFFE {
+                return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+            }
+            let (vr, length) = if implicit {
+                (None, self.u32()?)
+            } else {
+                let vr = self.explicit_vr()?;
+                let l = if long_vr(vr) {
+                    self.skip(2)?;
+                    self.u32()?
+                } else {
+                    u32::from(self.u16()?)
+                };
+                (Some(vr), l)
+            };
+            let id = TagId(g, e);
+            if top && matches!(id, PIXEL_DATA | FLOAT_PIXEL_DATA | DOUBLE_FLOAT_PIXEL_DATA) {
+                return Ok(Some(PixelDataInfo {
+                    tag: id,
+                    header_offset,
+                    value_offset: self.pos,
+                    length: (length != UNDEFINED).then_some(length),
+                    extended_offsets,
+                    extended_lengths,
+                }));
+            }
+            extended_offsets |= top && id == TagId(0x7FE0, 0x0001);
+            extended_lengths |= top && id == TagId(0x7FE0, 0x0002);
+            self.elements_seen += 1;
+            ReadLimits::check(
+                LimitKind::DataElements,
+                self.elements_seen,
+                u64::from(self.limits.max_data_elements),
+            )?;
+            let container_end = if let End::At(e) = end { e } else { self.len };
+            if length == UNDEFINED {
+                // Undefined length: sequence (SQ/UN) or nested encapsulated OB/OW fragments. For
+                // any other VR, how the back end will interpret it is ambiguous: it is rejected.
+                let kind = match vr {
+                    Some(v) if &v == b"SQ" => Undefined::Sequence,
+                    Some(v) if &v == b"UN" => Undefined::Unknown,
+                    Some(v) if &v == b"OB" || &v == b"OW" => Undefined::Fragments,
+                    Some(_) => {
+                        return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+                    }
+                    None => match self.dictionary_vr((g, e)) {
+                        Some(VR::SQ) => Undefined::Sequence,
+                        None => Undefined::Unknown,
+                        Some(VR::OB | VR::OW) => Undefined::Fragments,
+                        Some(_) => {
+                            return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+                        }
+                    },
+                };
+                match kind {
+                    // A sequence inside UN is encoded as Implicit VR LE (Part 5).
+                    Undefined::Unknown => self.sequence(End::File, true, depth + 1, true)?,
+                    Undefined::Sequence => self.sequence(End::File, implicit, depth + 1, true)?,
+                    Undefined::Fragments => self.fragments()?,
+                }
+            } else {
+                let value_end = self
+                    .pos
+                    .checked_add(u64::from(length))
+                    .ok_or(DicomError::ArithmeticOverflow)?;
+                if value_end > self.len {
+                    return Err(DicomError::TruncatedData);
+                }
+                if value_end > container_end {
+                    return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+                }
+                let is_seq = match vr {
+                    Some(v) => &v == b"SQ",
+                    None => self.is_sequence_implicit((g, e), length)?,
+                };
+                if is_seq {
+                    self.sequence(End::At(value_end), implicit, depth + 1, false)?;
+                } else {
+                    self.skip(u64::from(length))?;
+                }
+            }
+            // Once the value is consumed: the budget is also applied at the end of the file or
+            // container (otherwise the last element could carry a value exceeding the budget).
+            self.budget()?;
+        }
+    }
+
+    /// Nested encapsulated (undefined-length OB/OW) value: fragments with defined lengths.
+    fn fragments(&mut self) -> Result<()> {
+        loop {
+            self.budget()?;
+            let tag = self.tag()?;
+            let length = self.u32()?;
+            if tag == SEQ_DELIM {
+                return if length == 0 {
+                    Ok(())
+                } else {
+                    Err(DicomError::InvalidDicom(InvalidReason::MalformedElement))
+                };
+            }
+            if tag != ITEM || length == UNDEFINED {
+                return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+            }
+            self.skip(u64::from(length))?;
+        }
+    }
+
+    /// Sequence body: Items and, if undefined, the sequence delimiter.
+    fn sequence(&mut self, end: End, implicit: bool, depth: u32, undefined: bool) -> Result<()> {
+        ReadLimits::check(
+            LimitKind::SequenceDepth,
+            u64::from(depth),
+            u64::from(self.limits.max_sequence_depth),
+        )?;
+        loop {
+            if let End::At(e) = end {
+                if self.pos == e {
+                    return Ok(());
+                }
+                if self.pos > e {
+                    return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+                }
+            }
+            self.budget()?;
+            let tag = self.tag()?;
+            let length = self.u32()?;
+            if tag == SEQ_DELIM {
+                return if undefined && length == 0 {
+                    Ok(())
+                } else {
+                    Err(DicomError::InvalidDicom(InvalidReason::MalformedElement))
+                };
+            }
+            if tag != ITEM {
+                return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+            }
+            if length == UNDEFINED {
+                self.elements(End::UntilItemDelimiter, implicit, depth, false)?;
+            } else {
+                let item_end = self
+                    .pos
+                    .checked_add(u64::from(length))
+                    .ok_or(DicomError::ArithmeticOverflow)?;
+                if item_end > self.len {
+                    return Err(DicomError::TruncatedData);
+                }
+                if let End::At(e) = end
+                    && item_end > e
+                {
+                    return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+                }
+                self.elements(End::At(item_end), implicit, depth, false)?;
+            }
+        }
+    }
+}
+
+fn end_is_delim(end: End) -> bool {
+    matches!(end, End::UntilItemDelimiter)
+}
+
+/// Validates the file structure and finds the PixelData position. `len` is the file length; the
+/// caller must have already checked `limits.max_file_bytes`.
+pub(crate) fn scan<R: Read + Seek>(
+    r: &mut BufReader<R>,
+    len: u64,
+    limits: &ReadLimits,
+) -> Result<Layout> {
+    if len == 0 {
+        return Err(DicomError::InvalidDicom(InvalidReason::EmptyFile));
+    }
+    r.seek(SeekFrom::Start(0))?;
+    let mut s = Scanner {
+        r,
+        pos: 0,
+        len,
+        limits: *limits,
+        dataset_offset: 0,
+        elements_seen: 0,
+    };
+    if len < 132 {
+        return Err(DicomError::InvalidDicom(InvalidReason::NotPart10));
+    }
+    let mut head = [0u8; 132];
+    s.read(&mut head)?;
+    if &head[128..] != b"DICM" {
+        return Err(DicomError::InvalidDicom(InvalidReason::NotPart10));
+    }
+    s.dataset_offset = s.pos;
+    let transfer_syntax = s.file_meta()?;
+    s.dataset_offset = s.pos;
+    if !transfer_syntax.walkable() {
+        return Ok(Layout {
+            transfer_syntax,
+            pixel: None,
+            metadata_end: s.pos,
+        });
+    }
+    let implicit = transfer_syntax.implicit();
+    let pixel = s.elements(End::File, implicit, 0, true)?;
+    Ok(Layout {
+        transfer_syntax,
+        pixel,
+        metadata_end: pixel.map_or(s.pos, |p| p.header_offset),
+    })
+}

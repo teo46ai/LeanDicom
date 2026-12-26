@@ -1,0 +1,24 @@
+[package]
+name = "lean-series-volume"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+# Experimental, OFF by default: JPEG Lossless SV1 (.70). Only passed on to the decoding chain.
+[features]
+jpeg-lossless = ["lean-decode/jpeg-lossless", "lean-dicom/jpeg-lossless"]
+# OFF by default: `.50` is only passed on; the volume builder rejects a `.50` series with a stated reason.
+jpeg-baseline = ["lean-decode/jpeg-baseline", "lean-dicom/jpeg-baseline"]
+
+[dependencies]
+lean-decode = { path = "../lean-decode" }
+lean-dicom = { path = "../lean-dicom" }
+lean-geometry = { path = "../lean-geometry" }
+lean-index = { path = "../lean-index" }
+lean-resources = { path = "../lean-resources" }
+lean-volume = { path = "../lean-volume" }
+
+[dev-dependencies]
+lean-mpr = { path = "../lean-mpr" }
+lean-platform-windows = { path = "../lean-platform-windows" }

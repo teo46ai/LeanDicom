@@ -1,0 +1,6295 @@
+{
+ "schema": "leandicom-findings/1",
+ "note": "Engineering record of a local audit. Not legal advice and not a release approval.",
+ "classes": {
+  "evidence-complete": "Technical evidence complete",
+  "attribution-required": "Attribution required",
+  "license-text-missing": "License text missing",
+  "source-info-missing": "Source information missing",
+  "version-feature-mismatch": "Version or feature mismatch",
+  "third-party-code-review": "Third-party source code review required",
+  "not-distributed": "Development dependency that is not distributed",
+  "human-approval-required": "Human approval required",
+  "legal-opinion-required": "Legal opinion required",
+  "possible-conflict": "Possible real license conflict",
+  "release-blocker": "Verified problem that blocks a release",
+  "unverified": "Not verified yet"
+ },
+ "summary": {
+  "external_packages": 268,
+  "external_names": 245,
+  "workspace_members": 15,
+  "distribution": {
+   "windows-exe": 122,
+   "windows-exe-optional": 0,
+   "build-host": 21,
+   "workspace-dev": 0,
+   "other-target": 125
+  },
+  "technical_complete": {
+   "windows-exe": 122,
+   "windows-exe-optional": 0,
+   "build-host": 21,
+   "workspace-dev": 0,
+   "other-target": 113
+  },
+  "technical_open_packages": 12,
+  "review_record_missing": 205,
+  "review_record_stale": 12,
+  "open_issues": 2,
+  "human_approval": {
+   "by": "teo46ai",
+   "date": "2026-12-25",
+   "statement": "The project owner accepted the prepared license table as a whole: the 122 packages linked into the Windows program, with the version, content and license choice each digest stands for. This is a decision of the owner. It does not say that every entry was read one by one, it is not a legal review, and it covers no package of another platform or of the build, and no later change.",
+   "packages": {
+    "accesskit@0.25.2": "8bc16837d1e817696706d1f7fd29d4ca29e84a71aa37b73bfdf66d2416713131",
+    "ahash@0.8.17": "7ed89009c74cf28b91ec3cbb1a2dc495d30011b6cbb3ba42680613af9eb0dad5",
+    "allocator-api2@0.2.22": "4abb34b744d98b464032611dd82233619f788b02bb7c85ff244344e0274d5601",
+    "arrayvec@0.7.9": "0f0eda5ccadb9baeaf2071fdb663139152e6975e4d3918262d25bb6099e36ea8",
+    "ash@0.38.0+1.3.281": "e786ed3e941fa2d476c7f4ba2614eab2feb19bcc5cec789fe0edc3579b7ee801",
+    "bit-set@0.10.0": "d465705614dea49c0a374fad8570e7abcb1c90b8c1e9e6bbf896852d8f783f4b",
+    "bit-vec@0.9.1": "183a62dd30243e3ee545f57498f3c2632b4baa059d160c142148d27300636aae",
+    "bitflags@2.13.2": "4fa9101a058e57a689c877cd9df210c219002f4b96afd2619741b90028a5abdd",
+    "bytemuck@1.25.2": "b5eda4befa3b4f593c38bbb4450e2f7cff6d3d8a58963aaf0d30cf451676bfe6",
+    "byteorder@1.5.1": "4ac5cdc9c44b479de789f82ed23ce752c764d5a133966cff3997e81cb2c13241",
+    "byteordered@0.6.0": "c597a975e70709ef4ed94c48aeb31fe400becd87aabd409e770d75decf164f88",
+    "cfg-if@1.0.5": "6df9b088acdf11a4ec829e031afad7a1b0720c2ac0668c34fcf54017b740140f",
+    "chrono@0.4.46": "2517d92ad4f8d5bc060198521cbcca4aa13cc7b6aa3c7d77e49695ffb6705060",
+    "codespan-reporting@0.13.1": "5b214f8cb31efdf8420594dbeb4ec07866ddeb39c9d3e359a79a4882531880fc",
+    "color@0.3.3": "3f5e2e543c56e5b20a4acf79aca5a41eb19bb5ada37a3f8e53c8f1792662aea8",
+    "cursor-icon@1.2.0": "b864b6e60fd2c4257bf3f5b5e6aa6e2df43213be40082ff2b0a364f3fae0df97",
+    "dicom-core@0.10.1": "c9a3f31bbdb933226d7aa69cd39f08ec5c1387291ba5c095551b0508c015be8c",
+    "dicom-dictionary-std@0.10.1": "635395b19e41e464dc5623411816aab072229e46667adf3aa8bdc9f1e4c17855",
+    "dicom-encoding@0.10.1": "3f0dae72cd0260044533e77eed10e1ed8a5b2f75aa96da24195609fcdd1293e5",
+    "dicom-object@0.10.1": "01ccce3a9e32eb1db0f9a6d575f6a1ffa33b92dfacc4cf55c198741de6adc22e",
+    "dicom-parser@0.10.1": "4e26b833108c7ccf0adb85f48a5d86b0d7a5f32359f3e15a2bcef32103f23c07",
+    "dicom-transfer-syntax-registry@0.10.1": "7381b7ebc56d55956522e4c6c40dca6213ee9ef4a6bf31803c93c3451c2da526",
+    "dpi@0.1.2": "c2d987565b9d2e14e65ddbb1ad9d1ab4ec1a9631944a22b2fabf623f91afc87b",
+    "ecolor@0.38.1": "6d6d41beae07b686bfa208c5cdc9278b8d43eb979b1dd43a797c23e8e1d79861",
+    "egui-wgpu@0.38.1": "d6350d4638339b37c68cde5f9b85684bfa14dc25711249f468e2e66b2c35489e",
+    "egui-winit@0.38.1": "5ddfc8ec509f84bec35e8c0b8104962ca952507bced1383f460bd6d3184ca0ce",
+    "egui@0.38.1": "1c2ce8669ebbbccdac86cd8f484e038bcdbe57d7715918c16aea44bd1267861f",
+    "either@1.19.0": "9d1855d4ad350ec627cb0bc66753eb6c92592ab6063447de9532594c3053146b",
+    "emath@0.38.1": "9154147342846ddd5a28c5a973f73e25e154330f5ddfa3331603d7f504bd0807",
+    "encoding-index-japanese@1.20141219.5": "665c8b9a66a48903a2c10471a1954e1d545df1fb5846a1e2ede36570d25d9334",
+    "encoding-index-korean@1.20141219.5": "6974005d4e459d1a5de67fdbd4ce0db5e73f08afd63f25b6508cbeafeeb0ea7e",
+    "encoding-index-simpchinese@1.20141219.5": "6bb6537fe091a447027bb4a0b9668fbeb0024ef7ef0cfe2171719b4b044294aa",
+    "encoding-index-singlebyte@1.20141219.5": "ddb4577b3e0ff62ba008cd3624295a2f07458f6123b3964d7f28b041b94e86a0",
+    "encoding-index-tradchinese@1.20141219.5": "e22196fa84fb0f66f6cf56fe893162c8041327c4b49b8958b28e4ce9bd8652cb",
+    "encoding@0.2.33": "b81727bca2156b38683635357a26b5217e044317e6429aced57b004f1c5d2edd",
+    "encoding_index_tests@0.1.4": "89a81e2d5250dec4c0669a29b0ae90a361d1df502dff6051b6b7aa86ee13929e",
+    "epaint@0.38.1": "af883c0992127e4aaac49072715020e9cd3798a3003e3fc1f785808ec34d524d",
+    "equivalent@1.0.3": "e40409b122f55197bb62e00fd5ed436cc807bc40ba615e02e6c3fff50686d22c",
+    "euclid@0.22.14": "e790c05cb385ab9c56f213265bba0f16a0c5a92cdffe6c377ef4d4b928e22730",
+    "fearless_simd@1.3.0": "e001ee50a37fff28b1dfc26dfb20af48321d9830d8749c47587935de2edd9c29",
+    "foldhash@0.2.0": "10b7d26507e0d7b0826c17e776cdc8ca4a1daee6ed6e775ffd4356c73008e04c",
+    "font-types@0.12.7": "22b05d86319cc8d24e5a6ac0b5936176c1106052905372043e0592a790d871e2",
+    "gpu-allocator@0.28.0": "4347ecf717c452f387d480a193d3fd9c8d647856e49de976cf409b614c168bda",
+    "guillotiere@0.7.0": "c77471b03a400f8c276c4ba74adff426759ee78374a3b9e868af19186c043b52",
+    "half@2.7.1": "1206f66fa982612b043327851827ea234b28651d47bd90990be56d2d2b79e06e",
+    "harfrust@0.15.0": "c4b8c9f791cd2b7c6ddf07309f83f81394f0887158becde04dd086724167757f",
+    "hashbrown@0.16.1": "81a4bf78b54e80e48d1f4c666ecfb94857d1374f3cac652fc0c96734597b45ae",
+    "hashbrown@0.17.2": "5668ceecb94e692fec7ff22102eb2671f26c8d32504bf7b1d2ffa41882ef761f",
+    "indexmap@2.15.0": "c75d628966a026061e5c8b7c74458cf7d77e784762aeca5452d2be27809373eb",
+    "itertools@0.15.0": "4f4c7bef96bedf96e4313ecee57a841b8e0cd4595a7a56db79335b51bbfcb430",
+    "kurbo@0.13.1": "fe5d6c7fb5c3741cc8903f52d44c1880b41ea51e3b1bb77396d15b61774e8247",
+    "lazy_static@1.5.1": "e78c7c4729b65543d5fdefc49ee686b5e9a293fd1f6b4c9b8e8fcddda6fc7b67",
+    "libloading@0.8.9": "a2e28ab825031d2e87028382d48a0da3c1edbea9954a8784098d1ff3b3ac1133",
+    "libm@0.2.16": "a4a1c5a0e045e06611946e806664376c040dc62478d5b0f6ecb728a1709e5e9b",
+    "linebender_resource_handle@0.1.1": "1e6372589a768b7cd0877a02a9f636959990a04f0345686b3798acbc0e2036ca",
+    "lock_api@0.4.14": "cf5e013b5f2378e79734964addc80c6a3164424bf2306d15d4b8a80190da02ab",
+    "log@0.4.35": "c48e212f28d6f465ab3a028f818b675c885fcf505ca031ed6204e8ecb816479d",
+    "naga-types@30.0.2": "7951a2349618a631e69c49ed4a6c66f7c23dcb250f05ffdd24bd8592531ec5d4",
+    "naga@30.0.2": "0c49fce9bab6743f84196b7bb73c4e7f08f57ccc8e376416a5f2ebf2dc98f081",
+    "nohash-hasher@0.2.0": "bf5f60203337e4be6c47d3c3a12ea1e19dd36265782f68bd252923a9fca90dc5",
+    "num-traits@0.2.19": "e6c7357007987f93931643fa0cea3ac0f6770e7c8432700967124026fd49144a",
+    "once_cell@1.21.4": "0b79d3bfcec1115a4baf12a52eaabc360e8546f5301897100eb994baa80febe8",
+    "ordered-float@5.5.1": "ab817706f313b365f7f8918b308fb9f0b16fc8093263324729d7bb6270be3d48",
+    "parking_lot@0.12.5": "b49665fb3388a2a47a6dca4cc7b6a1021ac14221eb35942ead33db659b66323e",
+    "parking_lot_core@0.9.12": "8bcfba15c751a5d3dcce1c6db4a21b1363f16337bd808150a8879ab4028b2987",
+    "peniko@0.6.1": "afeaa663a43a642b3a4a5f9613c980983bb75b663653acb3456458215dc6f737",
+    "pin-project-lite@0.2.19": "4557292509cb513c2dd2713e30e7f3b65987fa28becd48182289ff48b2cfc602",
+    "polycool@0.4.0": "5fa6af4294211cffd642bf53b3f1d715f6e31ca7af0a7bd5f071ae92cb8b1ae4",
+    "presser@0.3.1": "e809303889fab19aff2d2c4d0571cf6bac5e0d7d33bb83034d59e663d6d3739c",
+    "profiling@1.0.18": "e14d4360457bb110ac15fd27d98d1ee5b007d237c30023de0c2d176f1aa91da3",
+    "range-alloc@0.1.5": "3ede32076f99834f4b7ff805f328daa1cc08fb0f7bdd581e90b3f5eff0fd794b",
+    "raw-window-handle@0.6.2": "14bda105123a627bb0b913d584f590d69eccd9a880f7ec33f0d5e2e7f977c7c0",
+    "read-fonts@0.46.0": "bfdf884844c4beec803ae8c0fec714f9a3831d9d660e3aa1e2b1aded0923e861",
+    "renderdoc-sys@1.1.0": "df30920373b1c0e24c4b5d10c065e48e8c9b9b6ba19b12c0ec943c6f537cb1b7",
+    "rustc-hash@1.1.0": "d29b660a5cc4aac0fa77387a59603ec7ad19ec2b39f592563fdf05521388a146",
+    "rustc-hash@2.1.5": "cbf3fd03966ddfc884074e3ec00fab58e85f5f8bad45c8c41bc4127af40bcfa7",
+    "safe-transmute@0.11.3": "4fe0304aaf12d062bc66062eadc4ff950af85bf8253587c42aeaa5a1f2f081b7",
+    "scopeguard@1.2.0": "4d9689bba3d5db139427229d477580deb90a9716a07bafdc94810280cbeffa94",
+    "self_cell@1.3.0": "0c605c3986c7069065cbe2a2002d945a9ccd6576ccfdea63c0ca3b3beb411d99",
+    "skrifa@0.49.0": "c24f4070542901cc439678e85ef90ad8106b8df7e68e546a6809c669ef697086",
+    "smallvec@1.16.6": "cafcd7ca71b8caac8ee2e35104b4eb162effa0bdc996032124e3f09176263438",
+    "smol_str@0.2.2": "f14ae90e8e9c626f80175bba4b0467f6ae39479680d3746573ff4d3105699685",
+    "snafu@0.9.2": "19ec16c4780524d0e901f7a91c4fd9d974ae98883c34048b50df4d4fc4975c7c",
+    "spirv@0.4.0+sdk-1.4.341.0": "38f9fc165fc6463bdc94c4adb863765fa6d5068b83957ff4fe82ad91ad8fe711",
+    "stable_deref_trait@1.2.1": "741b35d9882e19ab253da05a04cbd32c8c122d2e996eede9c260f54bfffa7765",
+    "static_assertions@1.1.0": "214e608fd43eeec3d5fee8aa67f5a39502ecd1645e47805b67d74ed43879762b",
+    "thiserror@2.0.21": "e3d367e565af9431807f14f54b54157d03650cdd9b1f6f542760c255746d43a0",
+    "tracing-core@0.1.37": "dd1f0bd4ebb5f7fc7d7b95ffccc4093a15e1e71db22bfccaa937ba24b8cabd70",
+    "tracing@0.1.45": "bd89a777a543f47634c059fa758c082feb89a574bd4d0c607e8a4a7b274bbbc3",
+    "type-map@0.5.1": "d7e0e39f996ab75a02d75d747cca30a400965c930546e253c8ec6c28e8d2b102",
+    "unicode-general-category@1.1.0": "7629def4da291c0538f9a2a7eef2b71416ae07c3367e8ab579a18b51e8d6a027",
+    "unicode-ident@1.0.27": "029294f1389f33a7687431d49efc005d0b52b64a56611767faebf57f0c97b49e",
+    "unicode-properties@0.1.5": "39e6cd00f64e413e2d2a672fa62ada5cd6a4ce626f1a6bb59a874dc94fd6ebf9",
+    "unicode-segmentation@1.14.0": "319bc7bc2a23e0743a38abc2dc275f69baca6bcc0f72d90dd359b2638af177ad",
+    "unicode-width@0.2.3": "3864bb957b9b2086887863d2c8fd86606a4838afd583043450045401770c5e70",
+    "uuid@1.29.3": "5f604c4cb2ad43f36f4b51168ebd2f78827f0d82c51ddb3d5899dd94ff0af9db",
+    "vello_common@0.4.0": "c2a7725111e8f0312b204d759500aa4e61dcf167d73a34686e07acc4f9a51fe8",
+    "vello_cpu@0.4.0": "95a98b207ac6cbd28d471a2fffcfc4468db84719091b1320e3835a90b208a718",
+    "web-time@1.1.0": "886037ef30d8184ec80d575dd49280d44e236ef425891ace7fc29a1eacc6c0e2",
+    "wgpu-core-deps-windows-linux-android@30.0.2": "31a3cd7981055ca0fec25b00d6ebf237e0f07bd59373161329a96ffb6c8cf08d",
+    "wgpu-core@30.0.2": "4ace9b9b1a2110fd1772a1546f7325118c5a6caddbd137d8843aefa7845bb791",
+    "wgpu-hal@30.0.2": "8c0c520f121e7b0a8f438a481d104de9bb54cc826a0e4b4585e39766bb2dab41",
+    "wgpu-naga-bridge@30.0.2": "686f36caddd560afe82106dcd79e5fefc8c2f1b7691ea11dc9352cdd91ff09f8",
+    "wgpu-types@30.0.2": "7f3300bb55bc9ed7108ebf1fbdfb69f62974868b0a4bcbde174359294ec16f22",
+    "wgpu@30.0.2": "5047700e57a69f3fd8f718150449a74b1790ad44d3f2d576b279d3cb1e88fcc4",
+    "windows-collections@0.3.2": "1acc87f0628ae19f715c0e65399cea06bfc82b4f8a6ee3a5ad679814363d3ebf",
+    "windows-core@0.62.2": "3a63f2c798ddd5ac262469951c953ec3071a7b20ebe8951e180b7e8bdf7d7935",
+    "windows-future@0.3.2": "035c407bd4b86c7c94f80fd1761002c71a7931e166e9442123c6598e3f5e9de5",
+    "windows-link@0.2.1": "30f484198ff90a20b75b92ded888c4fad12b23c1e99ff4a5a150e4e425b5e77e",
+    "windows-numerics@0.3.1": "3fd7e1c19161ca32f24e8c63125965b88618ba891fdaf739379ac9927085aa24",
+    "windows-result@0.4.1": "837a6ea0040f3daa80a8f728ad7e3bf18c22e68f5c5c09c306b5ded59b5cba40",
+    "windows-strings@0.5.1": "ea99251f485f2e9ebd3131b271d0ce0543de8c5d30f8d1349e97c85c5eeaa389",
+    "windows-sys@0.52.0": "a8b63b67e053b8ae3b86355cf0e4aa87d7cb4497d43ac71e745c7627ede1a72a",
+    "windows-sys@0.61.2": "8853bf0b1e83faf574ac37638cba9937fe31562be6685a5b00027ef62896d013",
+    "windows-targets@0.52.6": "af5244b394c6b2f51f747041e85c9812132c898f9ecee22ebfdbe2230ef28eac",
+    "windows-threading@0.2.1": "1993e50deebcff585614da00f328c35928ba7f7bb9240e22bd3868e06446f1a4",
+    "windows@0.62.2": "28a81da9a08b1f84c37e17076b235088d61f3209fa8abd4e9c9e02965abbbb15",
+    "windows_x86_64_msvc@0.52.6": "4cdfe697b1f4900994360970ea8ae38405e166c34d91a3ba265063b18bfaad42",
+    "winit@0.30.13": "2d614f82371ba2876f2ddebfde6b66b55d3fa3e5b6728c0741d397404cb65d0a",
+    "yoke@0.8.4": "0de2750442bbce6b4adb3b6592d91b53b4d173a9376ca8c0a29719983b654b41",
+    "zerocopy@0.8.66": "fecabfae08685a251f352aad2fd491598fcd475c30584d77ac227fb757f781c0",
+    "zerofrom@0.1.8": "1a7966375cc82729484cd17dedfc95909832c5cba2f56d4de2568b5ab0f8c62a"
+   }
+  },
+  "review_record_current": 51
+ },
+ "open_by_class": {
+  "human-approval-required": 205,
+  "legal-opinion-required": 2,
+  "license-text-missing": 12,
+  "source-info-missing": 6,
+  "version-feature-mismatch": 12
+ },
+ "reciprocal_license_offered_not_selected": {
+  "r-efi@7.2.0": {
+   "expression": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+   "offered": [
+    "LGPL-2.1-or-later"
+   ],
+   "selected": [
+    "MIT"
+   ]
+  },
+  "self_cell@1.3.0": {
+   "expression": "Apache-2.0 OR GPL-2.0-only",
+   "offered": [
+    "GPL-2.0-only"
+   ],
+   "selected": [
+    "Apache-2.0"
+   ]
+  }
+ },
+ "reciprocal_license_selected": {},
+ "coverage_problems": [],
+ "resolver_notes": [
+  "glifo@0.5.0: cargo metadata lists it as normal, the resolved Windows graph has it as other-target",
+  "serde@1.0.230: cargo metadata lists it as normal, the resolved Windows graph has it as other-target",
+  "serde_core@1.0.230: cargo metadata lists it as normal, the resolved Windows graph has it as other-target"
+ ],
+ "package_findings": [
+  {
+   "package": "accesskit@0.25.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "accesskit@0.25.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "accesskit@0.25.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "ahash@0.8.17",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "ahash@0.8.17",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "ahash@0.8.17",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "allocator-api2@0.2.22",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "allocator-api2@0.2.22",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "allocator-api2@0.2.22",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "android-activity@0.6.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "android-activity@0.6.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "android-activity@0.6.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "android-properties@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "android-properties@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "android-properties@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "android_system_properties@0.1.7",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "android_system_properties@0.1.7",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "arrayvec@0.7.9",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "arrayvec@0.7.9",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "arrayvec@0.7.9",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "ash@0.38.0+1.3.281",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "ash@0.38.0+1.3.281",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "ash@0.38.0+1.3.281",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "atomic-waker@1.1.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "atomic-waker@1.1.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "atomic-waker@1.1.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "autocfg@1.5.2",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "autocfg@1.5.2",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "bit-set@0.10.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "bit-set@0.10.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "bit-set@0.10.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "bit-vec@0.9.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "bit-vec@0.9.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "bit-vec@0.9.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "bitflags@1.3.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "bitflags@1.3.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "bitflags@1.3.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "bitflags@2.13.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "bitflags@2.13.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "bitflags@2.13.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "block2@0.5.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "block2@0.5.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "block2@0.5.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "block2@0.6.2",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "block2@0.6.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "block2@0.6.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "bumpalo@3.20.4",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "bumpalo@3.20.4",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "bytemuck@1.25.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "bytemuck@1.25.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "bytemuck@1.25.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "bytemuck_derive@1.12.1",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "bytemuck_derive@1.12.1",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "bytemuck_derive@1.12.1",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "byteorder@1.5.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "byteorder@1.5.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "byteordered@0.6.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "byteordered@0.6.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "calloop@0.13.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "calloop@0.13.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "calloop@0.13.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "cc@1.14.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "cc@1.14.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "cfg-if@1.0.5",
+   "distribution": "windows-exe",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: scopes"
+  },
+  {
+   "package": "cfg-if@1.0.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "cfg-if@1.0.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "cfg_aliases@0.2.2",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "cfg_aliases@0.2.2",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "cfg_aliases@0.2.2",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "chrono@0.4.46",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "chrono@0.4.46",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "codespan-reporting@0.13.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "codespan-reporting@0.13.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of Apache-2.0 go with every binary"
+  },
+  {
+   "package": "codespan-reporting@0.13.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "color@0.3.3",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "color@0.3.3",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "color@0.3.3",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "concurrent-queue@2.5.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "concurrent-queue@2.5.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "concurrent-queue@2.5.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "core-foundation@0.9.4",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "core-foundation@0.9.4",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "core-foundation@0.9.4",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "core-foundation-sys@0.8.7",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "core-foundation-sys@0.8.7",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "core-graphics@0.23.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "core-graphics@0.23.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "core-graphics@0.23.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "core-graphics-types@0.1.3",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "core-graphics-types@0.1.3",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "core-graphics-types@0.1.3",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "crossbeam-utils@0.8.23",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "crossbeam-utils@0.8.23",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "crossbeam-utils@0.8.23",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "crunchy@0.2.4",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "crunchy@0.2.4",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "crunchy@0.2.4",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "cursor-icon@1.2.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "cursor-icon@1.2.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "cursor-icon@1.2.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "dicom-core@0.10.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "dicom-core@0.10.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "dicom-dictionary-std@0.10.1",
+   "distribution": "windows-exe",
+   "class": "legal-opinion-required",
+   "status": "open",
+   "risk": "medium",
+   "detail": "open issue: Dictionary data is derived from DICOM PS3.6 (uids.rs from the PS3.6 DocBook, tags.rs via DCMTK). NEMA's website terms prohibit reproduction without written consent and the PS3.6 notice grants nothing (evidence nema-terms, nema-ps3.6-notice). Whether identifiers and names are protectable is a legal decision for a human."
+  },
+  {
+   "package": "dicom-dictionary-std@0.10.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "dicom-dictionary-std@0.10.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "dicom-encoding@0.10.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "dicom-encoding@0.10.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "dicom-object@0.10.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "dicom-object@0.10.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "dicom-parser@0.10.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "dicom-parser@0.10.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "dicom-transfer-syntax-registry@0.10.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "dicom-transfer-syntax-registry@0.10.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "dispatch@0.2.0",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "dispatch@0.2.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "dispatch@0.2.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "dispatch2@0.3.1",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "dispatch2@0.3.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "dispatch2@0.3.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "dlib@0.5.3",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "dlib@0.5.3",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "dlib@0.5.3",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "document-features@0.2.12",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "document-features@0.2.12",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "document-features@0.2.12",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "dpi@0.1.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "dpi@0.1.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of Apache-2.0 AND MIT go with every binary"
+  },
+  {
+   "package": "dpi@0.1.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "ecolor@0.38.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "ecolor@0.38.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "ecolor@0.38.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "egui@0.38.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "egui@0.38.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "egui@0.38.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "egui-wgpu@0.38.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "egui-wgpu@0.38.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "egui-wgpu@0.38.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "egui-winit@0.38.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "egui-winit@0.38.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "egui-winit@0.38.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "either@1.19.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "either@1.19.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "emath@0.38.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "emath@0.38.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "emath@0.38.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "encoding@0.2.33",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "encoding@0.2.33",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "encoding-index-japanese@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "source-info-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no repository and no commit recorded in the package"
+  },
+  {
+   "package": "encoding-index-japanese@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of CC0-1.0 go with every binary"
+  },
+  {
+   "package": "encoding-index-japanese@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "encoding-index-korean@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "source-info-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no repository and no commit recorded in the package"
+  },
+  {
+   "package": "encoding-index-korean@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of CC0-1.0 go with every binary"
+  },
+  {
+   "package": "encoding-index-korean@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "encoding-index-simpchinese@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "source-info-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no repository and no commit recorded in the package"
+  },
+  {
+   "package": "encoding-index-simpchinese@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of CC0-1.0 go with every binary"
+  },
+  {
+   "package": "encoding-index-simpchinese@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "encoding-index-singlebyte@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "source-info-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no repository and no commit recorded in the package"
+  },
+  {
+   "package": "encoding-index-singlebyte@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of CC0-1.0 go with every binary"
+  },
+  {
+   "package": "encoding-index-singlebyte@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "encoding-index-tradchinese@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "source-info-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no repository and no commit recorded in the package"
+  },
+  {
+   "package": "encoding-index-tradchinese@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of CC0-1.0 go with every binary"
+  },
+  {
+   "package": "encoding-index-tradchinese@1.20141219.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "encoding_index_tests@0.1.4",
+   "distribution": "windows-exe",
+   "class": "source-info-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no repository and no commit recorded in the package"
+  },
+  {
+   "package": "encoding_index_tests@0.1.4",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of CC0-1.0 go with every binary"
+  },
+  {
+   "package": "encoding_index_tests@0.1.4",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "epaint@0.38.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "epaint@0.38.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "epaint@0.38.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "equivalent@1.0.3",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "equivalent@1.0.3",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "equivalent@1.0.3",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "errno@0.3.15",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "errno@0.3.15",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "errno@0.3.15",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "euclid@0.22.14",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "euclid@0.22.14",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "euclid@0.22.14",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "fearless_simd@1.3.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "fearless_simd@1.3.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "fearless_simd@1.3.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "fearless_simd_macros@0.1.0",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "fearless_simd_macros@0.1.0",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "fearless_simd_macros@0.1.0",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "find-msvc-tools@0.1.18",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "find-msvc-tools@0.1.18",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "foldhash@0.2.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "foldhash@0.2.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of Zlib go with every binary"
+  },
+  {
+   "package": "foldhash@0.2.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "font-types@0.12.7",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "font-types@0.12.7",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "font-types@0.12.7",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "foreign-types@0.5.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "foreign-types@0.5.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "foreign-types@0.5.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "foreign-types-macros@0.2.4",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "foreign-types-macros@0.2.4",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "foreign-types-macros@0.2.4",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "foreign-types-shared@0.3.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "foreign-types-shared@0.3.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "foreign-types-shared@0.3.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "futures-core@0.3.34",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "futures-core@0.3.34",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "futures-task@0.3.34",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "futures-task@0.3.34",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "futures-util@0.3.34",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "futures-util@0.3.34",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "getrandom@0.4.4",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "getrandom@0.4.4",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "getrandom@0.4.4",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "glifo@0.5.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "glifo@0.5.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "glifo@0.5.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "gpu-allocator@0.28.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "gpu-allocator@0.28.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "gpu-allocator@0.28.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "guillotiere@0.7.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "guillotiere@0.7.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "guillotiere@0.7.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "half@2.7.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "half@2.7.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "half@2.7.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "harfrust@0.15.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "harfrust@0.15.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "harfrust@0.15.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "hashbrown@0.16.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "hashbrown@0.16.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "hashbrown@0.16.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "hashbrown@0.17.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "hashbrown@0.17.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "hashbrown@0.17.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "heck@0.5.0",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "heck@0.5.0",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "hermit-abi@0.5.3",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "hermit-abi@0.5.3",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "hermit-abi@0.5.3",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "iana-time-zone@0.1.65",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "iana-time-zone@0.1.65",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "iana-time-zone-haiku@0.1.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "iana-time-zone-haiku@0.1.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "indexmap@2.15.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "indexmap@2.15.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "indexmap@2.15.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "itertools@0.15.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "itertools@0.15.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "jni@0.22.5",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "jni@0.22.5",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "jni@0.22.5",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "jni-macros@0.22.5",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "jni-macros@0.22.5",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "jni-macros@0.22.5",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "jni-sys@0.3.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "jni-sys@0.3.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "jni-sys@0.3.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "jni-sys@0.4.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "jni-sys@0.4.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "jni-sys@0.4.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "jni-sys-macros@0.4.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "jni-sys-macros@0.4.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "jni-sys-macros@0.4.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "jobserver@0.1.36",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "jobserver@0.1.36",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "jobserver@0.1.36",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "js-sys@0.3.107",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "js-sys@0.3.107",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "kurbo@0.13.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "kurbo@0.13.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "kurbo@0.13.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "lazy_static@1.5.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "lazy_static@1.5.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "libc@0.2.191",
+   "distribution": "other-target",
+   "class": "legal-opinion-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "open issue: linux_like/mod.rs ioctl helpers say they were adapted from a Linux kernel file marked SPDX GPL-2.0 (evidence linux-ioctl.rs); libc declares MIT OR Apache-2.0. Not compiled for Windows. Needs a human provenance/licensing decision before shipping or vendoring for other targets."
+  },
+  {
+   "package": "libc@0.2.191",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "libc@0.2.191",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "libloading@0.8.9",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "libloading@0.8.9",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of ISC go with every binary"
+  },
+  {
+   "package": "libloading@0.8.9",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "libm@0.2.16",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "libm@0.2.16",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "libm@0.2.16",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "libredox@0.1.25",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "libredox@0.1.25",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "libredox@0.1.25",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "linebender_resource_handle@0.1.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "linebender_resource_handle@0.1.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "linebender_resource_handle@0.1.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "linux-raw-sys@0.12.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "linux-raw-sys@0.12.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "linux-raw-sys@0.12.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "linux-raw-sys@0.4.15",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "linux-raw-sys@0.4.15",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "linux-raw-sys@0.4.15",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "litrs@1.1.0",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "litrs@1.1.0",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "litrs@1.1.0",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "lock_api@0.4.14",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "lock_api@0.4.14",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "lock_api@0.4.14",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "log@0.4.35",
+   "distribution": "windows-exe",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: scopes, features"
+  },
+  {
+   "package": "log@0.4.35",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "log@0.4.35",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "memchr@2.8.4",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "memchr@2.8.4",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "memchr@2.8.4",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "naga@30.0.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "naga@30.0.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "naga@30.0.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "naga-types@30.0.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "naga-types@30.0.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "naga-types@30.0.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "ndk@0.9.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "ndk@0.9.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "ndk@0.9.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "ndk-context@0.1.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "ndk-context@0.1.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "ndk-context@0.1.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "ndk-sys@0.6.0+11769913",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "ndk-sys@0.6.0+11769913",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "ndk-sys@0.6.0+11769913",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "nohash-hasher@0.2.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "nohash-hasher@0.2.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "nohash-hasher@0.2.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "num-traits@0.2.19",
+   "distribution": "windows-exe",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: features"
+  },
+  {
+   "package": "num-traits@0.2.19",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "num-traits@0.2.19",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "num_enum@0.7.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "num_enum@0.7.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "num_enum@0.7.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "num_enum_derive@0.7.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "num_enum_derive@0.7.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "num_enum_derive@0.7.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc-sys@0.3.5",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc-sys@0.3.5",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc-sys@0.3.5",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2@0.5.3",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2@0.5.3",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2@0.5.3",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2@0.6.5",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "objc2@0.6.5",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2@0.6.5",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-app-kit@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-app-kit@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-app-kit@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-app-kit@0.3.2",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "objc2-app-kit@0.3.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-app-kit@0.3.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-cloud-kit@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-cloud-kit@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-cloud-kit@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-contacts@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-contacts@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-contacts@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-core-data@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-core-data@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-core-data@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-core-foundation@0.3.2",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "objc2-core-foundation@0.3.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-core-foundation@0.3.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-core-image@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-core-image@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-core-image@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-core-location@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-core-location@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-core-location@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-encode@4.1.0",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "objc2-encode@4.1.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-encode@4.1.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-foundation@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-foundation@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-foundation@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-foundation@0.3.2",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "objc2-foundation@0.3.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-foundation@0.3.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-link-presentation@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-link-presentation@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-link-presentation@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-metal@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-metal@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-metal@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-metal@0.3.2",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "objc2-metal@0.3.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-metal@0.3.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-quartz-core@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-quartz-core@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-quartz-core@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-quartz-core@0.3.2",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "objc2-quartz-core@0.3.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-quartz-core@0.3.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-symbols@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-symbols@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-symbols@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-ui-kit@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-ui-kit@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-ui-kit@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-ui-kit@0.3.2",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "objc2-ui-kit@0.3.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-ui-kit@0.3.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-uniform-type-identifiers@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-uniform-type-identifiers@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-uniform-type-identifiers@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "objc2-user-notifications@0.2.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "objc2-user-notifications@0.2.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "objc2-user-notifications@0.2.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "once_cell@1.21.4",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "once_cell@1.21.4",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "orbclient@0.3.55",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "orbclient@0.3.55",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "orbclient@0.3.55",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "ordered-float@5.5.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "ordered-float@5.5.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "ordered-float@5.5.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "parking_lot@0.12.5",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "parking_lot@0.12.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "parking_lot@0.12.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "parking_lot_core@0.9.12",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "parking_lot_core@0.9.12",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "parking_lot_core@0.9.12",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "peniko@0.6.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "peniko@0.6.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "peniko@0.6.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "pin-project@1.2.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "pin-project@1.2.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "pin-project@1.2.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "pin-project-internal@1.2.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "pin-project-internal@1.2.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "pin-project-internal@1.2.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "pin-project-lite@0.2.19",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "pin-project-lite@0.2.19",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "plain@0.2.3",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "plain@0.2.3",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "plain@0.2.3",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "polling@3.12.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "polling@3.12.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "polling@3.12.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "polycool@0.4.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "polycool@0.4.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "polycool@0.4.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "portable-atomic@1.15.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "portable-atomic@1.15.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "portable-atomic@1.15.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "portable-atomic-util@0.2.8",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "portable-atomic-util@0.2.8",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "portable-atomic-util@0.2.8",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "presser@0.3.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "presser@0.3.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "presser@0.3.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "proc-macro-crate@3.5.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "proc-macro-crate@3.5.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "proc-macro-crate@3.5.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "proc-macro2@1.0.107",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "proc-macro2@1.0.107",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "profiling@1.0.18",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "profiling@1.0.18",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "profiling@1.0.18",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "quote@1.0.47",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "quote@1.0.47",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "r-efi@7.2.0",
+   "distribution": "other-target",
+   "class": "license-text-missing",
+   "status": "open",
+   "risk": "low",
+   "detail": "no license text in the package"
+  },
+  {
+   "package": "r-efi@7.2.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "r-efi@7.2.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "range-alloc@0.1.5",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "range-alloc@0.1.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "range-alloc@0.1.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "raw-window-handle@0.6.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "raw-window-handle@0.6.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "raw-window-handle@0.6.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "raw-window-metal@1.1.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "raw-window-metal@1.1.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "raw-window-metal@1.1.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "read-fonts@0.46.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "read-fonts@0.46.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "read-fonts@0.46.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "redox_syscall@0.4.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "redox_syscall@0.4.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "redox_syscall@0.4.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "redox_syscall@0.5.18",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "redox_syscall@0.5.18",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "redox_syscall@0.5.18",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "redox_syscall@0.9.5",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "redox_syscall@0.9.5",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "redox_syscall@0.9.5",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "renderdoc-sys@1.1.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "renderdoc-sys@1.1.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "renderdoc-sys@1.1.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "rustc-hash@1.1.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "rustc-hash@1.1.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "rustc-hash@1.1.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "rustc-hash@2.1.5",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "rustc-hash@2.1.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "rustc-hash@2.1.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "rustc_version@0.4.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "rustc_version@0.4.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "rustc_version@0.4.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "rustix@0.38.44",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "rustix@0.38.44",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "rustix@0.38.44",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "rustix@1.1.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "rustix@1.1.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "rustix@1.1.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "rustversion@1.0.23",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "rustversion@1.0.23",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "safe-transmute@0.11.3",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "safe-transmute@0.11.3",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "scopeguard@1.2.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "scopeguard@1.2.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "scopeguard@1.2.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "self_cell@1.3.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "self_cell@1.3.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of Apache-2.0 go with every binary"
+  },
+  {
+   "package": "self_cell@1.3.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "semver@1.0.28",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "semver@1.0.28",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "semver@1.0.28",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "serde@1.0.230",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "serde@1.0.230",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "serde@1.0.230",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "serde_core@1.0.230",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "serde_core@1.0.230",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "serde_core@1.0.230",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "serde_derive@1.0.230",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "serde_derive@1.0.230",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "serde_derive@1.0.230",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "shlex@2.0.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "shlex@2.0.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "simd_cesu8@1.2.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "simd_cesu8@1.2.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "simd_cesu8@1.2.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "simdutf8@0.1.5",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "simdutf8@0.1.5",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "simdutf8@0.1.5",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "skrifa@0.49.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "skrifa@0.49.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "skrifa@0.49.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "slab@0.4.12",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "slab@0.4.12",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "smallvec@1.16.6",
+   "distribution": "windows-exe",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: features"
+  },
+  {
+   "package": "smallvec@1.16.6",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "smallvec@1.16.6",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "smol_str@0.2.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "smol_str@0.2.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "smol_str@0.2.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "snafu@0.9.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "snafu@0.9.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "snafu-derive@0.9.2",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "snafu-derive@0.9.2",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "spirv@0.4.0+sdk-1.4.341.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "spirv@0.4.0+sdk-1.4.341.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of Apache-2.0 go with every binary"
+  },
+  {
+   "package": "spirv@0.4.0+sdk-1.4.341.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "stable_deref_trait@1.2.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "stable_deref_trait@1.2.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "stable_deref_trait@1.2.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "static_assertions@1.1.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "static_assertions@1.1.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "static_assertions@1.1.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "syn@2.0.119",
+   "distribution": "build-host",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: features"
+  },
+  {
+   "package": "syn@2.0.119",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "syn@2.0.119",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "syn@3.0.10",
+   "distribution": "build-host",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: features"
+  },
+  {
+   "package": "syn@3.0.10",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "syn@3.0.10",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "synstructure@0.14.0",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "synstructure@0.14.0",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "synstructure@0.14.0",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "thiserror@1.0.69",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "thiserror@1.0.69",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "thiserror@1.0.69",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "thiserror@2.0.21",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "thiserror@2.0.21",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "thiserror@2.0.21",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "thiserror-impl@1.0.69",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "thiserror-impl@1.0.69",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "thiserror-impl@1.0.69",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "thiserror-impl@2.0.21",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "thiserror-impl@2.0.21",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "thiserror-impl@2.0.21",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "tokio@1.54.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "tokio@1.54.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "tokio@1.54.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "toml_datetime@1.1.3+spec-1.1.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "toml_datetime@1.1.3+spec-1.1.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "toml_datetime@1.1.3+spec-1.1.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "toml_edit@0.25.21+spec-1.1.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "toml_edit@0.25.21+spec-1.1.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "toml_edit@0.25.21+spec-1.1.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "toml_parser@1.1.7+spec-1.1.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "toml_parser@1.1.7+spec-1.1.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "toml_parser@1.1.7+spec-1.1.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "tracing@0.1.45",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "tracing@0.1.45",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "tracing-attributes@0.1.32",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "tracing-attributes@0.1.32",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "tracing-core@0.1.37",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "tracing-core@0.1.37",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "type-map@0.5.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "type-map@0.5.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "type-map@0.5.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "unicode-general-category@1.1.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "unicode-general-category@1.1.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of Apache-2.0 go with every binary"
+  },
+  {
+   "package": "unicode-general-category@1.1.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "unicode-ident@1.0.27",
+   "distribution": "windows-exe",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: scopes"
+  },
+  {
+   "package": "unicode-ident@1.0.27",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT AND Unicode-3.0 go with every binary"
+  },
+  {
+   "package": "unicode-ident@1.0.27",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "unicode-properties@0.1.5",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "unicode-properties@0.1.5",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT AND Unicode-3.0 go with every binary"
+  },
+  {
+   "package": "unicode-properties@0.1.5",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "unicode-segmentation@1.14.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "unicode-segmentation@1.14.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "unicode-segmentation@1.14.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "unicode-width@0.2.3",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "unicode-width@0.2.3",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "unicode-width@0.2.3",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "uuid@1.29.3",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "uuid@1.29.3",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "uuid@1.29.3",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "vello_common@0.4.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "vello_common@0.4.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "vello_common@0.4.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "vello_cpu@0.4.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "vello_cpu@0.4.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "vello_cpu@0.4.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "version_check@0.9.5",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "version_check@0.9.5",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "version_check@0.9.5",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wasm-bindgen@0.2.130",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "wasm-bindgen@0.2.130",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wasm-bindgen-futures@0.4.80",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "wasm-bindgen-futures@0.4.80",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "wasm-bindgen-futures@0.4.80",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wasm-bindgen-macro@0.2.130",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "wasm-bindgen-macro@0.2.130",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wasm-bindgen-macro-support@0.2.130",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "wasm-bindgen-macro-support@0.2.130",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wasm-bindgen-shared@0.2.130",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "wasm-bindgen-shared@0.2.130",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "web-sys@0.3.107",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "web-sys@0.3.107",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "web-sys@0.3.107",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "web-time@1.1.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "web-time@1.1.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "web-time@1.1.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wgpu@30.0.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "wgpu@30.0.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "wgpu@30.0.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wgpu-core@30.0.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "wgpu-core@30.0.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "wgpu-core@30.0.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wgpu-core-deps-windows-linux-android@30.0.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "wgpu-core-deps-windows-linux-android@30.0.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "wgpu-core-deps-windows-linux-android@30.0.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wgpu-hal@30.0.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "wgpu-hal@30.0.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "wgpu-hal@30.0.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wgpu-naga-bridge@30.0.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "wgpu-naga-bridge@30.0.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "wgpu-naga-bridge@30.0.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "wgpu-types@30.0.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "wgpu-types@30.0.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "wgpu-types@30.0.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows@0.62.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows@0.62.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows@0.62.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-collections@0.3.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-collections@0.3.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-collections@0.3.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-core@0.62.2",
+   "distribution": "windows-exe",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: scopes, features"
+  },
+  {
+   "package": "windows-core@0.62.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-core@0.62.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-future@0.3.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-future@0.3.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-future@0.3.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-implement@0.60.2",
+   "distribution": "build-host",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: scopes"
+  },
+  {
+   "package": "windows-implement@0.60.2",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "windows-implement@0.60.2",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-interface@0.59.3",
+   "distribution": "build-host",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: scopes"
+  },
+  {
+   "package": "windows-interface@0.59.3",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "windows-interface@0.59.3",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-link@0.100.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-link@0.100.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows-link@0.100.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-link@0.101.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-link@0.101.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows-link@0.101.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-link@0.2.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-link@0.2.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-numerics@0.3.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-numerics@0.3.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-numerics@0.3.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-result@0.4.1",
+   "distribution": "windows-exe",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: scopes, features"
+  },
+  {
+   "package": "windows-result@0.4.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-result@0.4.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-strings@0.5.1",
+   "distribution": "windows-exe",
+   "class": "version-feature-mismatch",
+   "status": "open",
+   "risk": "low",
+   "detail": "approval is stale: scopes, features"
+  },
+  {
+   "package": "windows-strings@0.5.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-strings@0.5.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-sys@0.101.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-sys@0.101.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows-sys@0.101.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-sys@0.52.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-sys@0.52.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-sys@0.52.0",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-sys@0.59.0",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-sys@0.59.0",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows-sys@0.59.0",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-sys@0.61.2",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-sys@0.61.2",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-sys@0.61.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-targets@0.52.6",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-targets@0.52.6",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-targets@0.52.6",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows-threading@0.2.1",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows-threading@0.2.1",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows-threading@0.2.1",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows_aarch64_gnullvm@0.52.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows_aarch64_gnullvm@0.52.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows_aarch64_gnullvm@0.52.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows_aarch64_msvc@0.52.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows_aarch64_msvc@0.52.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows_aarch64_msvc@0.52.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows_i686_gnu@0.52.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows_i686_gnu@0.52.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows_i686_gnu@0.52.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows_i686_gnullvm@0.52.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows_i686_gnullvm@0.52.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows_i686_gnullvm@0.52.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows_i686_msvc@0.52.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows_i686_msvc@0.52.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows_i686_msvc@0.52.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows_x86_64_gnu@0.52.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows_x86_64_gnu@0.52.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows_x86_64_gnu@0.52.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows_x86_64_gnullvm@0.52.6",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows_x86_64_gnullvm@0.52.6",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "windows_x86_64_gnullvm@0.52.6",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "windows_x86_64_msvc@0.52.6",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "windows_x86_64_msvc@0.52.6",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "windows_x86_64_msvc@0.52.6",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "winit@0.30.13",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "winit@0.30.13",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of Apache-2.0 go with every binary"
+  },
+  {
+   "package": "winit@0.30.13",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "winnow@1.0.5",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "winnow@1.0.5",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "winnow@1.0.5",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "xkbcommon-dl@0.4.2",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "xkbcommon-dl@0.4.2",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "xkbcommon-dl@0.4.2",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "xkeysym@0.2.1",
+   "distribution": "other-target",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "xkeysym@0.2.1",
+   "distribution": "other-target",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "other-target: not part of the Windows binary"
+  },
+  {
+   "package": "xkeysym@0.2.1",
+   "distribution": "other-target",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "yoke@0.8.4",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "yoke@0.8.4",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of Unicode-3.0 go with every binary"
+  },
+  {
+   "package": "yoke@0.8.4",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "yoke-derive@0.8.4",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "yoke-derive@0.8.4",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "yoke-derive@0.8.4",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "zerocopy@0.8.66",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "zerocopy@0.8.66",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "zerocopy@0.8.66",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "zerocopy-derive@0.8.66",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "zerocopy-derive@0.8.66",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "zerocopy-derive@0.8.66",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "zerofrom@0.1.8",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "zerofrom@0.1.8",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of Unicode-3.0 go with every binary"
+  },
+  {
+   "package": "zerofrom@0.1.8",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "zerofrom-derive@0.1.8",
+   "distribution": "build-host",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "zerofrom-derive@0.1.8",
+   "distribution": "build-host",
+   "class": "not-distributed",
+   "status": "info",
+   "risk": "none",
+   "detail": "build-host: not part of the Windows binary"
+  },
+  {
+   "package": "zerofrom-derive@0.1.8",
+   "distribution": "build-host",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  }
+ ]
+}

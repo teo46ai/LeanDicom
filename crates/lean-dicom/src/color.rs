@@ -1,0 +1,391 @@
+//! The narrow profile for Native 8-bit color pixels (RGB, YBR_FULL, YBR_FULL_422) and the ONE color
+//! conversion.
+//!
+//! Acceptance table (SOP × Photometric × Planar Configuration × frames). Source: PS3.3 C.7.6.3
+//! (Image Pixel), C.8.5.6 (US Image), C.8.6 (SC modules), A.8 (SC IODs) and PS3.5 §8 (pixel
+//! encoding).
+//!
+//! | SOP class | Frames | RGB p0 | RGB p1 | YBR_FULL p0 | YBR_FULL p1 | YBR_FULL_422 p0 |
+//! |---|---|---|---|---|---|---|
+//! | Secondary Capture (…7) | 1 | yes | yes | yes | yes | yes |
+//! | US Image (…6.1) | 1 | yes | yes | no (US: YBR_FULL → planar 1) | yes | yes |
+//! | US Multi-frame (…3.1) | ≥1 | yes | yes | no | yes | yes |
+//! | Multi-frame True Color SC (…7.4) | ≥1 | yes | no | no | no | no |
+//!
+//! For True Color SC only RGB and Planar 0 are accepted in the Native encoding (the YBR kinds are
+//! tied to compression syntaxes in this IOD; a combination that cannot be verified is not opened
+//! silently). Common conditions: SamplesPerPixel 3, BitsAllocated = BitsStored = 8, HighBit 7,
+//! PixelRepresentation 0, Native (defined length), no ICC profile (out of scope for a stated
+//! reason: color management is not applied). For multi-frame objects the structure and timing rules
+//! of gray clips (no functional groups, Dimension Index or mask; Frame Increment Pointer only Frame
+//! Time or Frame Time Vector) apply unchanged.
+//!
+//! Layout (per frame; frames are contiguous, no padding between frames or planes, even-length
+//! padding only at the end of the whole Pixel Data):
+//! - RGB / YBR_FULL planar 0: `R G B R G B …` (Y Cb Cr), Rows × Columns × 3 bytes.
+//! - RGB / YBR_FULL planar 1: the frame's own R plane, then G, then B (Y, Cb, Cr).
+//! - YBR_FULL_422 (planar 0 only): `Y1 Y2 Cb Cr` for two pixels, Rows × Columns × 2 bytes. The
+//!   pairing starts again at the beginning of every row; this profile accepts only an even width.
+//!   Two neighboring pixels use the SAME Cb/Cr value (no interpolation: chroma that is not in the
+//!   source is not produced).
+//!
+//! Conversion (YBR_FULL, full range, JFIF; PS3.3 C.7.6.3.1.2): R = Y + 1.402 (Cr−128), G = Y −
+//! 0.344136 (Cb−128) − 0.714136 (Cr−128), B = Y + 1.772 (Cb−128). 16-bit fixed-point integer
+//! coefficients, round half up, clamp to 0–255. The video (limited range) conversion is not
+//! applied.
+
+use std::io::Read;
+
+use crate::error::{DicomError, PixelFormatIssue, Result, TagId};
+use crate::metadata::{DicomMetadata, Photometric};
+use crate::transfer_syntax::PixelCodec;
+
+const SAMPLES: TagId = TagId(0x0028, 0x0002);
+const PLANAR: TagId = TagId(0x0028, 0x0006);
+
+/// The color encoding in the source.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ColorSource {
+    Rgb,
+    YbrFull,
+    YbrFull422,
+}
+
+/// A verified color layout.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ColorLayout {
+    pub source: ColorSource,
+    /// Planar Configuration 1 (separate planes within the frame).
+    pub planar: bool,
+}
+
+impl ColorLayout {
+    /// Bytes per pixel in the source (in 422 two pixels share 4 bytes).
+    pub fn raw_bytes_per_pixel(self) -> u16 {
+        match self.source {
+            ColorSource::YbrFull422 => 2,
+            _ => 3,
+        }
+    }
+    /// The short name shown to the user.
+    pub fn label(self) -> &'static str {
+        match (self.source, self.planar) {
+            (ColorSource::Rgb, false) => "RGB",
+            (ColorSource::Rgb, true) => "RGB planar",
+            (ColorSource::YbrFull, false) => "YBR_FULL",
+            (ColorSource::YbrFull, true) => "YBR_FULL planar",
+            (ColorSource::YbrFull422, _) => "YBR_FULL_422",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ColorClass {
+    SecondaryCapture,
+    Ultrasound,
+    UltrasoundMultiframe,
+    TrueColorMultiframe,
+}
+
+/// SOP classes accepted in color: (UID, name).
+pub const COLOR_SOP_CLASSES: [(&str, &str); 4] = [
+    ("1.2.840.10008.5.1.4.1.1.7", "Secondary Capture Image"),
+    ("1.2.840.10008.5.1.4.1.1.6.1", "Ultrasound Image"),
+    (
+        "1.2.840.10008.5.1.4.1.1.3.1",
+        "Ultrasound Multi-frame Image",
+    ),
+    (
+        "1.2.840.10008.5.1.4.1.1.7.4",
+        "Multi-frame True Color Secondary Capture",
+    ),
+];
+
+/// US SOP classes (region calibration is not applied in this version; no mm are established).
+/// Includes the retired 6 and 3.
+pub const ULTRASOUND_SOP_CLASSES: [&str; 4] = [
+    "1.2.840.10008.5.1.4.1.1.6.1",
+    "1.2.840.10008.5.1.4.1.1.3.1",
+    "1.2.840.10008.5.1.4.1.1.6",
+    "1.2.840.10008.5.1.4.1.1.3",
+];
+
+fn class_of(uid: &str) -> Option<ColorClass> {
+    Some(
+        match COLOR_SOP_CLASSES.iter().position(|(u, _)| *u == uid)? {
+            0 => ColorClass::SecondaryCapture,
+            1 => ColorClass::Ultrasound,
+            2 => ColorClass::UltrasoundMultiframe,
+            _ => ColorClass::TrueColorMultiframe,
+        },
+    )
+}
+
+fn unsupported(r: &'static str) -> DicomError {
+    DicomError::UnsupportedColorProfile(r)
+}
+
+impl DicomMetadata {
+    /// Whether the object declares a color photometric interpretation (RGB/YBR*). MONOCHROME + 3
+    /// samples and palette color stay on the gray path (`UnsupportedPixelFormat`).
+    pub fn is_color_candidate(&self) -> bool {
+        self.image.is_some_and(|d| {
+            matches!(
+                d.photometric,
+                Photometric::Rgb
+                    | Photometric::YbrFull
+                    | Photometric::YbrFull422
+                    | Photometric::YbrPartial422
+                    | Photometric::YbrPartial420
+                    | Photometric::YbrIct
+                    | Photometric::YbrRct
+            )
+        })
+    }
+
+    /// Whether it goes to the color decode path: a color photometric interpretation AND not a gray
+    /// multi-frame SOP (those are still refused in the gray clip profile for the reason "color").
+    pub fn color_route(&self) -> bool {
+        self.is_color_candidate()
+            && !self.identity.sop_class_uid.as_ref().is_some_and(|u| {
+                crate::multiframe::CLASSIC_MULTIFRAME_SOP_CLASSES
+                    .iter()
+                    .any(|(c, _)| *c == u.as_str())
+            })
+    }
+
+    /// Whether it is a US SOP class (color or gray).
+    pub fn is_ultrasound(&self) -> bool {
+        self.identity
+            .sop_class_uid
+            .as_ref()
+            .is_some_and(|u| ULTRASOUND_SOP_CLASSES.contains(&u.as_str()))
+    }
+
+    /// Whether the color object fits the narrow profile of this version. Out of scope:
+    /// `UnsupportedColorProfile(reason)`; a metadata conflict or a missing required field:
+    /// `MissingRequiredTag`/`InvalidTagValue`.
+    pub fn color_support(&self) -> Result<ColorLayout> {
+        let d = self.image.ok_or(DicomError::UnsupportedPixelFormat(
+            PixelFormatIssue::NoPixelData,
+        ))?;
+        let source = match d.photometric {
+            Photometric::Rgb => ColorSource::Rgb,
+            Photometric::YbrFull => ColorSource::YbrFull,
+            Photometric::YbrFull422 => ColorSource::YbrFull422,
+            Photometric::YbrPartial422 | Photometric::YbrPartial420 => {
+                return Err(unsupported("ybr-partial"));
+            }
+            Photometric::YbrIct | Photometric::YbrRct => return Err(unsupported("ybr-ict-rct")),
+            Photometric::PaletteColor => return Err(unsupported("palet")),
+            Photometric::Monochrome1 | Photometric::Monochrome2 => {
+                return Err(DicomError::InvalidTagValue(SAMPLES));
+            }
+            Photometric::Other => return Err(unsupported("renk-yorumu")),
+        };
+        if d.samples_per_pixel != 3 {
+            return Err(DicomError::InvalidTagValue(SAMPLES));
+        }
+        match self.file.pixel_data {
+            None => {
+                return Err(DicomError::UnsupportedPixelFormat(
+                    PixelFormatIssue::NoPixelData,
+                ));
+            }
+            Some(p) if p.tag != crate::scan::PIXEL_DATA => {
+                return Err(DicomError::UnsupportedPixelFormat(
+                    PixelFormatIssue::FloatPixelData,
+                ));
+            }
+            Some(_) => {}
+        }
+        match self.file.transfer_syntax.pixel_codec() {
+            Some(PixelCodec::Native)
+                if self.file.pixel_data.is_some_and(|p| p.length.is_some()) => {}
+            None => {
+                return Err(DicomError::UnsupportedTransferSyntax(
+                    self.file.transfer_syntax,
+                ));
+            }
+            // RLE, JPEG (the gray JPEG features included) and undefined length: color compression
+            // is out of scope.
+            _ => return Err(unsupported("sikistirilmis-renk")),
+        }
+        match d.bits_allocated {
+            8 => {}
+            16 => return Err(unsupported("16-bit-renk")),
+            _ => return Err(unsupported("bit-derinligi")),
+        }
+        if d.bits_stored != 8 || d.high_bit != 7 {
+            return Err(unsupported("bit-derinligi"));
+        }
+        if d.pixel_representation != 0 {
+            return Err(unsupported("isaretli-renk"));
+        }
+        if d.rows == 0 || d.columns == 0 {
+            return Err(DicomError::UnsupportedPixelFormat(
+                PixelFormatIssue::ZeroDimension,
+            ));
+        }
+        let planar = match d.planar_configuration {
+            None => return Err(DicomError::MissingRequiredTag(PLANAR)),
+            Some(0) => false,
+            Some(1) => true,
+            Some(_) => return Err(DicomError::InvalidTagValue(PLANAR)),
+        };
+        // PS3.3 C.7.6.3.1.3: for YBR_FULL_422 the Planar Configuration must be 0.
+        if source == ColorSource::YbrFull422 && planar {
+            return Err(DicomError::InvalidTagValue(PLANAR));
+        }
+        if source == ColorSource::YbrFull422 && d.columns % 2 != 0 {
+            return Err(unsupported("422-tek-genislik"));
+        }
+        if self.color.icc_profile {
+            return Err(unsupported("icc-profili"));
+        }
+        let class = self
+            .identity
+            .sop_class_uid
+            .as_ref()
+            .and_then(|u| class_of(u.as_str()))
+            .ok_or(unsupported("sop-sinifi-renk"))?;
+        let multi_allowed = matches!(
+            class,
+            ColorClass::UltrasoundMultiframe | ColorClass::TrueColorMultiframe
+        );
+        if d.number_of_frames > 1 && !multi_allowed {
+            return Err(unsupported("sop-cok-kare"));
+        }
+        match (class, source, planar) {
+            (ColorClass::SecondaryCapture, ..) => {}
+            (
+                ColorClass::Ultrasound | ColorClass::UltrasoundMultiframe,
+                ColorSource::YbrFull,
+                false,
+            ) => {
+                return Err(unsupported("us-ybr-planar"));
+            }
+            (ColorClass::Ultrasound | ColorClass::UltrasoundMultiframe, ..) => {}
+            (ColorClass::TrueColorMultiframe, ColorSource::Rgb, false) => {}
+            (ColorClass::TrueColorMultiframe, ColorSource::Rgb, true) => {
+                return Err(unsupported("planar-profili"));
+            }
+            (ColorClass::TrueColorMultiframe, ..) => return Err(unsupported("renk-profili")),
+        }
+        if d.number_of_frames > 1 {
+            self.classic_structure().map_err(unsupported)?;
+            self.classic_timing(d.number_of_frames)
+                .map_err(unsupported)?;
+        }
+        Ok(ColorLayout { source, planar })
+    }
+}
+
+/// YBR_FULL → RGB (full range). 16-bit fixed-point coefficients (1.402, 0.344136, 0.714136, 1.772).
+#[inline]
+pub fn ybr_full_to_rgb(y: u8, cb: u8, cr: u8) -> [u8; 3] {
+    const KR: i32 = 91_881;
+    const KGB: i32 = 22_554;
+    const KGR: i32 = 46_802;
+    const KB: i32 = 116_130;
+    let y = (i32::from(y) << 16) + 32_768;
+    let cb = i32::from(cb) - 128;
+    let cr = i32::from(cr) - 128;
+    let c = |v: i32| (v >> 16).clamp(0, 255) as u8;
+    [c(y + KR * cr), c(y - KGB * cb - KGR * cr), c(y + KB * cb)]
+}
+
+const CHUNK: usize = 64 * 1024;
+
+/// Reads the raw bytes of one frame from `r` as a stream and produces 3 bytes of RGB per pixel. The
+/// output is allocated with `try_reserve_exact`; the extra temporary memory is at most one 64 KiB
+/// chunk. `pixels` = Rows × Columns.
+pub(crate) fn read_rgb<R: Read>(
+    r: &mut R,
+    layout: ColorLayout,
+    pixels: usize,
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Vec<u8>> {
+    let n3 = pixels
+        .checked_mul(3)
+        .ok_or(DicomError::ArithmeticOverflow)?;
+    let mut out: Vec<u8> = Vec::new();
+    out.try_reserve_exact(n3)
+        .map_err(|_| DicomError::ResourceLimitExceeded {
+            limit: crate::error::LimitKind::DecodedPixelBytes,
+            value: n3 as u64,
+            max: 0,
+        })?;
+    let check = || {
+        if cancelled() {
+            Err(DicomError::Cancelled)
+        } else {
+            Ok(())
+        }
+    };
+    match layout.source {
+        ColorSource::YbrFull422 => {
+            if !pixels.is_multiple_of(2) {
+                return Err(unsupported("422-tek-genislik"));
+            }
+            let mut chunk = vec![0u8; CHUNK];
+            let mut left = pixels * 2;
+            while left > 0 {
+                check()?;
+                let m = left.min(CHUNK);
+                r.read_exact(&mut chunk[..m])?;
+                let (groups, _) = chunk[..m].as_chunks::<4>();
+                for &[y1, y2, cb, cr] in groups {
+                    out.extend_from_slice(&ybr_full_to_rgb(y1, cb, cr));
+                    out.extend_from_slice(&ybr_full_to_rgb(y2, cb, cr));
+                }
+                left -= m;
+            }
+        }
+        _ if !layout.planar => {
+            out.resize(n3, 0);
+            for part in out.chunks_mut(CHUNK) {
+                check()?;
+                r.read_exact(part)?;
+            }
+        }
+        _ => {
+            out.resize(n3, 0);
+            let mut chunk = vec![0u8; CHUNK];
+            for plane in 0..3 {
+                let mut at = 0;
+                while at < pixels {
+                    check()?;
+                    let m = (pixels - at).min(CHUNK);
+                    r.read_exact(&mut chunk[..m])?;
+                    for (j, &v) in chunk[..m].iter().enumerate() {
+                        out[(at + j) * 3 + plane] = v;
+                    }
+                    at += m;
+                }
+            }
+        }
+    }
+    if layout.source == ColorSource::YbrFull {
+        let (px, _) = out.as_chunks_mut::<3>();
+        for p in px {
+            *p = ybr_full_to_rgb(p[0], p[1], p[2]);
+        }
+    }
+    Ok(out)
+}
+
+/// The test entry at converter level: produces RGB from the raw bytes of one frame in memory. The
+/// length must be exact (`InvalidPixelLength`). The production path is the same code as `read_rgb`.
+pub fn convert_frame(raw: &[u8], layout: ColorLayout, pixels: usize) -> Result<Vec<u8>> {
+    let expected = pixels
+        .checked_mul(usize::from(layout.raw_bytes_per_pixel()))
+        .ok_or(DicomError::ArithmeticOverflow)?;
+    if raw.len() != expected {
+        return Err(DicomError::InvalidPixelLength {
+            expected: expected as u64,
+            found: raw.len() as u64,
+        });
+    }
+    read_rgb(&mut &raw[..], layout, pixels, &|| false)
+}

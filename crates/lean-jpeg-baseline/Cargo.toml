@@ -1,0 +1,14 @@
+[package]
+name = "lean-jpeg-baseline"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+description = "Checks and single-pass decoding of a narrow JPEG Baseline (.50) profile; std only"
+
+[dependencies]
+
+# The temporary mutation check is turned on only with `RUSTFLAGS="--cfg lean_mutasyon_eksen"` (not a
+# feature, so Cargo feature unification cannot enable it by accident). With this flag the tests must FAIL.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(lean_mutasyon_eksen)"] }

@@ -1,0 +1,126 @@
+# DICOM Support
+
+For education, research, and software development. Not for clinical use.
+
+What the program can open, and what it does with it. This page describes the code of this version.
+It is not a DICOM Conformance Statement, and a "yes" is a technical statement about a profile, not a
+promise about the files of a particular scanner. The tests behind each row are listed in
+[DICOM_SUPPORT_MATRIX.md](DICOM_SUPPORT_MATRIX.md); limits that are not about formats are in
+[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
+How a row was checked: **S** = automatic tests with synthetic files made by this project; some are
+also compared with pydicom. No row was checked with the files of a real scanner as part of the
+tests. Nothing on this page is a clinical validation.
+
+## Transfer syntaxes
+
+The default build is what `cargo build` and the release script make. The two JPEG features exist only in a
+program you build yourself; both are experimental.
+
+| Transfer syntax | Default Windows program | With `jpeg-lossless` | With `jpeg-baseline` | Checked |
+|---|---|---|---|---|
+| Implicit VR Little Endian, `1.2.840.10008.1.2` | yes | yes | yes | S |
+| Explicit VR Little Endian, `…1.2.1` | yes | yes | yes | S |
+| RLE Lossless, `…1.2.5` | single frame, monochrome | same | same | S |
+| JPEG Baseline, `…1.2.4.50` | no | no | single frame, 8-bit monochrome, lossy, 2D only | S |
+| JPEG Extended, `…1.2.4.51` | no | no | no | – |
+| JPEG Lossless Process 14, `…1.2.4.57` | no | single frame, monochrome | no | S |
+| JPEG Lossless SV1, `…1.2.4.70` | no | single frame, monochrome | no | S |
+| JPEG-LS, `…1.2.4.80` and `.81` | no | no | no | – |
+| JPEG 2000, `…1.2.4.90` and `.91` | no | no | no | – |
+| HTJ2K, MPEG, H.264, H.265 and others | no | no | no | – |
+| Explicit VR Big Endian, Deflated | no, the header is refused too | no | no | – |
+
+"no" means that the file is listed as unsupported with the reason. It is never shown as something
+else.
+
+## Images
+
+| Property | Shown | Not shown |
+|---|---|---|
+| Monochrome | MONOCHROME1 and MONOCHROME2, 8 or 16 bits allocated, 1 to 16 stored, signed or unsigned, high bit = bits stored − 1 | 32-bit, float and double pixel data, shifted high bit |
+| Color | 8-bit RGB, YBR_FULL, YBR_FULL_422, uncompressed, in the SOP classes named below | palette color, 16-bit color, compressed color, YBR_ICT, YBR_RCT, YBR_PARTIAL |
+| Values | rescale slope and intercept, pixel padding, window presets, VOI LUT function | Modality LUT and VOI LUT sequences |
+| Several frames | classic objects: uncompressed, with Frame Time or a Frame Time Vector, no mask subtraction | functional groups (Enhanced objects), Dimension Index, compressed clips |
+
+## By kind of image
+
+A monochrome single-frame image is judged by its pixel format, not by its SOP class or modality. A
+kind that is missing here was not looked at; that does not mean that it is refused.
+
+| Kind | 2D | Cine | Millimeters in 2D | MPR, MIP, 3D |
+|---|---|---|---|---|
+| CT Image, MR Image | yes | – | yes, when position, orientation and Pixel Spacing are valid | yes, for a regular stack |
+| PET Image | yes, as rescaled values; **no SUV** | – | as CT and MR | as CT and MR, without the CT presets |
+| CR, DX, Mammography (single frame) | yes, uncompressed | – | only from Pixel Spacing (0028,0030); see below | no |
+| Breast tomosynthesis (several frames) | no | no | – | no |
+| Ultrasound, single frame | monochrome; color RGB or YBR | – | **no, pixels**: region calibration is not read | no |
+| Ultrasound, several frames | color RGB, YBR_FULL or YBR_FULL_422; a monochrome clip is not in the profile | yes | no, pixels | no |
+| XA, RF (classic) | monochrome, uncompressed | yes | no, pixels | no |
+| Secondary Capture, single frame | monochrome or 8-bit color | – | only when the file states position and spacing | normally not |
+| Secondary Capture, several frames | grayscale byte and word; true color (RGB, interleaved) | yes | no, pixels | no |
+| Enhanced CT, MR, PET, XA with several frames | no (functional groups) | no | – | no |
+| Enhanced object with one frame | stored values only | – | no, pixels: the groups are not read | no |
+| Structured report, PDF, presentation state, segmentation, RT, waveform, DICOMDIR | no, not an image for this program | – | – | – |
+
+Things that are easy to misread:
+
+- **Projection images** (CR, DX, MG): Imager Pixel Spacing (0018,1164) is not used. Without Pixel
+  Spacing the program measures in pixels. When Pixel Spacing is present, the length is that of the
+  plane the file calibrates, usually the detector, not that of the object: magnification is not
+  corrected.
+- **Several clips with one series number**: XA and RF clips of one study that carry the same number
+  share one card. The card lists them one after the other as separate clips; their frames are not
+  mixed. Other clips (ultrasound, Secondary Capture) have their own cards. No clip becomes a volume.
+- **HU** is named in 2D statistics only when the file states the rescale type HU. A CT without it
+  shows "value" or "raw value".
+
+## What each tool needs
+
+| Tool | Needs | Checked |
+|---|---|---|
+| Distance, angle, area in millimeters | valid spacing in the file, otherwise pixels | S |
+| Statistics | monochrome; no Modality LUT sequence | S |
+| MPR, thick slab, MIP, MinIP, Average | one stack of single-frame monochrome images with the same orientation, size, pixel spacing and frame of reference, at regular positions, none missing, none twice; not a localizer; not `.50` | S |
+| Classic 3D | the same stack; skin, bone and airway presets need CT with verified HU | S |
+| Cinematic Render (experimental) | the same stack; for MR a signal appearance only | S |
+| Vessel Analysis (experimental) | the same stack; density statistics need CT with verified HU | S |
+| Virtual Endoscopy (experimental) | the same stack and CT with verified HU | S |
+| MPR of a stack with smoothly drifting spacing | only with `--experimental-irregular-mpr`; CPU, MPR only | S |
+
+"Verified HU" means modality CT and either the rescale type HU, or no rescale type in an original,
+non-localizer, single-energy image.
+
+A stack that does not qualify stays a 2D stack, and the volume button gives the reason. The
+tolerances are not widened to accept more series, because a wrong grid gives wrong distances. One
+card in the series list is not a statement that its images form one physical volume.
+
+## Why a file may not open
+
+| Message group | Meaning |
+|---|---|
+| Unsupported transfer syntax | the compression is not in the table above |
+| Feature disabled | the JPEG feature is not in this program |
+| Unsupported pixel format, color or multi-frame profile | outside the tables above |
+| Not an image | a valid DICOM object without pixels for this program |
+| Invalid or damaged | the file contradicts itself or ends too early |
+| Source missing or changed | the file was there during the scan and is not the same now |
+
+`LeanDicom.exe --compat-audit "FOLDER" "NEW_OUTPUT_FOLDER" --recursive` counts these groups for a
+local folder without opening a window. It writes counts only: no names, paths or UIDs. The default
+mode, `inventory`, decodes nothing and therefore says nothing about success; `--mode full` decodes
+every suitable frame, and `--verify-volumes` also builds the volumes and compares sample points
+with the source.
+
+## Reporting a file that does not open
+
+Do **not** attach a DICOM file, a screenshot of a patient, a file name or a UID. Useful and safe:
+
+1. the version of LeanDicom and of Windows,
+2. the message of the program,
+3. the kind of image, the transfer syntax UID, and from the header only Rows, Columns, Bits
+   Allocated/Stored, Samples per Pixel, Photometric Interpretation and Number of Frames,
+4. a synthetic file with the same properties, if you can make one.
+
+Read [PRIVACY.md](PRIVACY.md) before you share the summary of a scan: it is coarse, but it is not an
+automatic anonymization.

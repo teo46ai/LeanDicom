@@ -1,0 +1,8 @@
+{
+ "what": "Copyright notices for The Rust Standard Library, as shipped with the toolchain",
+ "toolchain_path": "share/doc/rust/COPYRIGHT-library.html",
+ "rustc_release": "1.100.1",
+ "rustc_commit": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+ "host": "x86_64-pc-windows-msvc",
+ "sha256": "626556344c12679d7cab2c1aa2ce80de01937b62c2c88c62f0650a469be18799"
+}
