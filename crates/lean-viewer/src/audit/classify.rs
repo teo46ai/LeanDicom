@@ -223,9 +223,10 @@ pub fn decode_reason(e: &DecodeError) -> Reason {
             DicomFault::Cancelled => Reason::Cancelled,
             DicomFault::Calibration | DicomFault::Geometry => Reason::InvalidMetadata,
         },
-        DecodeError::Rle(_) | DecodeError::Jpeg(_) | DecodeError::JpegBaseline(_) => {
-            Reason::CorruptPixels
-        }
+        DecodeError::Rle(_)
+        | DecodeError::Jpeg(_)
+        | DecodeError::JpegBaseline(_)
+        | DecodeError::Codestream(_) => Reason::CorruptPixels,
         DecodeError::Unsupported(_) => Reason::UnsupportedProfile,
         DecodeError::Resource(_) | DecodeError::Allocation | DecodeError::QueueFull => {
             Reason::Budget
@@ -240,6 +241,22 @@ pub fn decode_reason(e: &DecodeError) -> Reason {
 pub const JPEG_BASELINE: bool = cfg!(feature = "jpeg-baseline");
 pub const JPEG_LOSSLESS: bool = cfg!(feature = "jpeg-lossless");
 pub const JPEG_COLOR: bool = cfg!(feature = "jpeg-color");
+/// `.80` / `.81` and `.90` / `.91`, gray and color.
+pub const JPEG_LS: bool = cfg!(feature = "jpeg-ls");
+pub const JPEG_2000: bool = cfg!(feature = "jpeg-2000");
+
+/// The features of this build as one line; `mark` writes one state.
+pub fn build_line(mark: fn(bool) -> &'static str) -> String {
+    [
+        ("jpeg-lossless", JPEG_LOSSLESS),
+        ("jpeg-baseline", JPEG_BASELINE),
+        ("jpeg-color", JPEG_COLOR),
+        ("jpeg-ls", JPEG_LS),
+        ("jpeg-2000", JPEG_2000),
+    ]
+    .map(|(name, on)| format!("{name} {}", mark(on)))
+    .join(", ")
+}
 
 /// The static reason, from metadata, why a stack is not displayable in the catalog
 /// (`UnsupportedPixels`).
@@ -251,9 +268,9 @@ pub fn static_reason(sig: &StackSignature) -> Reason {
         TsFamily::Jpeg50 | TsFamily::Jpeg57 | TsFamily::Jpeg70 if color => Reason::ProfileColor,
         TsFamily::Jpeg50 if !JPEG_BASELINE => Reason::FeatureDisabled,
         TsFamily::Jpeg57 | TsFamily::Jpeg70 if !JPEG_LOSSLESS => Reason::FeatureDisabled,
+        TsFamily::JpegLs | TsFamily::JpegLsNear if !JPEG_LS => Reason::FeatureDisabled,
+        TsFamily::Jpeg2000Lossless | TsFamily::Jpeg2000 if !JPEG_2000 => Reason::FeatureDisabled,
         TsFamily::Jpeg51
-        | TsFamily::JpegLs
-        | TsFamily::Jpeg2000
         | TsFamily::JpegXl
         | TsFamily::Deflated
         | TsFamily::BigEndian
@@ -278,6 +295,8 @@ pub enum TsFamily {
     Jpeg57,
     Jpeg70,
     JpegLs,
+    JpegLsNear,
+    Jpeg2000Lossless,
     Jpeg2000,
     JpegXl,
     OtherEncapsulated,
@@ -296,7 +315,9 @@ impl TsFamily {
             TransferSyntax::JpegExtended => Self::Jpeg51,
             TransferSyntax::JpegLossless => Self::Jpeg57,
             TransferSyntax::JpegLosslessSv1 => Self::Jpeg70,
-            TransferSyntax::JpegLs => Self::JpegLs,
+            TransferSyntax::JpegLsLossless => Self::JpegLs,
+            TransferSyntax::JpegLsNear => Self::JpegLsNear,
+            TransferSyntax::Jpeg2000Lossless => Self::Jpeg2000Lossless,
             TransferSyntax::Jpeg2000 => Self::Jpeg2000,
             TransferSyntax::JpegXl => Self::JpegXl,
             TransferSyntax::Rle => Self::Rle,
@@ -315,8 +336,10 @@ impl TsFamily {
             Self::Jpeg51 => "JPEG_51",
             Self::Jpeg57 => "JPEG_57",
             Self::Jpeg70 => "JPEG_70",
-            Self::JpegLs => "JPEG_LS",
-            Self::Jpeg2000 => "JPEG_2000",
+            Self::JpegLs => "JPEG_LS_80",
+            Self::JpegLsNear => "JPEG_LS_81",
+            Self::Jpeg2000Lossless => "JPEG_2000_90",
+            Self::Jpeg2000 => "JPEG_2000_91",
             Self::JpegXl => "JPEG_XL",
             Self::OtherEncapsulated => "OTHER_ENCAPSULATED",
             Self::Unknown => "UNKNOWN",

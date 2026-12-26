@@ -456,13 +456,32 @@ impl GridCheck {
     }
 
     pub(super) fn codec_bench_step(&mut self, app: &mut App) {
-        let Some(&(kind, (w, h))) = CASES.get(self.codec_state.case) else {
-            return self.finish(app);
+        let case = self.codec_state.case;
+        // Own clips, or series after series of a folder. The study is closed after every case, so
+        // the memory of one does not count for the next.
+        let (name, series, count, clip) = if self.stream.is_some() {
+            if self.step == 0 {
+                return self.open_folder(app);
+            }
+            let Some(study) = app.study.as_ref() else {
+                return;
+            };
+            let Some(s) = study.stacks().get(case) else {
+                return self.finish(app);
+            };
+            let name = format!("{case:02}_{}", s.title);
+            (name, case, s.slices.len(), s.clip)
+        } else {
+            let Some(&(kind, (w, h))) = CASES.get(case) else {
+                return self.finish(app);
+            };
+            if self.step == 0 {
+                return self.open(app, codec::bench(kind, (w, h), FRAMES));
+            }
+            let kind = format!("{kind:?}").to_lowercase();
+            (format!("{w}x{h}_{kind}"), 0, FRAMES as usize, true)
         };
-        let name = format!("{}x{h}_{}", w, format!("{kind:?}").to_lowercase());
-        let count = FRAMES as usize;
         match self.step {
-            0 => self.open(app, codec::bench(kind, (w, h), FRAMES)),
             1 => {
                 if app.thumbs_pending() {
                     return;
@@ -481,7 +500,7 @@ impl GridCheck {
                 let frame = jump % (JUMPS / 2) * 47 % count;
                 app.accept_log = Some(Vec::new());
                 self.codec_state.asked = Some(Instant::now());
-                put(app, &[(0, 0, frame)]);
+                put(app, &[(0, series, frame)]);
                 self.next();
             }
             3 => {
@@ -517,7 +536,7 @@ impl GridCheck {
                 app.accept_log = Some(Vec::new());
                 self.codec_state.asked = Some(Instant::now());
                 for k in 0..20 {
-                    put(app, &[(0, 0, (k * 31 + 5) % count)]);
+                    put(app, &[(0, series, (k * 31 + 5) % count)]);
                 }
                 self.codec_state.target = (19 * 31 + 5) % count;
                 self.next();
@@ -535,7 +554,14 @@ impl GridCheck {
                 let others = app.accept_log.as_ref().map_or(0, Vec::len) - 1;
                 self.number(format!("{name}_burst20_last_ms"), ms);
                 self.number(format!("{name}_burst20_other_frames_shown"), others as f64);
-                put(app, &[(0, 0, 0)]);
+                if !clip {
+                    let peak = self.play_peak as f64;
+                    self.number(format!("{name}_peak_reserved_bytes"), peak);
+                    app.close_study();
+                    self.codec_state.case += 1;
+                    return self.goto(0);
+                }
+                put(app, &[(0, series, 0)]);
                 self.wait();
                 self.next();
             }

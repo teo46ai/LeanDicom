@@ -82,6 +82,12 @@ pub fn run(dir: &Path) -> Result<String, String> {
             "off"
         }
     );
+    for (name, on) in [
+        ("jpeg-ls", cfg!(feature = "jpeg-ls")),
+        ("jpeg-2000", cfg!(feature = "jpeg-2000")),
+    ] {
+        let _ = writeln!(out, "{name} build: {}", if on { "on" } else { "off" });
+    }
     let _ = writeln!(out, "studies: {}", catalog.studies.len());
     for (s, study) in catalog.studies.iter().enumerate() {
         let mut first: Option<Vec<Option<u64>>> = None;

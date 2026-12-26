@@ -7,11 +7,27 @@ For education, research, and software development. Not for clinical use.
 
 ## What the program does not do
 
-- It opens no network connection. There is no PACS client, no update check, no telemetry, no
-  crash upload and no account. `python tools/release.py verify` fails a build that imports a
-  network library.
+- It opens no network connection by itself. There is no PACS client, no telemetry, no crash upload
+  and no account. The one exception is the check for updates, below.
 - It does not change, move or delete the files you open.
 - It keeps no list of opened folders, no history and no log of studies.
+
+## Check for updates
+
+*Settings › About › Check for Updates…* asks the public GitHub interface for the latest release of
+this project. A daily automatic check exists as a choice on the same page; it is off until you
+switch it on. The request is a plain HTTPS `GET` with the program name `LeanDicom` and the accepted
+content type. It holds no account, no identifier of you or your computer, no installed version, no
+file name and nothing about the studies you open. As with any web page, GitHub and the network in
+between see your IP address and the time; [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)
+applies to that. The system proxy is used if one is set.
+
+A new version is downloaded only after *Download and Install* and installed only after *Restart and
+Install*. Without the check the program works fully offline. The choice, the day of the last
+automatic check and a skipped version are kept in `guncelleme.txt` next to the settings.
+
+`python tools/release.py verify` fails a build that imports a network library other than WinHTTP,
+which this function uses.
 
 ## What it shows
 

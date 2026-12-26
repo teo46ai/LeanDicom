@@ -7,8 +7,8 @@
 //! 2. a Basic Offset Table with one entry per frame, the first one 0, ascending, each entry pointing
 //!    at the start of an Item;
 //! 3. without a table: one frame owns everything; or there are as many fragments as frames; or, for
-//!    JPEG, exactly as many fragments start with SOI as there are frames, and the fragment before
-//!    each of them ends with EOI.
+//!    the JPEG family, exactly as many fragments start like a stream (SOI, or SOC and SIZ for JPEG
+//!    2000) as there are frames, and the fragment before each of them ends with EOI (EOC).
 //!
 //! Anything else is refused: a boundary is never guessed. The decoder then checks every frame on
 //! its own (SOI, size, entropy, EOI), so a table that points into the wrong place cannot deliver a
@@ -18,10 +18,10 @@ use std::io::{Read, Seek, SeekFrom};
 use std::sync::Arc;
 
 use crate::error::{DicomError, LimitKind, Result};
-#[cfg(feature = "jpeg-color")]
+#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
 use crate::limits::ReadLimits;
 use crate::reader::DecodeControl;
-#[cfg(feature = "jpeg-color")]
+#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
 use crate::reader::ScratchGuard;
 use crate::scan::PixelDataInfo;
 
@@ -31,10 +31,23 @@ const UNDEFINED: u32 = 0xFFFF_FFFF;
 /// The most fragments (bounds the memory of the index and the number of seeks).
 pub(crate) const MAX_FRAGMENTS: u32 = 65_536;
 const CANCEL_EVERY: u32 = 256;
-#[cfg(feature = "jpeg-color")]
+#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
 const READ_SLICE: u64 = 1024 * 1024;
 
 type Bad = fn(&'static str) -> DicomError;
+
+/// How a frame starts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Start {
+    /// RLE: nothing marks a start; one fragment per frame.
+    Fragment,
+    /// JPEG and JPEG-LS.
+    #[allow(dead_code, reason = "only with one of the JPEG features")]
+    Soi,
+    /// JPEG 2000: SOC and SIZ. SOC alone may occur inside packet data.
+    #[allow(dead_code, reason = "only with the jpeg-2000 feature")]
+    Soc,
+}
 
 /// The fragments of every frame of one object.
 #[derive(Debug, PartialEq, Eq)]
@@ -135,13 +148,13 @@ fn table<const N: usize, R: Read + Seek>(
 }
 
 /// Walks the Item headers of the whole element and assigns the fragments to `frames` frames.
-/// `jpeg`: a frame may span fragments and starts with SOI; otherwise (RLE) one fragment per frame.
+/// Except with `Start::Fragment` a frame may span fragments.
 pub(crate) fn build<R: Read + Seek>(
     source: &mut R,
     px: &PixelDataInfo,
     file: u64,
     frames: u32,
-    jpeg: bool,
+    kind: Start,
     control: &DecodeControl<'_>,
     bad: Bad,
 ) -> Result<FrameIndex> {
@@ -204,7 +217,7 @@ pub(crate) fn build<R: Read + Seek>(
         return Err(bad("parca-yok"));
     }
     let count = fragments.len() as u32;
-    if !jpeg && count != frames {
+    if kind == Start::Fragment && count != frames {
         return Err(bad("parca-sayisi"));
     }
     let mut starts: Vec<u32> = Vec::with_capacity(frames as usize + 1);
@@ -215,7 +228,15 @@ pub(crate) fn build<R: Read + Seek>(
             } else if count == frames {
                 starts.extend(0..frames);
             } else {
-                by_markers(source, &fragments, file, frames, &mut starts, control, bad)?;
+                by_markers(
+                    source,
+                    (&fragments, kind),
+                    file,
+                    frames,
+                    &mut starts,
+                    control,
+                    bad,
+                )?;
             }
         }
         (None, None) => {
@@ -252,7 +273,7 @@ pub(crate) fn build<R: Read + Seek>(
     }
     starts.push(count);
     // RLE: one fragment per frame, whatever the table says.
-    if !jpeg && starts.windows(2).any(|w| w[1] - w[0] != 1) {
+    if kind == Start::Fragment && starts.windows(2).any(|w| w[1] - w[0] != 1) {
         return Err(bad("ofset-tablosu"));
     }
     fragments.shrink_to_fit();
@@ -272,7 +293,7 @@ fn fragment_at(fragments: &[(u64, u32)], first: u64, offset: u64) -> Option<u32>
 /// entropy-coded data (FF is stuffed there).
 fn by_markers<R: Read + Seek>(
     source: &mut R,
-    fragments: &[(u64, u32)],
+    (fragments, kind): (&[(u64, u32)], Start),
     file: u64,
     frames: u32,
     starts: &mut Vec<u32>,
@@ -287,7 +308,13 @@ fn by_markers<R: Read + Seek>(
         if i % CANCEL_EVERY as usize == 0 && (control.cancelled)() {
             return Err(DicomError::Cancelled);
         }
-        if bytes_at::<2, _>(source, at, file, bad)? == [0xFF, 0xD8] {
+        let starting = match kind {
+            Start::Soc => {
+                length >= 4 && bytes_at::<4, _>(source, at, file, bad)? == [0xFF, 0x4F, 0xFF, 0x51]
+            }
+            _ => bytes_at::<2, _>(source, at, file, bad)? == [0xFF, 0xD8],
+        };
+        if starting {
             if !closed || starts.len() == frames as usize {
                 return Err(bad("kare-sinirlari"));
             }
@@ -311,7 +338,7 @@ pub(crate) fn index<R: Read + Seek>(
     px: &PixelDataInfo,
     file: u64,
     frames: u32,
-    jpeg: bool,
+    kind: Start,
     control: &DecodeControl<'_>,
     bad: Bad,
 ) -> Result<Arc<FrameIndex>> {
@@ -319,7 +346,7 @@ pub(crate) fn index<R: Read + Seek>(
     if let Some(index) = kept.filter(|i| i.frames() == frames as usize) {
         return Ok(index);
     }
-    let index = Arc::new(build(source, px, file, frames, jpeg, control, bad)?);
+    let index = Arc::new(build(source, px, file, frames, kind, control, bad)?);
     if let Some(store) = control.index {
         store.put(&index);
     }
@@ -335,7 +362,7 @@ pub(crate) fn single(index: &FrameIndex, frame: u32, bad: Bad) -> Result<(u64, u
 }
 
 /// The bytes of one frame, its fragments joined. `_guard` holds the admission of `data`.
-#[cfg(feature = "jpeg-color")]
+#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
 pub(crate) struct Gathered<'a> {
     pub data: Vec<u8>,
     pub _guard: Box<dyn ScratchGuard + 'a>,
@@ -343,7 +370,7 @@ pub(crate) struct Gathered<'a> {
 
 /// Reads the fragments of `frame`. The total is checked against `cap` and admitted before the
 /// allocation.
-#[cfg(feature = "jpeg-color")]
+#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
 pub(crate) fn gather<'a, R: Read + Seek>(
     source: &mut R,
     index: &FrameIndex,

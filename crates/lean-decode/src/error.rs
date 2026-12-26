@@ -49,12 +49,14 @@ impl DicomFault {
             DicomError::UnsupportedPixelFormat(_) => Self::UnsupportedPixelFormat,
             DicomError::UnsupportedJpegLossless(_)
             | DicomError::UnsupportedJpegBaseline(_)
+            | DicomError::UnsupportedCodestream(_)
             | DicomError::UnsupportedMultiframe { .. }
             | DicomError::UnsupportedMultiframeProfile(_)
             | DicomError::UnsupportedColorProfile(_) => Self::UnsupportedProfile,
             DicomError::InvalidRle(_)
             | DicomError::InvalidJpegLossless(_)
             | DicomError::InvalidJpegBaseline(_)
+            | DicomError::InvalidCodestream(_)
             | DicomError::InvalidPixelLength { .. }
             | DicomError::ArithmeticOverflow
             | DicomError::TruncatedData => Self::CorruptPixels,
@@ -102,6 +104,8 @@ pub enum DecodeError {
     /// The JPEG Baseline (`.50`) data is corrupt (the reason is a fixed label). Counted in
     /// `failures`.
     JpegBaseline(&'static str),
+    /// The JPEG-LS or JPEG 2000 data is corrupt or contradicts the data set (fixed label).
+    Codestream(&'static str),
     Unsupported(&'static str),
     Resource(AdmissionError),
     Allocation,
@@ -125,6 +129,7 @@ impl fmt::Display for DecodeError {
             Self::Rle(d) => write!(f, "dicom: {}", DicomError::InvalidRle(*d)),
             Self::Jpeg(r) => write!(f, "dicom: {}", DicomError::InvalidJpegLossless(r)),
             Self::JpegBaseline(r) => write!(f, "dicom: {}", DicomError::InvalidJpegBaseline(r)),
+            Self::Codestream(r) => write!(f, "dicom: {}", DicomError::InvalidCodestream(r)),
             Self::Unsupported(w) => write!(f, "unsupported: {w}"),
             Self::Resource(e) => write!(f, "resource: {e}"),
             Self::Allocation => f.write_str("allocation failed"),

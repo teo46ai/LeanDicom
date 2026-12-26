@@ -1,0 +1,10 @@
+[package]
+name = "lean-jpeg2000"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+# Pure Rust, `forbid(unsafe_code)`; without its default features it brings no other package.
+hayro-jpeg2000 = { version = "=0.6.0", default-features = false, features = ["std"] }

@@ -991,7 +991,13 @@ pub fn performance(e: &mut Editor, ui: &mut Ui, perf: &Perf) {
     }
 }
 
-pub fn about(e: &mut Editor, ui: &mut Ui, path: Option<&std::path::Path>) {
+pub fn about(
+    e: &mut Editor,
+    ui: &mut Ui,
+    path: Option<&std::path::Path>,
+    updates: &crate::update::Updates,
+    acts: &mut Vec<crate::app::Act>,
+) {
     if e.on(Cat::About, "Version") {
         ui.add_space(M.space[2]);
         ui.label(RichText::new("LeanDicom").color(P.text));
@@ -1016,6 +1022,9 @@ pub fn about(e: &mut Editor, ui: &mut Ui, path: Option<&std::path::Path>) {
             ),
         );
         ui.add(egui::Label::new(RichText::new(env!("CARGO_PKG_REPOSITORY")).monospace()).wrap());
+    }
+    if e.on(Cat::About, "Updates") {
+        crate::update::about(updates, ui, acts);
     }
     if e.on(Cat::About, "Settings file") {
         ui.add_space(M.space[2]);

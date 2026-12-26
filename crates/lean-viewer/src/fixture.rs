@@ -333,12 +333,12 @@ pub fn matrix() -> std::io::Result<DemoDir> {
     specs[8].write(&mut dir, "", 2)?;
     SeriesSpec::axial(2, 1, 3, SIDE).write(&mut dir, "", 1)?;
     // Unsupported and corrupt. This used to be `.57`; because `.57` is now decoded in the
-    // `jpeg-lossless` build, JPEG-LS (`.80`) is used, which is really out of scope in both modes.
+    // `jpeg-lossless` build, JPEG Extended (`.51`) is used, which no build reads.
     // With the feature off, the rejection of `.57` is covered separately by the `p57` fixture test
     // and by `lean-dicom/tests/jpeg_lossless_off.rs`.
     let mut compressed = Synth::ct();
     compressed
-        .transfer_syntax("1.2.840.10008.1.2.4.80")
+        .transfer_syntax("1.2.840.10008.1.2.4.51")
         .ui(0x0008, 0x0018, &format!("{ROOT}.1.20.1"))
         .ui(0x0020, 0x000D, &format!("{ROOT}.1"))
         .ui(0x0020, 0x000E, &format!("{ROOT}.1.20"))
@@ -1250,7 +1250,7 @@ fn audit_pii_rle(s: &mut Synth, side: usize, k: usize) {
 
 /// Mixed audit tree (root; the `SAHTEKLASOR_IKINCI` subfolder only with `--recursive`): series 1
 /// native gray, 5 slices (regular stack) · series 2 RLE, 7 slices, slice 1 really corrupt (samples
-/// 0/3/6 pass; a full scan catches it) · study 11 series 6 color clip (8 frames) · JPEG-LS (`.80`,
+/// 0/3/6 pass; a full scan catches it) · study 11 series 6 color clip (8 frames) · JPEG Extended (`.51`,
 /// out of scope) · 32-bit pixels (unsupported profile) · non-DICOM text · a file truncated in the
 /// middle of an identity tag · a byte copy of series 1 slice 0 (duplicate) · in the subfolder,
 /// different content with the same SOP UID (identity collision; must not be merged) and a valid
@@ -1291,7 +1291,7 @@ pub fn audit() -> std::io::Result<DemoDir> {
     dir.add("klip.dcm", &s.build())?;
     let study = format!("{ROOT}.{AUDIT_STUDY}");
     let mut ls = Synth::ct();
-    ls.transfer_syntax("1.2.840.10008.1.2.4.80")
+    ls.transfer_syntax("1.2.840.10008.1.2.4.51")
         .ui(0x0008, 0x0018, &format!("{study}.20.1"))
         .ui(0x0020, 0x000D, &study)
         .ui(0x0020, 0x000E, &format!("{study}.20"))

@@ -162,6 +162,10 @@ pub enum DicomError {
     /// JPEG Baseline (`.50`) encapsulation or stream violates the rules (corrupt). The reason is a
     /// fixed label.
     InvalidJpegBaseline(&'static str),
+    /// Damaged JPEG-LS or JPEG 2000 data, or data that contradicts the data set.
+    InvalidCodestream(&'static str),
+    /// A valid JPEG-LS or JPEG 2000 stream outside the profile of this version.
+    UnsupportedCodestream(&'static str),
     /// Stream/format that may be valid in the standard but is not accepted by the narrow `.50`
     /// profile (for example color, restart, progressive, metadata other than 8 bit).
     UnsupportedJpegBaseline(&'static str),
@@ -226,6 +230,10 @@ impl fmt::Display for DicomError {
             Self::InvalidJpegLossless(r) => write!(f, "invalid JPEG Lossless data ({r})"),
             Self::UnsupportedJpegLossless(r) => {
                 write!(f, "unsupported JPEG Lossless profile ({r})")
+            }
+            Self::InvalidCodestream(r) => write!(f, "invalid compressed data ({r})"),
+            Self::UnsupportedCodestream(r) => {
+                write!(f, "compressed data outside the supported profile ({r})")
             }
             Self::InvalidJpegBaseline(r) => write!(f, "invalid JPEG Baseline data ({r})"),
             Self::UnsupportedJpegBaseline(r) => {

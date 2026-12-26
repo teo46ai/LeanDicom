@@ -1,17 +1,17 @@
 {
  "counts": {
-  "external_names": 245,
-  "external_records": 268,
+  "external_names": 246,
+  "external_records": 269,
   "other_target_only": 125,
   "overlap_normal_build": 1,
-  "overlap_normal_dev": 38,
+  "overlap_normal_dev": 39,
   "proc_macro_crates": 20,
   "proc_macro_crates_windows": 11,
   "windows_build": 22,
-  "windows_dev": 48,
-  "windows_normal": 122,
-  "windows_reachable_unique": 143,
-  "workspace_members": 15
+  "windows_dev": 49,
+  "windows_normal": 123,
+  "windows_reachable_unique": 144,
+  "workspace_members": 18
  },
  "coverage_problems": [],
  "note": "Project-specific format; not CycloneDX or SPDX. Not a release approval.",
@@ -3623,6 +3623,48 @@
   },
   {
    "archive_verified": true,
+   "authors": [
+    "Laurenz Stampfl <laurenz.stampfl@gmail.com>"
+   ],
+   "checksum": "a290bb5f51468fc428edf8099674e85ce10fdf5257d9b3cc144a3b7eb94f1776",
+   "depends_on": [],
+   "direct": true,
+   "distribution": "windows-exe",
+   "evidence": {
+    "LICENSE-APACHE": "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9",
+    "LICENSE-MIT": "51b50e6120c344dcc146bbd6375ca1c78e079d97c8bea76e67a53d6ff0efebac",
+    "assets/LICENSE.txt": "469d87b5fa48f8aaf69e25f4fcac3a309c97dbb7d561b917638abdb640e004d9"
+   },
+   "external_evidence": {},
+   "features": [
+    "std"
+   ],
+   "license_declared": "Apache-2.0 OR MIT",
+   "name": "hayro-jpeg2000",
+   "open_reasons": [
+    "not in approval list"
+   ],
+   "proc_macro": false,
+   "repository": "https://github.com/LaurenzV/hayro",
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "selected": [
+    "MIT"
+   ],
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "source_notices": {},
+   "status": "open",
+   "technical": "complete",
+   "upstream_commit": "3edadef18b22fa36c9e836306beac99282fa1ff7",
+   "upstream_dirty": false,
+   "upstream_path": "hayro-jpeg2000",
+   "version": "0.6.0",
+   "workspace_member": false
+  },
+  {
+   "archive_verified": true,
    "authors": [],
    "checksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea",
    "depends_on": [],
@@ -4295,8 +4337,11 @@
    "direct": false,
    "distribution": "windows-exe",
    "features": [
+    "jpeg-2000",
     "jpeg-baseline",
-    "jpeg-lossless"
+    "jpeg-color",
+    "jpeg-lossless",
+    "jpeg-ls"
    ],
    "license_declared": "Apache-2.0",
    "name": "lean-decode",
@@ -4318,13 +4363,18 @@
     "dicom-object@0.10.1",
     "lean-geometry@0.1.0",
     "lean-jpeg-baseline@0.1.0",
-    "lean-jpeg-ll@0.1.0"
+    "lean-jpeg-ll@0.1.0",
+    "lean-jpeg-ls@0.1.0",
+    "lean-jpeg2000@0.1.0"
    ],
    "direct": false,
    "distribution": "windows-exe",
    "features": [
+    "jpeg-2000",
     "jpeg-baseline",
-    "jpeg-lossless"
+    "jpeg-color",
+    "jpeg-lossless",
+    "jpeg-ls"
    ],
    "license_declared": "Apache-2.0",
    "name": "lean-dicom",
@@ -4415,7 +4465,7 @@
    "authors": [],
    "depends_on": [],
    "direct": false,
-   "distribution": "windows-exe-optional",
+   "distribution": "windows-exe",
    "features": [],
    "license_declared": "Apache-2.0",
    "name": "lean-jpeg-baseline",
@@ -4437,6 +4487,44 @@
    "features": [],
    "license_declared": "Apache-2.0",
    "name": "lean-jpeg-ll",
+   "proc_macro": false,
+   "repository": null,
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "source": null,
+   "version": "0.1.0",
+   "workspace_member": true
+  },
+  {
+   "authors": [],
+   "depends_on": [],
+   "direct": false,
+   "distribution": "windows-exe",
+   "features": [],
+   "license_declared": "Apache-2.0",
+   "name": "lean-jpeg-ls",
+   "proc_macro": false,
+   "repository": null,
+   "scopes": [
+    "dev",
+    "normal"
+   ],
+   "source": null,
+   "version": "0.1.0",
+   "workspace_member": true
+  },
+  {
+   "authors": [],
+   "depends_on": [
+    "hayro-jpeg2000@0.6.0"
+   ],
+   "direct": false,
+   "distribution": "windows-exe",
+   "features": [],
+   "license_declared": "Apache-2.0",
+   "name": "lean-jpeg2000",
    "proc_macro": false,
    "repository": null,
    "scopes": [
@@ -4498,7 +4586,9 @@
    "direct": false,
    "distribution": "windows-exe",
    "features": [
-    "shell"
+    "local-http",
+    "shell",
+    "update"
    ],
    "license_declared": "Apache-2.0",
    "name": "lean-platform-windows",
@@ -4568,8 +4658,11 @@
    "direct": false,
    "distribution": "windows-exe",
    "features": [
+    "jpeg-2000",
     "jpeg-baseline",
-    "jpeg-lossless"
+    "jpeg-color",
+    "jpeg-lossless",
+    "jpeg-ls"
    ],
    "license_declared": "Apache-2.0",
    "name": "lean-series-volume",
@@ -4577,6 +4670,27 @@
    "repository": null,
    "scopes": [
     "dev",
+    "normal"
+   ],
+   "source": null,
+   "version": "0.1.0",
+   "workspace_member": true
+  },
+  {
+   "authors": [],
+   "depends_on": [
+    "lean-platform-windows@0.1.0"
+   ],
+   "direct": false,
+   "distribution": "windows-exe",
+   "features": [
+    "local-test"
+   ],
+   "license_declared": "Apache-2.0",
+   "name": "lean-update",
+   "proc_macro": false,
+   "repository": null,
+   "scopes": [
     "normal"
    ],
    "source": null,
@@ -4601,6 +4715,7 @@
     "lean-render@0.1.0",
     "lean-resources@0.1.0",
     "lean-series-volume@0.1.0",
+    "lean-update@0.1.0",
     "lean-volume@0.1.0",
     "wgpu@30.0.2",
     "winit@0.30.13"
@@ -4609,9 +4724,13 @@
    "distribution": "windows-exe",
    "features": [
     "default",
+    "jpeg-2000",
     "jpeg-baseline",
+    "jpeg-color",
     "jpeg-lossless",
-    "projection"
+    "jpeg-ls",
+    "projection",
+    "update-test"
    ],
    "license_declared": "Apache-2.0",
    "name": "lean-viewer",
@@ -10509,7 +10628,12 @@
     "Win32_Graphics_Dxgi",
     "Win32_Graphics_Dxgi_Common",
     "Win32_Graphics_Gdi",
+    "Win32_Networking",
+    "Win32_Networking_WinHttp",
     "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_Storage",
+    "Win32_Storage_FileSystem",
     "Win32_System",
     "Win32_System_Com",
     "Win32_System_DataExchange",

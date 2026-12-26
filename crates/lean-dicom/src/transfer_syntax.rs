@@ -17,7 +17,14 @@ pub enum TransferSyntax {
     JpegLossless,
     /// `.70` (Process 14 SV1). Decoded only with the `jpeg-lossless` feature.
     JpegLosslessSv1,
-    JpegLs,
+    /// `.80` (NEAR 0). Decoded only with the `jpeg-ls` feature.
+    JpegLsLossless,
+    /// `.81`. Decoded only with the `jpeg-ls` feature; counts as lossy.
+    JpegLsNear,
+    /// `.90` (Part 1, reversible). Decoded only with the `jpeg-2000` feature.
+    Jpeg2000Lossless,
+    /// `.91` (Part 1, reversible or not). Decoded only with the `jpeg-2000` feature; counts as
+    /// lossy, because a reversible stream may have been cut short.
     Jpeg2000,
     JpegXl,
     Rle,
@@ -46,9 +53,23 @@ pub enum PixelCodec {
     /// enabled. Narrow profile: single frame, single component, 8-bit unsigned, SOF0, one
     /// sequential Huffman scan.
     JpegBaseline,
+    /// Encapsulated JPEG-LS and JPEG 2000; produced only with `jpeg-ls` and `jpeg-2000`. Gray and
+    /// 8-bit color, single frames and clips (`codestream`).
+    JpegLsLossless,
+    JpegLsNear,
+    Jpeg2000Lossless,
+    Jpeg2000,
 }
 
 impl PixelCodec {
+    /// JPEG-LS or JPEG 2000: one reader for gray, color and clips.
+    pub fn codestream(self) -> bool {
+        matches!(
+            self,
+            Self::JpegLsLossless | Self::JpegLsNear | Self::Jpeg2000Lossless | Self::Jpeg2000
+        )
+    }
+
     /// Whether it belongs to the JPEG Lossless (Process 14) family (`.70` or `.57`).
     pub fn jpeg_lossless(self) -> bool {
         matches!(self, Self::JpegLosslessSv1 | Self::JpegLossless)
@@ -56,7 +77,7 @@ impl PixelCodec {
 
     /// Lossy compression: the decoded pixels are not the original source values.
     pub fn lossy(self) -> bool {
-        matches!(self, Self::JpegBaseline)
+        matches!(self, Self::JpegBaseline | Self::JpegLsNear | Self::Jpeg2000)
     }
 }
 
@@ -71,13 +92,24 @@ impl TransferSyntax {
             Self::JpegLossless => Some(PixelCodec::JpegLossless),
             #[cfg(feature = "jpeg-baseline")]
             Self::JpegBaseline => Some(PixelCodec::JpegBaseline),
+            #[cfg(feature = "jpeg-ls")]
+            Self::JpegLsLossless => Some(PixelCodec::JpegLsLossless),
+            #[cfg(feature = "jpeg-ls")]
+            Self::JpegLsNear => Some(PixelCodec::JpegLsNear),
+            #[cfg(feature = "jpeg-2000")]
+            Self::Jpeg2000Lossless => Some(PixelCodec::Jpeg2000Lossless),
+            #[cfg(feature = "jpeg-2000")]
+            Self::Jpeg2000 => Some(PixelCodec::Jpeg2000),
             _ => None,
         }
     }
 
-    /// Lossy by definition: decoded pixels are not the values the image was made from.
+    /// Decoded pixels are not, or not certainly, the values the image was made from.
     pub fn lossy(self) -> bool {
-        matches!(self, Self::JpegBaseline | Self::JpegExtended)
+        matches!(
+            self,
+            Self::JpegBaseline | Self::JpegExtended | Self::JpegLsNear | Self::Jpeg2000
+        )
     }
 
     /// Class from the UID. Trailing NUL/space is ignored.
@@ -91,8 +123,10 @@ impl TransferSyntax {
             "1.2.840.10008.1.2.4.51" => Self::JpegExtended,
             "1.2.840.10008.1.2.4.57" => Self::JpegLossless,
             "1.2.840.10008.1.2.4.70" => Self::JpegLosslessSv1,
-            "1.2.840.10008.1.2.4.80" | "1.2.840.10008.1.2.4.81" => Self::JpegLs,
-            "1.2.840.10008.1.2.4.90" | "1.2.840.10008.1.2.4.91" => Self::Jpeg2000,
+            "1.2.840.10008.1.2.4.80" => Self::JpegLsLossless,
+            "1.2.840.10008.1.2.4.81" => Self::JpegLsNear,
+            "1.2.840.10008.1.2.4.90" => Self::Jpeg2000Lossless,
+            "1.2.840.10008.1.2.4.91" => Self::Jpeg2000,
             "1.2.840.10008.1.2.4.110" | "1.2.840.10008.1.2.4.111" | "1.2.840.10008.1.2.4.112" => {
                 Self::JpegXl
             }
@@ -133,7 +167,9 @@ impl TransferSyntax {
                 | Self::JpegExtended
                 | Self::JpegLossless
                 | Self::JpegLosslessSv1
-                | Self::JpegLs
+                | Self::JpegLsLossless
+                | Self::JpegLsNear
+                | Self::Jpeg2000Lossless
                 | Self::Jpeg2000
                 | Self::JpegXl
                 | Self::Rle

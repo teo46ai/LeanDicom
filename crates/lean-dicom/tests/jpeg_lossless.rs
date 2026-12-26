@@ -541,13 +541,21 @@ fn capabilities_follow_the_feature_for_sv1_and_process14_only() {
     // not decoded.
     for (uid, ts) in [
         ("1.2.840.10008.1.2.4.51", TransferSyntax::JpegExtended),
-        ("1.2.840.10008.1.2.4.80", TransferSyntax::JpegLs),
+        ("1.2.840.10008.1.2.4.80", TransferSyntax::JpegLsLossless),
     ] {
         let mut s = synth(3, 4, 16, 12, 0);
         s.jpeg_lossless(&codes, 1).transfer_syntax(uid);
         let bytes = s.build();
         let meta = read(&bytes).unwrap();
         assert_eq!(meta.file.transfer_syntax, ts);
+        if cfg!(feature = "jpeg-ls") && ts == TransferSyntax::JpegLsLossless {
+            // Decoded in this build, but this is not a JPEG-LS stream.
+            assert!(matches!(
+                err(&bytes),
+                DicomError::InvalidCodestream(_) | DicomError::UnsupportedCodestream(_)
+            ));
+            continue;
+        }
         assert!(!meta.capabilities(&ReadLimits::default()).pixel_displayable);
         assert_eq!(err(&bytes), DicomError::UnsupportedTransferSyntax(ts));
     }

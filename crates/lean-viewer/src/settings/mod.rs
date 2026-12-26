@@ -130,7 +130,7 @@ pub const CATS: [(Cat, &str, &str, Scope); 13] = [
     (
         Cat::About,
         "About",
-        "Version, settings file, intended use and license.",
+        "Version, updates, settings file, intended use and license.",
         Scope::Info,
     ),
 ];
@@ -255,6 +255,10 @@ fn rows(cat: Cat) -> &'static [(&'static str, &'static str)] {
         ],
         Cat::About => &[
             ("Version", "application build"),
+            (
+                "Updates",
+                "check for updates new version github download install",
+            ),
             ("Settings file", "location format backup tercihler.txt"),
             (
                 "Intended use",
@@ -1202,7 +1206,7 @@ pub fn show(app: &mut App, ctx: &egui::Context, acts: &mut Vec<Act>) {
                         .max_height(body - 30.0)
                         .auto_shrink([false, false])
                         .show(ui, |ui| {
-                            content(e, ui, windows, &perf, path.as_deref(), acts)
+                            content(e, ui, windows, &perf, path.as_deref(), &app.updates, acts)
                         });
                 } else {
                     ui.horizontal_top(|ui| {
@@ -1274,7 +1278,15 @@ pub fn show(app: &mut App, ctx: &egui::Context, acts: &mut Vec<Act>) {
                                 .max_height(body)
                                 .auto_shrink([false, false])
                                 .show(ui, |ui| {
-                                    content(e, ui, windows, &perf, path.as_deref(), acts)
+                                    content(
+                                        e,
+                                        ui,
+                                        windows,
+                                        &perf,
+                                        path.as_deref(),
+                                        &app.updates,
+                                        acts,
+                                    )
                                 });
                         });
                     });
@@ -1462,6 +1474,7 @@ fn content(
     windows: f32,
     perf: &Perf,
     path: Option<&std::path::Path>,
+    updates: &crate::update::Updates,
     acts: &mut Vec<Act>,
 ) {
     let searching = e.searching();
@@ -1514,7 +1527,7 @@ fn content(
             Cat::Volume => pages::volume(e, ui),
             Cat::Performance => pages::performance(e, ui, perf),
             Cat::Transfer => transfer::page(e, ui, acts),
-            Cat::About => pages::about(e, ui, path),
+            Cat::About => pages::about(e, ui, path, updates, acts),
         }
     }
 }
@@ -1716,6 +1729,7 @@ mod tests {
             limit_from_cli: false,
         };
         let mut e = editor(Some((40.0, 400.0)));
+        let updates = crate::update::Updates::new(None);
         e.submit(None, "Kafa", "40", "80").unwrap();
         for search in ["", "a", "zzzz"] {
             for (cat, ..) in CATS {
@@ -1723,7 +1737,7 @@ mod tests {
                 e.search = search.into();
                 let mut acts = Vec::new();
                 let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
-                    content(&mut e, ui, 1.0, &perf, None, &mut acts);
+                    content(&mut e, ui, 1.0, &perf, None, &updates, &mut acts);
                 });
                 output.textures_delta.clear();
             }

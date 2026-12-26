@@ -48,7 +48,7 @@ fn shown(app: &App, i: usize) -> Option<(usize, usize, bool)> {
     app.panes[i]
         .shown
         .as_ref()
-        .map(|s| (s.request.series, s.request.slice, s.lossy))
+        .map(|s| (s.request.series, s.request.slice, s.lossy.is_some()))
 }
 
 /// The production thumbnail path (`engine::thumbnail`), for the first slice of two stacks.

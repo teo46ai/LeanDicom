@@ -176,6 +176,7 @@ pub(crate) mod measure;
 mod nav;
 mod rle;
 mod settings_shots;
+mod stream;
 mod ui_shots;
 
 /// Measurement points: image coordinates and their positions on screen.
@@ -216,6 +217,9 @@ pub struct GridCheck {
     pub codec: bool,
     pub codec_bench: bool,
     codec_state: codec::State,
+    /// The folder of `--stream-smoke` and `--stream-bench` (with `codec_bench`).
+    pub stream: Option<std::path::PathBuf>,
+    stream_state: stream::State,
     /// Counter mark (presents or bytes read) and the frame held while paused.
     mark: u64,
     held_slice: Option<(usize, usize)>,
@@ -270,6 +274,8 @@ impl GridCheck {
             codec: false,
             codec_bench: false,
             codec_state: Default::default(),
+            stream: None,
+            stream_state: Default::default(),
             mark: 0,
             held_slice: None,
             play_peak: 0,
@@ -483,6 +489,9 @@ impl GridCheck {
     }
 
     fn check_step(&mut self, app: &mut App) {
+        if self.stream.is_some() && !self.codec_bench {
+            return self.stream_step(app);
+        }
         if self.codec {
             return if self.codec_bench {
                 self.codec_bench_step(app)

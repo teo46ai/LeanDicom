@@ -46,7 +46,7 @@ pub struct Output {
     pub spacing_assumed: bool,
     /// This frame was decoded from a lossy JPEG Baseline (`.50`) source (derived from the decoded
     /// frame itself).
-    pub lossy: bool,
+    pub lossy: Option<lean_dicom::PixelCodec>,
     /// The file declares (0028,2110) = 01 (method unknown; includes Native). It is not necessarily
     /// JPEG.
     pub lossy_recorded: bool,
@@ -536,7 +536,7 @@ impl Worker {
             rows: frame.rows(),
             spacing: slice.spacing,
             spacing_assumed: slice.spacing_assumed,
-            lossy: frame.lossy(),
+            lossy: frame.lossy_codec(),
             lossy_recorded: frame.lossy_recorded(),
             right: slice.plane.as_ref().and_then(right_label),
             axes: slice
@@ -601,7 +601,7 @@ impl Worker {
             rows: frame.rows(),
             spacing: slice.spacing,
             spacing_assumed: slice.spacing_assumed,
-            lossy: frame.lossy(),
+            lossy: frame.lossy_codec(),
             lossy_recorded: frame.lossy_recorded(),
             right: slice.plane.as_ref().and_then(right_label),
             axes: slice
@@ -692,8 +692,19 @@ fn decode_text(e: &lean_decode::DecodeError) -> String {
         lean_decode::DecodeError::Unsupported("aritmetik") => {
             "arithmetic-coded JPEG is not supported"
         }
-        lean_decode::DecodeError::JpegBaseline("kare-sinirlari") => {
+        lean_decode::DecodeError::JpegBaseline("kare-sinirlari")
+        | lean_decode::DecodeError::Codestream("kare-sinirlari") => {
             "the file does not say where each frame of the clip starts"
+        }
+        lean_decode::DecodeError::Codestream("near-kayipsiz-uid" | "kayipli-kayipsiz-uid") => {
+            "the file says lossless, but its image data is lossy"
+        }
+        lean_decode::DecodeError::Codestream(_) => "the compressed image data is damaged",
+        lean_decode::DecodeError::Unsupported("isaretli-near") => {
+            "lossy JPEG-LS of signed values is not supported"
+        }
+        lean_decode::DecodeError::Unsupported("renk-donusumu-celiskisi") => {
+            "the color space named in the file contradicts its image data"
         }
         e => return format!("decode: {e:?}"),
     };

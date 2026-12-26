@@ -818,6 +818,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "hayro-jpeg2000"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a290bb5f51468fc428edf8099674e85ce10fdf5257d9b3cc144a3b7eb94f1776"
+
+[[package]]
 name = "heck"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -988,6 +994,8 @@ dependencies = [
  "lean-geometry",
  "lean-jpeg-baseline",
  "lean-jpeg-ll",
+ "lean-jpeg-ls",
+ "lean-jpeg2000",
 ]
 
 [[package]]
@@ -1026,6 +1034,17 @@ version = "0.1.0"
 [[package]]
 name = "lean-jpeg-ll"
 version = "0.1.0"
+
+[[package]]
+name = "lean-jpeg-ls"
+version = "0.1.0"
+
+[[package]]
+name = "lean-jpeg2000"
+version = "0.1.0"
+dependencies = [
+ "hayro-jpeg2000",
+]
 
 [[package]]
 name = "lean-mpr"
@@ -1080,6 +1099,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "lean-update"
+version = "0.1.0"
+dependencies = [
+ "lean-platform-windows",
+]
+
+[[package]]
 name = "lean-viewer"
 version = "0.1.0"
 dependencies = [
@@ -1096,6 +1122,7 @@ dependencies = [
  "lean-render",
  "lean-resources",
  "lean-series-volume",
+ "lean-update",
  "lean-volume",
  "wgpu",
  "winit",

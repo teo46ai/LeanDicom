@@ -20,8 +20,8 @@
 > **For education, research, and software development. Not for clinical use.**
 > Not clinically validated and not a medical device. See [DISCLAIMER.md](DISCLAIMER.md).
 
-LeanDicom opens a folder of DICOM files and shows it. There is no server, no account and no
-network code. *Four pictures on this page (Cinematic Render, Vessel Analysis, Virtual Endoscopy and
+LeanDicom opens a folder of DICOM files and shows it. There is no server and no account,
+and viewing works offline; only the check for updates, when you ask for it, contacts GitHub. *Four pictures on this page (Cinematic Render, Vessel Analysis, Virtual Endoscopy and
 MPR) show an anonymized CT study, used with permission. The other two show synthetic data generated
 by the program itself.*
 
@@ -72,7 +72,8 @@ matched between different studies, because nothing proves that they share a coor
 
 ## Quick Start
 
-There is no ready-made download yet; you build the program from source. You need Windows 10 or 11
+There is no ready-made download yet; you build the program from source. The state of the Windows
+package is in [docs/WINDOWS_RELEASE.md](docs/WINDOWS_RELEASE.md). You need Windows 10 or 11
 (64 bit), [Rust](https://rustup.rs) with the MSVC toolchain, and the Visual Studio C++ build tools.
 
 ```
@@ -106,9 +107,14 @@ Read by the default build:
   and (uncompressed) YBR_FULL_422
 - Color JPEG Baseline (`.50`, lossy) for the same kinds of image, single pictures and clips; 4:4:4,
   4:2:2, 4:4:0 and 4:2:0 sampling, restart intervals
+- JPEG-LS (`.80` lossless, `.81` near-lossless) and JPEG 2000 Part 1 (`.90` lossless, `.91`): 8 to 16
+  bit monochrome and 8-bit color, single pictures and clips. `.80` and `.90` open MPR, projections
+  and 3D as uncompressed files do. `.81` and `.91` are labelled as lossy or possibly lossy and stay
+  in 2D
 - Classic multi-frame clips (Secondary Capture, XA, RF, Ultrasound), shown as time series
 
-Color JPEG is the feature `jpeg-color`, on by default. It does not open monochrome JPEG. Two further
+Color JPEG (`jpeg-color`), JPEG-LS (`jpeg-ls`) and JPEG 2000 (`jpeg-2000`) are features that are on
+by default. Color JPEG does not open monochrome JPEG. Two further
 features are experimental and off by default:
 
 | Feature | Transfer syntax | Notes |
@@ -116,7 +122,7 @@ features are experimental and off by default:
 | `jpeg-lossless` | JPEG Lossless, Process 14 (`.57`) and SV1 (`.70`) | single frame, monochrome |
 | `jpeg-baseline` | JPEG Baseline (`.50`) | lossy, 8-bit monochrome; no MPR, projections or 3D |
 
-Not read: JPEG 2000, JPEG-LS, MPEG, other JPEG processes, images with an ICC color profile, 16-bit
+Not read: HTJ2K, JPEG 2000 Part 2, MPEG, other JPEG processes, images with an ICC color profile, 16-bit
 color, Enhanced CT/MR (functional groups), Big Endian and Deflated transfer syntaxes. Such files are listed as
 unsupported; they are not shown as something else.
 

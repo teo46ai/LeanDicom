@@ -5,6 +5,7 @@
 pub mod jpeg;
 pub mod jpeg50;
 pub mod jpeg_color;
+pub mod streams;
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;

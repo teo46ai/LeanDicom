@@ -251,6 +251,12 @@ pub fn commands() -> &'static [Command] {
         let mut v = vec![
             c("open", "Open Folder", Act::Open, Some("Ctrl+O")),
             c("settings", "Settings", Act::Settings, Some("Ctrl+,")),
+            c(
+                "updates",
+                "Check for Updates",
+                Act::Update(crate::update::Step::Check),
+                None,
+            ),
             // Local shortcuts of the C++ program (`viewer_window.cpp:787, 806-817`).
             c("open.t", "Open Patient", Act::Open, Some("Ctrl+T")),
             c(

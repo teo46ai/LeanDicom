@@ -30,6 +30,7 @@ guard    Copies the tree and fails on a blocking privacy finding, a picture the 
 check    Never says "ready" by itself: it lists what a person still has to decide.
 """
 import fnmatch
+import glob
 import hashlib
 import json
 import os
@@ -323,8 +324,16 @@ def verify(out, crt=None):
             problems.append(f"program: subsystem is {facts['subsystem']}, a console would open")
         if facts["resources"].get("group-icon", 0) < 1 or facts["resources"].get("icon", 0) < 1:
             problems.append("program: the application icon is not in the resources")
-        if facts["network_libraries_imported"]:
-            problems.append(f"program: imports network libraries {facts['network_libraries_imported']}")
+        # 14B: the check for updates uses WinHTTP. Nothing else may talk to a network.
+        others = [d for d in facts["network_libraries_imported"] if d.lower() != "winhttp.dll"]
+        if others:
+            problems.append(f"program: imports network libraries {others}")
+        with open(exe, "rb") as f:
+            if b"LEANDICOM_TEST_" in f.read():
+                problems.append("program: built with the test mode of the updater")
+        extra = [d for d in crt_dlls if d.lower() != RUNTIME and not d.lower().startswith("api-ms-win-crt-")]
+        if extra:
+            problems.append(f"program: needs runtime files that are not in the package: {extra}")
         if crt == "static" and crt_dlls:
             problems.append(f"program: built with a static C runtime but imports {crt_dlls}")
         if build_doc.get("sha256") not in (None, facts["sha256"]):
@@ -348,6 +357,24 @@ def summary(level):
 
 # ---------------------------------------------------------------- package
 
+RUNTIME = "vcruntime140.dll"
+
+
+def runtime_file():
+    """The Visual C++ runtime from the redistributable folder of the newest Visual Studio here."""
+    base = os.path.join(os.environ.get("ProgramFiles", ""), "Microsoft Visual Studio")
+    found = glob.glob(os.path.join(base, "*", "*", "VC", "Redist", "MSVC", "*", "x64", "Microsoft.VC*.CRT", RUNTIME))
+    if not found:
+        raise SystemExit(f"{RUNTIME} was not found in the redistributable folder of Visual Studio")
+    path = max(found, key=lambda p: [int(n) for n in re.findall(r"MSVC\\(\d+)\.(\d+)\.(\d+)", p)[0]])
+    signed = run(["powershell", "-NoProfile", "-Command",
+                  "$s = Get-AuthenticodeSignature -LiteralPath $env:LEAN_FILE; $s.Status; $s.SignerCertificate.Subject"],
+                 env=dict(os.environ, LEAN_FILE=path, PSModulePath="")).split("\n")
+    if signed[0].strip() != "Valid" or "O=Microsoft Corporation" not in signed[1]:
+        raise SystemExit(f"{RUNTIME}: no valid signature of Microsoft")
+    return path
+
+
 def package(out):
     manifest = load_manifest(os.path.join(out, "source"))
     folder = os.path.join(out, "windows-x64")
@@ -361,6 +388,13 @@ def package(out):
             raise SystemExit(f"missing in the clean tree: {item['from']}")
         shutil.copyfile(src, os.path.join(folder, item["as"]))
         names.append(item["as"])
+    # With the dynamic runtime the file and its terms go along; with the static one neither does.
+    runtime = {RUNTIME: None, "MICROSOFT-RUNTIME.txt": os.path.join(out, "source", "docs", "release", "MICROSOFT-RUNTIME.txt")}
+    if (read_report(out, "build.json") or {}).get("c_runtime") == "dynamic":
+        runtime[RUNTIME] = runtime_file()
+        for name, src in runtime.items():
+            shutil.copyfile(src, os.path.join(folder, name))
+            names.append(name)
     for name in os.listdir(folder):
         if name not in names and name != "SHA256SUMS.txt":
             raise SystemExit(f"unexpected file in the package folder: {name}")

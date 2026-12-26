@@ -13,7 +13,7 @@ publish = false
 # Experimental, OFF by default: JPEG Lossless SV1 (.70). Only passes the feature on to the decoding layers.
 [features]
 # GPU slab. When off, MIP/MinIP are computed on the CPU only.
-default = ["projection", "jpeg-color"]
+default = ["projection", "jpeg-color", "jpeg-ls", "jpeg-2000"]
 projection = ["lean-gpu/projection"]
 jpeg-lossless = ["lean-decode/jpeg-lossless", "lean-dicom/jpeg-lossless", "lean-series-volume/jpeg-lossless"]
 # Experimental, OFF by default: narrow JPEG Baseline (.50). Independent of `jpeg-lossless`.
@@ -21,6 +21,12 @@ jpeg-baseline = ["lean-decode/jpeg-baseline", "lean-dicom/jpeg-baseline", "lean-
 # ON by default: three-component JPEG Baseline (.50) for ultrasound and secondary capture. Does not
 # open gray `.50`.
 jpeg-color = ["lean-decode/jpeg-color", "lean-dicom/jpeg-color", "lean-series-volume/jpeg-color"]
+# ON by default: JPEG-LS (.80, .81) and JPEG 2000 Part 1 (.90, .91), gray and color.
+jpeg-ls = ["lean-decode/jpeg-ls", "lean-dicom/jpeg-ls", "lean-series-volume/jpeg-ls"]
+jpeg-2000 = ["lean-decode/jpeg-2000", "lean-dicom/jpeg-2000", "lean-series-volume/jpeg-2000"]
+# Tests of the updater on one computer (tools/14b/update_e2e.py): a server on 127.0.0.1 and a
+# throw-away key. Never in a published build.
+update-test = ["lean-update/local-test"]
 
 [dependencies]
 egui = { version = "0.38.1", default-features = false }
@@ -36,6 +42,7 @@ lean-index = { path = "../lean-index" }
 lean-mpr = { path = "../lean-mpr" }
 lean-platform-windows = { path = "../lean-platform-windows", features = ["shell"] }
 lean-series-volume = { path = "../lean-series-volume" }
+lean-update = { path = "../lean-update" }
 lean-volume = { path = "../lean-volume" }
 lean-render = { path = "../lean-render" }
 lean-resources = { path = "../lean-resources" }

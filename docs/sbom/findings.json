@@ -16,25 +16,25 @@
   "unverified": "Not verified yet"
  },
  "summary": {
-  "external_packages": 268,
-  "external_names": 245,
-  "workspace_members": 15,
+  "external_packages": 269,
+  "external_names": 246,
+  "workspace_members": 18,
   "distribution": {
-   "windows-exe": 122,
+   "windows-exe": 123,
    "windows-exe-optional": 0,
    "build-host": 21,
    "workspace-dev": 0,
    "other-target": 125
   },
   "technical_complete": {
-   "windows-exe": 122,
+   "windows-exe": 123,
    "windows-exe-optional": 0,
    "build-host": 21,
    "workspace-dev": 0,
    "other-target": 113
   },
   "technical_open_packages": 12,
-  "review_record_missing": 205,
+  "review_record_missing": 206,
   "review_record_stale": 12,
   "open_issues": 2,
   "human_approval": {
@@ -169,7 +169,7 @@
   "review_record_current": 51
  },
  "open_by_class": {
-  "human-approval-required": 205,
+  "human-approval-required": 206,
   "legal-opinion-required": 2,
   "license-text-missing": 12,
   "source-info-missing": 6,
@@ -2037,6 +2037,30 @@
   },
   {
    "package": "hashbrown@0.17.2",
+   "distribution": "windows-exe",
+   "class": "evidence-complete",
+   "status": "done",
+   "risk": "none",
+   "detail": "expression, selected license text and notices verified"
+  },
+  {
+   "package": "hayro-jpeg2000@0.6.0",
+   "distribution": "windows-exe",
+   "class": "human-approval-required",
+   "status": "open",
+   "risk": "low",
+   "detail": "not in approval list"
+  },
+  {
+   "package": "hayro-jpeg2000@0.6.0",
+   "distribution": "windows-exe",
+   "class": "attribution-required",
+   "status": "obligation",
+   "risk": "none",
+   "detail": "license text and copyright notices of MIT go with every binary"
+  },
+  {
+   "package": "hayro-jpeg2000@0.6.0",
    "distribution": "windows-exe",
    "class": "evidence-complete",
    "status": "done",

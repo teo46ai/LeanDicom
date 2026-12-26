@@ -1049,6 +1049,12 @@ fn build_hint(sig: &lean_index::StackSignature) -> Option<&'static str> {
         (T::JpegLossless | T::JpegLosslessSv1, 1) if !cfg!(feature = "jpeg-lossless") => {
             Some("needs a build with jpeg-lossless")
         }
+        (T::JpegLsLossless | T::JpegLsNear, _) if !cfg!(feature = "jpeg-ls") => {
+            Some("needs a build with jpeg-ls")
+        }
+        (T::Jpeg2000Lossless | T::Jpeg2000, _) if !cfg!(feature = "jpeg-2000") => {
+            Some("needs a build with jpeg-2000")
+        }
         _ => None,
     }
 }

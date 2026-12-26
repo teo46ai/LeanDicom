@@ -24,9 +24,14 @@ See [DICOM_SUPPORT.md](DICOM_SUPPORT.md) for what opens and
 
 - Compressed images are read only as RLE Lossless, as color JPEG Baseline and, in builds with the
   optional features, as monochrome JPEG Lossless (Process 14, SV1) and a narrow monochrome JPEG
-  Baseline profile. JPEG 2000, JPEG-LS, JPEG Extended, progressive JPEG, MPEG and other transfer
+  Baseline profile, and as JPEG-LS and JPEG 2000 Part 1. JPEG Extended, HTJ2K, JPEG 2000 Part 2, progressive JPEG, MPEG and other transfer
   syntaxes are not decoded.
-- Compressed monochrome clips are not read.
+- JPEG-LS near-lossless (`.81`) with signed pixel values is refused. JPEG 2000 `.91` is always treated
+  as possibly lossy, also when its stream is reversible. Both are shown in 2D only.
+- A picture that is being decoded is finished before a cancellation takes effect; for JPEG 2000 that
+  is about 25 ms for 512 × 512 and 100 ms for 1024 × 1024 color on the test computer. Large JPEG 2000
+  color clips therefore play below their frame rate; no frame is skipped silently.
+- Compressed monochrome clips are read as JPEG-LS and JPEG 2000 only.
 - Enhanced multi-frame objects (functional groups), Explicit VR Big Endian and Deflated files are
   not read.
 - Color: 8-bit RGB and YBR_FULL only. Palette color, 16-bit color, ICC profiles and color JPEG
@@ -75,9 +80,12 @@ Details: [CINEMATIC_RENDER_12F.md](CINEMATIC_RENDER_12F.md),
 ## Program
 
 - Windows 10 and 11, 64 bit, only. A graphics adapter with Direct3D 12 or Vulkan is required.
-- No installer, no code signing, no automatic update. Windows may warn about an unsigned
-  program.
-- No network functions: no PACS query or retrieve, no DICOMweb, no sending.
+- No installer and no Authenticode code signing. Windows may warn about an unsigned program. The
+  signature of an update is a separate thing: it lets an installed LeanDicom check the next version,
+  and Windows does not know it.
+- An update needs a program folder that can be written without administrator rights; otherwise the
+  new version is downloaded by hand.
+- No other network functions: no PACS query or retrieve, no DICOMweb, no sending.
 - No printing, no reporting, no hanging protocols, no user accounts, no audit trail.
 - Export DICOM copies files; it does not de-identify or convert them. See
   [PRIVACY.md](PRIVACY.md).

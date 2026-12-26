@@ -4,13 +4,19 @@ For education, research, and software development. Not for clinical use.
 
 ## Scope
 
-LeanDicom is a desktop program that reads files from the local disk. It has no network code, no
-server, no accounts and no update mechanism. The part that handles untrusted input is the reading
-of files:
+LeanDicom is a desktop program that reads files from the local disk. It has no server
+and no accounts. Its only network function is the update described below. The parts that handle
+untrusted input are the update and the reading of files:
 
 - parsing of DICOM files (`lean-dicom`, built on the `dicom-rs` packages);
+- the decoders for JPEG-LS (`lean-jpeg-ls`) and JPEG 2000 (`lean-jpeg2000`, around the package
+  `hayro-jpeg2000`);
 - the decoders for RLE Lossless and, in builds with the optional features, JPEG Lossless and JPEG
   Baseline (`lean-dicom`, `lean-jpeg-ll`, `lean-jpeg-baseline`);
+- the update (`lean-update`, and `update.rs` in `lean-platform-windows`): the answer of the GitHub
+  API, the signed file list and the archive. HTTPS and SHA-256 and ECDSA P-256 come from Windows.
+  Without a valid signature of a key that is built into the program nothing is installed, and
+  nothing that was downloaded is started before every file has been checked;
 - scanning of folders (`lean-index`) and the settings files the program reads.
 
 A file that makes the program crash, hang, use memory without bound, or read or write outside the

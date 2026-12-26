@@ -45,6 +45,7 @@ mod theme;
 mod toolbar;
 mod trace;
 mod ui;
+mod update;
 mod usage;
 mod vessel;
 mod view;
@@ -96,6 +97,9 @@ const HELP: &str =
 --color-bench r.json    color cine measurement (512² RGB × 60 frames; 30 fps target)
 --codec-smoke r.json    compressed color: RLE and JPEG Baseline against the Native twin, on the presented screen (`jpeg-color` build)
 --codec-bench r.json    512² and 1024×768 color clips of 120 frames, Native, RLE and JPEG: first frame, jumps, playback, memory
+--stream-smoke FOLDER r.json   JPEG-LS and JPEG 2000 series of a synthetic folder against their Native twins, on the presented screen
+--stream-volume FOLDER r.json  the same for MPR, MIP, MinIP and 3D of its first series
+--stream-bench FOLDER r.json   the measurements of --codec-bench for every series of the folder
 --measure-smoke r.json  measurement, ROI, marker and ownership checks
 --measure-bench r.json  ROI calculation time and memory measurement (512/2048/4096)
 --measure-show name   synthetic measurement scene (length, angle, cobb, roi, shared, 3x3, dense, ellipse, polygon, ink)
@@ -205,6 +209,7 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
         color_bench: false,
         codec: false,
         codec_bench: false,
+        stream: None,
         gpu_budget_mib: None,
         bench_same: false,
         fixture: "matrix".into(),
@@ -212,6 +217,8 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
         remember_window: false,
         first_notice: false,
         window_report: None,
+        after_update: None,
+        update_failed: false,
     };
     // Persistent preferences are read only in manual use; test and measurement runs do not touch
     // the user's real preferences (a separate directory can be given with `--prefs-dir`).
@@ -245,6 +252,16 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
             o.window_report = Some(std::path::PathBuf::from(
                 args.next().ok_or("--window-report: missing file")?,
             ));
+            continue;
+        }
+        // Written by the updater, never by a person; anything after them would be ignored anyway.
+        if flag == lean_update::swap::AFTER_UPDATE {
+            let token = args.next().and_then(|t| t.into_string().ok());
+            o.after_update = Some(token.ok_or("--after-update: missing token")?);
+            continue;
+        }
+        if flag == lean_update::swap::UPDATE_FAILED {
+            o.update_failed = true;
             continue;
         }
         sized |= flag == "--size";
@@ -521,6 +538,17 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
                 o.codec = true;
                 o.codec_bench = flag == "--codec-bench";
                 o.grid_smoke = Some(value()?.into());
+            }
+            "--stream-smoke" | "--stream-bench" | "--stream-volume" => {
+                o.stream = Some(value()?.into());
+                let report = Some(value()?.into());
+                if flag == "--stream-volume" {
+                    o.mpr_smoke = report;
+                } else {
+                    o.codec_bench = flag == "--stream-bench";
+                    o.codec = o.codec_bench;
+                    o.grid_smoke = report;
+                }
             }
             "--cine-bench" => {
                 o.cine = true;
@@ -854,6 +882,15 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     app.remember_window();
+    if let Some(prepared) = app.take_update() {
+        app.shutdown();
+        drop(app);
+        return if update::finish(prepared) {
+            ExitCode::SUCCESS
+        } else {
+            ExitCode::FAILURE
+        };
+    }
     if let Some(path) = app.options.window_report.clone()
         && let Err(e) = std::fs::write(&path, app.window_report())
     {

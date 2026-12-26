@@ -34,7 +34,7 @@ pub use provider::{
 pub use reclaim::{is_budget_error, is_budget_projection_error, with_reclaim};
 pub use report::{
     Eligibility, INCONSISTENT_CLASS, INCONSISTENT_GEOMETRY, INCONSISTENT_SOURCE, MAX_SLICES,
-    PIXELS_BITS, PIXELS_CLIP, PIXELS_CODEC, PIXELS_COLOR, PIXELS_COLOR_SERIES, PIXELS_LOSSY_50,
-    PIXELS_PHOTOMETRIC, PIXELS_SAMPLES, PIXELS_TRANSFER_SYNTAX, Plan, Rejection, SeriesRef,
-    SliceSource, Warning, assess, candidates,
+    PIXELS_BITS, PIXELS_CLIP, PIXELS_CODEC, PIXELS_COLOR, PIXELS_COLOR_SERIES, PIXELS_LOSSY,
+    PIXELS_LOSSY_50, PIXELS_PHOTOMETRIC, PIXELS_SAMPLES, PIXELS_TRANSFER_SYNTAX, Plan, Rejection,
+    SeriesRef, SliceSource, Warning, assess, candidates,
 };

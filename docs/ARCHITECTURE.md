@@ -80,7 +80,8 @@ The complete list of packages, with versions and licenses, is in
   [MEMORY_POLICY.md](MEMORY_POLICY.md)).
 - **`unsafe` in one place.** Only `lean-platform-windows` contains `unsafe` code, for its calls
   to the Windows API.
-- **No network.** No crate opens a socket.
+- **Network in one place.** Only the update (`lean-update`, with WinHTTP in
+  `lean-platform-windows`) makes requests, only to GitHub and only when asked or switched on.
 
 ## The application
 

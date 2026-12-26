@@ -20,6 +20,7 @@ measurement results may contain errors.
   images. Measures and ratios depend on the chosen points, on image quality and on assumptions of
   the software.
 - Parts marked "experimental" have been tested less, and only with synthetic data.
-- The program works locally and offline; it opens no network connection. Protecting personal
+- The program works locally and offline; only the check for updates, which you start or switch on
+  yourself, contacts GitHub. Protecting personal
   health data in the files you open is your responsibility.
 - The software is provided "as is", without warranty of any kind, as the license says.

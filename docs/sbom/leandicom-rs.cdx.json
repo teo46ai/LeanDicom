@@ -3300,6 +3300,46 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:cargo/hayro-jpeg2000@0.6.0",
+   "name": "hayro-jpeg2000",
+   "version": "0.6.0",
+   "purl": "pkg:cargo/hayro-jpeg2000@0.6.0",
+   "scope": "required",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "leandicom:distribution",
+     "value": "windows-exe"
+    },
+    {
+     "name": "leandicom:license-selected",
+     "value": "MIT"
+    },
+    {
+     "name": "leandicom:technical-evidence",
+     "value": "complete"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a290bb5f51468fc428edf8099674e85ce10fdf5257d9b3cc144a3b7eb94f1776"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "vcs",
+     "url": "https://github.com/LaurenzV/hayro",
+     "comment": "commit 3edadef18b22fa36c9e836306beac99282fa1ff7"
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:cargo/heck@0.5.0",
    "name": "heck",
    "version": "0.5.0",

@@ -129,5 +129,29 @@
     "LeanDicom.exe": 1
    }
   }
+ },
+ "after_confirmation": {
+  "tree": {
+   "email-other": {
+    "what": "A web address with a user part that the updater must refuse; bytes of a compressed approved picture that look like an address.",
+    "places": {
+     "crates/lean-platform-windows/src/update.rs": 1,
+     "docs/images/vessel-analysis.png": 1
+    }
+   },
+   "ipv4-like": {
+    "what": "Loopback addresses in the tests of the updater.",
+    "places": {
+     "crates/lean-platform-windows/src/update.rs": 1,
+     "tools/14b/update_e2e.py": 1
+    }
+   },
+   "uid-like-not-standard": {
+    "what": "The UID root of the generated sample files.",
+    "places": {
+     "tools/14b/samples.py": 1
+    }
+   }
+  }
  }
 }
