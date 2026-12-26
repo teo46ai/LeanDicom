@@ -89,7 +89,9 @@ try {
         Test-That 'a request to close is answered with a question' (-not $p.HasExited -and $p.Responding)
         if (-not $p.HasExited) { $p.Kill(); $p.WaitForExit() }
     }
-    foreach ($run in 'grid', 'rle', 'clip') {
+    # Cine pauses when its window loses the focus, and nobody keeps the focus on a runner.
+    if ($HideRuntime) { Write-Output 'SKIP  self test: clip (needs a window that keeps the focus; run it on a desktop)' }
+    foreach ($run in @('grid', 'rle') + $(if (-not $HideRuntime) { 'clip' })) {
         $code = Get-Code (Start-Package $good "--$run-smoke `"$base\$run.json`"") 240
         Test-That "self test: $run" ($code -eq '0x00000000') $code
     }
