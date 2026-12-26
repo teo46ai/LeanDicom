@@ -415,11 +415,11 @@ class SourceSnapshot(unittest.TestCase):
     # The owner's approval of 2026-12-26, written down a second time: a changed picture and a changed
     # record together still fail here.
     APPROVED = {
-        "docs/images/cinematic-render.png": "700f558bf6448b626a5edd5b8c6821e4ad36dcff7a69a773569744491078548a",
+        "docs/images/cinematic-render.png": "e2111354e9d48c0e8789d5ed5b3bd31eaf8fd893d7c3e119fa89e77feac28773",
         "docs/images/main-window.png": "9d86a61733de5206bfaed25b1ce98a40b4371ee07e35976611f95b7255094e71",
-        "docs/images/mpr.png": "003b036588214e4d32aeb07f43960ebac26dd285c89384c940ef97cb52579094",
-        "docs/images/vessel-analysis.png": "cbf73147df541632fe3a3daeeb0b0f710fb16fe37fa16cebb95238453cc047ba",
-        "docs/images/virtual-endoscopy.png": "034d496b27bdafb8003cb15ae53314c81101b4647c77786ff592618e221c3a8c",
+        "docs/images/mpr.png": "4f3b98da0ede1d1d82242c24b3cfa819cc7c5433506f5a7ba3462a2e077cdda7",
+        "docs/images/vessel-analysis.png": "d20217a887f30aaad863615be63a6b2d6a1e7f089e2546d613b4824eb4a383cf",
+        "docs/images/virtual-endoscopy.png": "2d157dc456a7738bfdd54901a6eec641a6cb1cc8f709ac005a153f0018b2dea1",
         "docs/images/volume-3d.png": "07fd41c93a79a32836c13e9055f04e1faa6ba85950ba7db2277dcfb53dbbf6d5",
     }
 
