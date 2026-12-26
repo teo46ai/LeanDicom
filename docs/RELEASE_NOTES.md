@@ -1,6 +1,6 @@
 # Release Notes
 
-## 0.1.0 (draft, not released)
+## 0.1.0
 
 This is the text prepared for the first public version. No version has been released yet; only the source is public.
 

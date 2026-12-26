@@ -2302,6 +2302,11 @@ impl App {
         }
     }
 
+    /// TEST: the next press is not the second one of a double-click.
+    pub fn test_end_double_click(&mut self) {
+        self.double.forget();
+    }
+
     /// TEST: forgets the stored views of the series.
     pub fn forget_looks(&mut self) {
         self.saved_looks.clear();
@@ -2352,7 +2357,40 @@ impl App {
         }
     }
 
+    /// The frames that cine shows after the current one, nearest first: only for a clip that is
+    /// playing in this pane and whose coding is slow to decode.
+    fn cine_ahead(&self, index: usize) -> Vec<(usize, Slice)> {
+        let pane = &self.panes[index];
+        if self.cine.playing() != Some(pane.id) || !self.is_clip(index) {
+            return Vec::new();
+        }
+        let Some(study) = &self.study else {
+            return Vec::new();
+        };
+        let (at, count) = self.position_in(index);
+        let scope = self.scope_in(index);
+        (1..=crate::engine::CINE_AHEAD.min(count.saturating_sub(1)))
+            .map(|k| at + k)
+            .take_while(|p| self.cine.looping || *p < count)
+            .filter_map(|p| {
+                let (stack, slice) = match scope {
+                    Some((card, from, _)) => {
+                        let (_, stack, slice) = card.locate(from + p % count);
+                        (stack, slice)
+                    }
+                    None => (pane.series, p % count),
+                };
+                let s = study.stacks().get(stack).filter(|s| s.object.slow)?;
+                Some((stack, s.slices.get(slice)?.clone()))
+            })
+            .collect()
+    }
+
     pub fn request_pane(&mut self, index: usize, reference: bool) {
+        if index >= self.panes.len() {
+            return;
+        }
+        let ahead = self.cine_ahead(index);
         let Some(study) = &self.study else { return };
         if self.presenter.is_none() {
             return;
@@ -2391,6 +2429,7 @@ impl App {
                 slot,
                 slice: slice.clone(),
                 urgent,
+                ahead,
             },
             urgent,
         );

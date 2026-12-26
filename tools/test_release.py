@@ -335,6 +335,19 @@ class SourceSnapshot(unittest.TestCase):
         self.assertIn("no human approval", text)
         self.assertIn("project findings open: owner 1", text)
 
+    def test_an_accepted_finding_stays_open_and_passes_only_the_named_delivery(self):
+        yes = {"by": "owner", "date": "2026-12-26", "scope": ["windows"], "statement": "I accept."}
+        finding = lambda id, a: {"id": id, "status": "open", "decision": "legal",
+                                 "scope": ["source", "windows"], "accepted": a}
+        self.repo.write("tools/project_findings.json", json.dumps({"findings": [
+            finding("A", yes), finding("B", {**yes, "statement": ""}), finding("C", {**yes, "scope": []}),
+            finding("D", True), finding("E", None)]}))
+        release.make_source(self.repo.out, self.repo.root)
+        line = lambda scope: [x for x in release.check(self.repo.out, scope) if x.startswith("project")][0]
+        self.assertEqual(line("windows"), "project findings open: legal 4 (B, C, D, E)")
+        self.assertEqual(line("source"), "project findings open: legal 5 (A, B, C, D, E)")
+        self.assertEqual(line(None), "project findings open: legal 5")
+
     def test_a_scope_hides_only_what_is_known_to_concern_the_other_delivery(self):
         self.repo.write("tools/project_findings.json", json.dumps({"findings": [
             {"id": "W", "status": "open", "decision": "owner", "scope": ["windows"]},

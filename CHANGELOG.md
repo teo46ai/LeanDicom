@@ -1,13 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-26)
 
-Version in the source: 0.1.0. No version has been released yet. What the first version holds is
-described in [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md); this file will list the changes
-between released versions.
+The first version with a Windows package. Everything the version holds is described in
+[docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md); the lists below name the changes since the source was
+published.
 
 ### Added
 
+- Clips in JPEG-LS and JPEG 2000 decode up to four frames ahead while they play; a 1024 x 1024 color
+  JPEG 2000 clip went from about 10 to about 29 frames per second on the development computer.
 - JPEG-LS (`.80`, `.81`) and JPEG 2000 Part 1 (`.90`, `.91`) for monochrome and 8-bit color, single
   pictures and clips. `.80` and `.90` also open MPR, projections and 3D; `.81` and `.91` stay in 2D and
   are labelled.

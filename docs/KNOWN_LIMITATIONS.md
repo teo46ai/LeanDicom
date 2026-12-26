@@ -96,7 +96,8 @@ Details: [CINEMATIC_RENDER_12F.md](CINEMATIC_RENDER_12F.md),
 
 ## Release status
 
-There is no release yet, and no ready-made program. No lawyer has reviewed licenses, names, patents
+The Windows package has not been tested on a freshly installed Windows; what was done instead is in
+[WINDOWS_RELEASE.md](WINDOWS_RELEASE.md). The program has no code signing certificate. No lawyer has reviewed licenses, names, patents
 or medical device rules for this project; whoever distributes it or builds a product on it has to
 check these points for their own case. Package review records are missing for many dependencies
 (`python tools/license_audit.py check`).

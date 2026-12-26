@@ -144,6 +144,9 @@ fn state(app: &App) -> Vec<(bool, usize, usize)> {
 fn click_cell(app: &mut App, cell: usize) {
     let v = app.panes[cell].viewport;
     app.cursor = (v.x + v.w * 0.5, v.y + v.h * 0.7);
+    // A click of its own: a fast build reaches the next step within the double-click time, and two
+    // clicks at one place would then, rightly, maximize the cell.
+    app.test_end_double_click();
     app.press(Button::Left);
     app.release(Button::Left);
 }

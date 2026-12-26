@@ -262,6 +262,21 @@ impl PixelCache {
         }
     }
 
+    /// Room for a prefetch: the coldest probation entry that is not itself a prefetch waiting for
+    /// its first use; if there is none, the coldest one. Without this rule a playing clip in a full
+    /// cache throws away the frame it is about to show (measured: 31 of 49 frames decoded ahead).
+    fn evict_for_prefetch(&mut self, out: &mut Vec<Evicted>) -> bool {
+        let mut cur = self.probation.tail;
+        while cur != NIL && self.node(cur).prefetched_unused {
+            cur = self.node(cur).prev;
+        }
+        if cur == NIL {
+            return self.evict_one(false, out);
+        }
+        out.push(self.remove_node(cur));
+        true
+    }
+
     /// Inserts. A single image larger than the capacity does not enter the cache and does not empty
     /// it. An insert that comes from prefetch can evict only probation entries.
     pub fn insert(
@@ -283,9 +298,12 @@ impl PixelCache {
         if cost > self.capacity {
             return Insert::NotCached;
         }
-        let allow_protected = origin == Origin::Demand;
         while self.bytes() + cost > self.capacity {
-            if !self.evict_one(allow_protected, evicted) {
+            let freed = match origin {
+                Origin::Demand => self.evict_one(true, evicted),
+                Origin::Prefetch => self.evict_for_prefetch(evicted),
+            };
+            if !freed {
                 return Insert::NotCached;
             }
         }

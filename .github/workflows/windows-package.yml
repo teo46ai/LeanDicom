@@ -1,0 +1,64 @@
+# Tests the Windows package on a runner whose Visual C++ runtime is taken out of the Windows folder.
+# Without a tag the package is built in the job; with a tag the public files of that release are
+# downloaded without an account. Uses no secrets, uploads and publishes nothing.
+name: Windows package
+
+on:
+  pull_request:
+    paths: [".github/workflows/windows-package.yml", "tools/windows_package_test.ps1", "tools/windows_release.py", "tools/release.py"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to download and test, such as v0.1.0; empty builds the package here
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: "0"
+  RUSTUP_TOOLCHAIN: 1.100.1-x86_64-pc-windows-msvc
+
+jobs:
+  package:
+    name: Run the package without development tools
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust version of the project
+        run: rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal
+      - name: Fetch the packages
+        run: cargo fetch --locked
+      - name: Build the package
+        if: inputs.tag == ''
+        run: |
+          python tools/release.py all --crt dynamic --out artifacts/release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/windows_release.py pack
+      - name: Download the release
+        if: inputs.tag != ''
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          if ($env:TAG -notmatch '^v\d+\.\d+\.\d+$') { throw 'not a version tag' }
+          $dir = New-Item -ItemType Directory -Force artifacts/release/github
+          $name = "LeanDicom-$env:TAG-windows-x86_64"
+          foreach ($f in "$name.zip", "$name.update.txt", "$name.update.txt.sig", 'SHA256SUMS.txt') {
+            Invoke-WebRequest "https://github.com/teo46ai/LeanDicom/releases/download/$env:TAG/$f" -OutFile (Join-Path $dir $f)
+          }
+          foreach ($line in Get-Content (Join-Path $dir 'SHA256SUMS.txt')) {
+            $hash, $f = $line -split '\s+', 2
+            if ((Get-FileHash (Join-Path $dir $f)).Hash -ne $hash) { throw "$f has another checksum" }
+            "$f  checksum right"
+          }
+          cargo run -q --locked -p lean-update --example check_package -- $dir $env:TAG.Substring(1)
+      - name: Test the package
+        shell: powershell
+        run: |
+          $zip = (Get-ChildItem artifacts\release\github\LeanDicom-v*-windows-x86_64.zip).FullName
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools\windows_package_test.ps1 -Zip $zip -HideRuntime
+          exit $LASTEXITCODE

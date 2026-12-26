@@ -280,3 +280,44 @@ fn consecutive_prefetches_do_not_evict_each_other_in_a_full_cache() {
         "all four prefetches are alive"
     );
 }
+
+#[test]
+fn a_clip_that_plays_in_a_full_cache_uses_every_frame_decoded_ahead() {
+    let frame = 32 * 32 * 2 + ENTRY_OVERHEAD;
+    let (d, _m, e) = setup(ByteCount::new(frame * 20));
+    let vp = e.viewport(ViewportId(1));
+    let mk = |i: u16| {
+        let (p, rev) = write_img(&d, &format!("c{i}.dcm"), 32, 32, 16, false, i);
+        fr(&p, rev, 1)
+    };
+    // Used twice: these fill the protected segment and are moved back one by one while playing.
+    for i in 0..20 {
+        let r = mk(i);
+        get(&vp, &r).result.unwrap();
+        assert!(get(&vp, &r).from_cache);
+    }
+    let clip: Vec<_> = (100..130).map(mk).collect();
+    let before = e.metrics();
+    for at in 0..clip.len() {
+        get(&vp, &clip[at]).result.unwrap();
+        let ahead: std::collections::HashSet<_> = clip[at + 1..]
+            .iter()
+            .take(4)
+            .map(|r| r.key.clone())
+            .collect();
+        vp.cancel_prefetch_except(&ahead);
+        vp.prefetch(&clip[at + 1..clip.len().min(at + 5)]);
+        until(|| {
+            let m = e.metrics();
+            m.prefetch_completed - before.prefetch_completed
+                == m.prefetch_submitted - before.prefetch_submitted
+        });
+    }
+    let after = e.metrics();
+    assert_eq!(after.prefetch_wasted - before.prefetch_wasted, 0);
+    assert_eq!(
+        after.physical_decodes - before.physical_decodes,
+        clip.len() as u64,
+        "every frame is decoded once"
+    );
+}

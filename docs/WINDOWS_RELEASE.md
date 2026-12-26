@@ -4,8 +4,15 @@ For education, research, and software development. Not for clinical use.
 
 ## State
 
-No Windows package has been published. The package can be built and checked locally with the steps
-below; `tools/windows_release.py publish` refuses while a condition is open.
+Published versions are on the [Releases page](https://github.com/teo46ai/LeanDicom/releases).
+`tools/windows_release.py publish` refuses while a condition is open.
+
+**Known gap:** the package has not been tested on a freshly installed Windows. In its place
+`tools/windows_package_test.ps1` runs the finished package from a new folder, with new settings and a
+PATH without development tools, and lists where every loaded DLL came from. The workflow *Windows
+package* does the same on a GitHub runner after taking the Visual C++ runtime out of its Windows
+folder; there the program starts with the packaged `vcruntime140.dll` and does not start without it.
+A runner is still a prepared Windows Server without a real graphics adapter.
 
 ## What is in a release
 
@@ -57,7 +64,8 @@ python tools/windows_release.py publish
 the files back, compares them, publishes, and downloads and verifies once more without an account.
 It never changes an existing tag or file.
 
-The checks on GitHub do not build or upload a package, and no key is stored there.
+The checks on GitHub do not upload a package, and no key is stored there. After publishing, start the
+workflow *Windows package* with the tag: it downloads the public files, checks and runs them.
 
 ## The signing key
 

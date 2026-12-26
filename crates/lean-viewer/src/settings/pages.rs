@@ -938,7 +938,7 @@ pub fn performance(e: &mut Editor, ui: &mut Ui, perf: &Perf) {
                 ("Logical processors", perf.cpus.to_string()),
                 (
                     "2D decode workers",
-                    crate::engine::DECODE_WORKERS.to_string(),
+                    crate::engine::decode_workers().to_string(),
                 ),
                 (
                     "Pending / running managed jobs",

@@ -567,6 +567,16 @@ def concerns(finding, scope):
     return scope is None or not known or scope in named
 
 
+def accepted(finding, scope):
+    """Has the owner accepted this open finding for this delivery, on record?
+
+    The finding stays open: it is listed on every run, and only the delivery named in the record
+    goes on with it. Without a scope nothing is accepted."""
+    a = finding.get("accepted")
+    return isinstance(a, dict) and all(a.get(k) for k in ("by", "date", "statement")) \
+        and scope is not None and scope in (a.get("scope") or [])
+
+
 def stale(out, key, report):
     """Whether a report describes other bytes than the ones that lie there now."""
     if key == "tree":
@@ -616,8 +626,13 @@ def check(out, scope=None):
                       for c in {*confirmed, *added}}
             waiting = sum(unreviewed(doc, confirmed).values()) - sum(unreviewed(doc, looked).values())
             if waiting > 0:
-                open_items.append(f"{label}: {waiting} finding(s) came after the owner's confirmation; "
-                                  "looked at in an engineering review only")
+                text = (f"{label}: {waiting} finding(s) came after the owner's confirmation; "
+                        "looked at in an engineering review only")
+                # These places are in the source tree; the Windows package holds the program.
+                if scope == "windows" and key == "tree":
+                    print("NOTE", text)
+                else:
+                    open_items.append(text)
             new = unreviewed(doc, looked)
             if new:
                 open_items.append(f"{label}: {sum(new.values())} finding(s) nobody has looked at yet "
@@ -651,6 +666,10 @@ def check(out, scope=None):
         with open(next((p for p in listed if os.path.isfile(p)), listed[0]), encoding="utf-8") as f:
             findings = [x for x in json.load(f)["findings"]
                         if x.get("status") == "open" and concerns(x, scope)]
+        taken = [x["id"] for x in findings if accepted(x, scope)]
+        findings = [x for x in findings if not accepted(x, scope)]
+        if taken:
+            print(f"NOTE project findings still open, accepted by the owner for this delivery: {', '.join(taken)}")
         if findings:
             who = {}
             for x in findings:

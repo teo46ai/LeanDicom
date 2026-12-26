@@ -4,7 +4,7 @@
   {"class": "project", "why": "license, notices, citation, the readers' documents and the rules for contributions and security reports",
    "paths": ["LICENSE", "NOTICE", "README.md", "DISCLAIMER.md", "CITATION.cff", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", ".gitignore", ".gitattributes"]},
   {"class": "github", "why": "the checks that run on GitHub and the forms for reports",
-   "paths": [".github/workflows/ci.yml", ".github/ISSUE_TEMPLATE/*.yml", ".github/pull_request_template.md"]},
+   "paths": [".github/workflows/ci.yml", ".github/workflows/windows-package.yml", ".github/ISSUE_TEMPLATE/*.yml", ".github/pull_request_template.md"]},
   {"class": "build", "why": "the workspace as it is built: manifests, lock file, product code, shaders, the icon and its build script",
    "paths": ["Cargo.toml", "Cargo.lock", "deny.toml", "src/*", "crates/*"]},
   {"class": "tests", "why": "tests of the root package and the expected values they read (binary table made by the owner's earlier C++ implementation; its generator stays private)",
@@ -31,7 +31,7 @@
              "tools/icon_provenance.py",
              "tools/test_license_audit.py", "tools/test_license_review.py", "tools/test_release.py",
              "tools/license_approvals.json", "tools/license_policy.json", "tools/license_notice_review.json",
-             "tools/license_extra_notices.json", "tools/10a/*", "tools/14a/*", "tools/14b/*", "tools/update_key.ps1", "tools/windows_release.py", "tools/pydicom_dump.py"]}
+             "tools/license_extra_notices.json", "tools/10a/*", "tools/14a/*", "tools/14b/*", "tools/update_key.ps1", "tools/windows_release.py", "tools/windows_package_test.ps1", "tools/pydicom_dump.py"]}
  ],
  "exclude": [
   {"why": "compiled Python", "paths": ["*/__pycache__/*", "*.pyc"]},

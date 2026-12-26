@@ -89,6 +89,8 @@ pub struct Object {
     pub kind: &'static str,
     pub frames: u32,
     pub coding: String,
+    /// Decoding one frame can take longer than a clip shows it (JPEG-LS, JPEG 2000).
+    pub slow: bool,
 }
 
 /// Kind of the clip: modality XA/RF and single-sample gray pixels. Without a modality the SOP class
@@ -111,6 +113,7 @@ fn angio_of(s: &lean_index::model::StackSignature) -> Option<Angio> {
 }
 
 fn object_of(s: &lean_index::model::StackSignature) -> Object {
+    use lean_dicom::TransferSyntax;
     let kind = match s.sop_class.as_deref().map(str::trim) {
         Some("1.2.840.10008.5.1.4.1.1.12.1") => "X-Ray Angiographic",
         Some("1.2.840.10008.5.1.4.1.1.12.1.1") => "Enhanced XA",
@@ -129,6 +132,13 @@ fn object_of(s: &lean_index::model::StackSignature) -> Object {
         kind,
         frames: s.frames,
         coding: format!("{:?}", s.transfer_syntax),
+        slow: matches!(
+            s.transfer_syntax,
+            TransferSyntax::JpegLsLossless
+                | TransferSyntax::JpegLsNear
+                | TransferSyntax::Jpeg2000Lossless
+                | TransferSyntax::Jpeg2000
+        ),
     }
 }
 

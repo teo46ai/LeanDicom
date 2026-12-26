@@ -1,3 +1,4 @@
 # Public keys that updates of LeanDicom are signed with (P-256, X and Y in hexadecimal digits).
 # Written by tools/update_key.ps1. Without a key this program can report new versions, but not
 # install them.
+5534a4e042b6ea29c638f65b052bd0ea4ae5213858ec17f4744d07d3ba547829daf6a62db3176702d86aeadbfed8238d5b4904e7537b34a692b8db54cf0a15ad # 2026-12-26

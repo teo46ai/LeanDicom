@@ -378,6 +378,22 @@ fn press(app: &mut App, ck: &mut Report, name: &str) {
             .data(|d| d.get_temp::<egui::Pos2>(panel::place_id(name)))
             .unwrap_or(at);
     }
+    // The panel glides after a wheel step or when a row appears. A user clicks where the button
+    // has come to rest; the place of the frame before would be another row.
+    let mut still = 0;
+    for _ in 0..100 {
+        std::thread::sleep(Duration::from_millis(10));
+        send(w, WindowEvent::RedrawRequested);
+        let now = w
+            .ctx
+            .data(|d| d.get_temp::<egui::Pos2>(panel::place_id(name)))
+            .unwrap_or(at);
+        still = if now == at { still + 1 } else { 0 };
+        at = now;
+        if still == 3 {
+            break;
+        }
+    }
     hover(w, (f64::from(at.x), f64::from(at.y)));
     send(w, WindowEvent::RedrawRequested);
     button(w, MouseButton::Left, ElementState::Pressed);

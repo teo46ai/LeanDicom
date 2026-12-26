@@ -140,7 +140,14 @@ pub struct Command {
     pub slice: Slice,
     /// Active pane: higher decode priority, first in the queue.
     pub urgent: bool,
+    /// The frames a playing clip shows next, nearest first; they are decoded ahead of time. Empty
+    /// for every other request. What an earlier request of the slot asked for and this one does
+    /// not is dropped.
+    pub ahead: Vec<(usize, Slice)>,
 }
+
+/// The most frames a playing clip has decoded ahead of the one on the screen.
+pub const CINE_AHEAD: usize = 4;
 
 /// Decode view of the thumbnails; does not collide with the pane slots 0..9.
 const THUMB_VIEW: ViewportId = ViewportId(100);
@@ -168,8 +175,13 @@ pub struct Thumb {
 
 /// Thumbnail limit (the physical texture itself).
 pub const THUMB: (u32, u32) = (184, 128);
-/// Number of 2D decode workers (fixed; Settings › Performance only displays it).
-pub const DECODE_WORKERS: usize = 2;
+/// Number of 2D decode workers (Settings › Performance only displays it): two, and on a processor
+/// with room for it one per frame that a clip decodes ahead. At most half of the logical processors
+/// are used. One worker is always left to what is on the screen.
+pub fn decode_workers() -> usize {
+    let cpus = std::thread::available_parallelism().map_or(2, |n| n.get());
+    (cpus / 2).clamp(2, CINE_AHEAD + 1)
+}
 
 pub enum Published {
     Frame(Box<Result<Output, (Request, String)>>),
@@ -306,7 +318,8 @@ impl Worker {
     /// dropped.
     pub fn run(self, publish: impl Fn(Published) + Sync) {
         let config = DecodeConfig {
-            workers: DECODE_WORKERS,
+            workers: decode_workers(),
+            max_optional_workers: decode_workers() - 1,
             ..DecodeConfig::default()
         };
         let engine = match DecodeEngine::new(config, self.manager.clone()) {
@@ -398,7 +411,8 @@ impl Worker {
                 }
                 let command = next.remove(i);
                 self.trace.mark("take", command.request.seq, 0);
-                let ticket = engine.viewport(ViewportId(command.slot as u32)).request(
+                let view = engine.viewport(ViewportId(command.slot as u32));
+                let ticket = view.request(
                     FrameRequest::new(
                         command.slice.key.clone(),
                         SeriesTag(command.request.series as u64),
@@ -410,6 +424,18 @@ impl Worker {
                         ResourcePriority::Visible
                     },
                 );
+                // After the request itself: a frame that was being decoded ahead and is asked for
+                // now belongs to the request and is not dropped here.
+                let ahead: Vec<FrameRequest> = command
+                    .ahead
+                    .iter()
+                    .map(|(series, s)| {
+                        FrameRequest::new(s.key.clone(), SeriesTag(*series as u64))
+                            .expect(s.expected.clone())
+                    })
+                    .collect();
+                view.cancel_prefetch_except(&ahead.iter().map(|r| r.key.clone()).collect());
+                view.prefetch(&ahead);
                 flying.push((command, ticket, Instant::now()));
             }
             flying.sort_by_key(|(c, ..)| !c.urgent);
@@ -764,6 +790,7 @@ mod tests {
                     slot: 0,
                     slice: list[series].slices[slice].clone(),
                     urgent: true,
+                    ahead: Vec::new(),
                 },
                 true,
             );
@@ -816,7 +843,7 @@ mod tests {
     /// Shows the given slices one after another through the real worker. `thumb` puts the
     /// thumbnail job of slice 20 in the queue after that many frames. Returns the counters after
     /// every frame.
-    fn walk(slices: &[usize], thumb: Option<usize>) -> Vec<DecodeCounts> {
+    fn walk(slices: &[usize], thumb: Option<usize>, ahead: usize) -> Vec<DecodeCounts> {
         let files = DemoDir::create().expect("demo");
         let token = lean_index::CancellationToken::new();
         let catalog = crate::open::scan(files.path(), false, true, &token, None, |_, _| {})
@@ -841,6 +868,11 @@ mod tests {
                 slot: 0,
                 slice: list[slices[at]].clone(),
                 urgent: true,
+                ahead: slices[at + 1..]
+                    .iter()
+                    .take(ahead)
+                    .map(|&s| (0, list[s].clone()))
+                    .collect(),
             };
             queue.put(0, command, true);
         };
@@ -881,7 +913,7 @@ mod tests {
 
     #[test]
     fn a_thumbnail_inside_the_measured_steps_is_not_counted_as_a_page_frame() {
-        let seen = walk(&[0, 1, 2, 3, 4], Some(1));
+        let seen = walk(&[0, 1, 2, 3, 4], Some(1), 0);
         let work = seen[4].since(seen[0]);
         // Four steps, five decodes: the old total-only limit of four called this a failure.
         assert_eq!((work.physical, work.background), (5, 1));
@@ -890,9 +922,20 @@ mod tests {
     }
 
     #[test]
+    fn frames_decoded_ahead_are_shown_in_order_and_decoded_once() {
+        // The order of the frames is checked in `walk`.
+        let slices: Vec<usize> = (0..16).collect();
+        let seen = walk(&slices, None, CINE_AHEAD);
+        let work = seen[15].since(seen[0]);
+        assert_eq!(work.hits + work.joined, 15, "{work:?}");
+        assert_eq!(seen[15].physical, 16);
+        assert_eq!(work.cancelled, 0);
+    }
+
+    #[test]
     fn an_unneeded_decode_breaks_the_step_contract() {
         // The fifth frame belongs to no step.
-        let seen = walk(&[0, 1, 2, 3, 4, 9], Some(1));
+        let seen = walk(&[0, 1, 2, 3, 4, 9], Some(1), 0);
         let work = seen[5].since(seen[0]);
         assert_eq!((work.foreground(), work.background), (5, 1));
         assert!(!work.is_one_frame_per_step(4, 1));
@@ -907,7 +950,7 @@ mod tests {
 
     #[test]
     fn a_frame_seen_before_comes_from_the_cache() {
-        let seen = walk(&[0, 1, 2, 1, 0], None);
+        let seen = walk(&[0, 1, 2, 1, 0], None, 0);
         let work = seen[4].since(seen[2]);
         assert_eq!((work.physical, work.hits), (0, 2));
     }
@@ -944,6 +987,7 @@ mod tests {
                     slot,
                     slice: stacks[series].slices[slice].clone(),
                     urgent: true,
+                    ahead: Vec::new(),
                 },
                 true,
             );

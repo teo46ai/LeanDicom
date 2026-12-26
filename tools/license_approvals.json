@@ -53,6 +53,7 @@
    "harfrust@0.15.0": "c4b8c9f791cd2b7c6ddf07309f83f81394f0887158becde04dd086724167757f",
    "hashbrown@0.16.1": "81a4bf78b54e80e48d1f4c666ecfb94857d1374f3cac652fc0c96734597b45ae",
    "hashbrown@0.17.2": "5668ceecb94e692fec7ff22102eb2671f26c8d32504bf7b1d2ffa41882ef761f",
+   "hayro-jpeg2000@0.6.0": "9b0633c1abcd957c8632360d744b380836482fca6dc4501b2a2b28182cf20f72",
    "indexmap@2.15.0": "c75d628966a026061e5c8b7c74458cf7d77e784762aeca5452d2be27809373eb",
    "itertools@0.15.0": "4f4c7bef96bedf96e4313ecee57a841b8e0cd4595a7a56db79335b51bbfcb430",
    "kurbo@0.13.1": "fe5d6c7fb5c3741cc8903f52d44c1880b41ea51e3b1bb77396d15b61774e8247",
@@ -121,13 +122,24 @@
    "windows-sys@0.61.2": "8853bf0b1e83faf574ac37638cba9937fe31562be6685a5b00027ef62896d013",
    "windows-targets@0.52.6": "af5244b394c6b2f51f747041e85c9812132c898f9ecee22ebfdbe2230ef28eac",
    "windows-threading@0.2.1": "1993e50deebcff585614da00f328c35928ba7f7bb9240e22bd3868e06446f1a4",
-   "windows@0.62.2": "28a81da9a08b1f84c37e17076b235088d61f3209fa8abd4e9c9e02965abbbb15",
+   "windows@0.62.2": "357b68a2bf1505c53c24ae2a5dd0a16b11ecf832581d44cad712859469ff940a",
    "windows_x86_64_msvc@0.52.6": "4cdfe697b1f4900994360970ea8ae38405e166c34d91a3ba265063b18bfaad42",
    "winit@0.30.13": "2d614f82371ba2876f2ddebfde6b66b55d3fa3e5b6728c0741d397404cb65d0a",
    "yoke@0.8.4": "0de2750442bbce6b4adb3b6592d91b53b4d173a9376ca8c0a29719983b654b41",
    "zerocopy@0.8.66": "fecabfae08685a251f352aad2fd491598fcd475c30584d77ac227fb757f781c0",
    "zerofrom@0.1.8": "1a7966375cc82729484cd17dedfc95909832c5cba2f56d4de2568b5ab0f8c62a"
-  }
+  },
+  "additions": [
+   {
+    "by": "teo46ai",
+    "date": "2026-12-26",
+    "packages": [
+     "hayro-jpeg2000@0.6.0",
+     "windows@0.62.2"
+    ],
+    "statement": "The project owner accepted the new package hayro-jpeg2000 0.6.0 and windows 0.62.2 with its wider set of features, by name."
+   }
+  ]
  },
  "packages": [
   {
