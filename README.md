@@ -6,9 +6,12 @@
 2D viewing, linked MPR, MIP / MinIP, 3D surfaces and path-traced volume rendering.
 
 [![CI](https://github.com/teo46ai/LeanDicom/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/teo46ai/LeanDicom/actions/workflows/ci.yml)
+[![Current version](https://img.shields.io/github/v/release/teo46ai/LeanDicom?label=version&color=2ea44f)](https://github.com/teo46ai/LeanDicom/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 ![Platform: Windows 10 and 11, x64](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-0078D4)
 ![Rust 1.100.1](https://img.shields.io/badge/Rust-1.100.1-B7410E)
+
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-portable_ZIP,_64_bit-0078D4?style=for-the-badge)](https://github.com/teo46ai/LeanDicom/releases/latest)
 
 [Quick Start](#quick-start) · [Features](#features) · [What It Opens](#what-it-opens) ·
 [Limitations](#known-limitations) · [Development](#development) · [Contributing](CONTRIBUTING.md)
@@ -72,9 +75,16 @@ matched between different studies, because nothing proves that they share a coor
 
 ## Quick Start
 
-There is no ready-made download yet; you build the program from source. The state of the Windows
-package is in [docs/WINDOWS_RELEASE.md](docs/WINDOWS_RELEASE.md). You need Windows 10 or 11
-(64 bit), [Rust](https://rustup.rs) with the MSVC toolchain, and the Visual Studio C++ build tools.
+**Windows 10 or 11, 64 bit:** open the
+[latest release](https://github.com/teo46ai/LeanDicom/releases/latest), download
+`LeanDicom-v…-windows-x86_64.zip`, unpack all of it into a folder of your own and start
+`LeanDicom.exe`. Nothing is installed and no administrator rights are needed. The program has no
+Windows code signing certificate, so Windows may warn at the first start; `SHA256SUMS.txt` on the same
+page lets you check the download. Later versions come through *Settings › About › Check for Updates…*,
+only when you ask for them. More in [docs/WINDOWS_RELEASE.md](docs/WINDOWS_RELEASE.md).
+
+**From source:** you need [Rust](https://rustup.rs) with the MSVC toolchain and the Visual Studio C++
+build tools.
 
 ```
 git clone https://github.com/teo46ai/LeanDicom.git

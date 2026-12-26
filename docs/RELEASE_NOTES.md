@@ -2,7 +2,7 @@
 
 ## 0.1.0
 
-This is the text prepared for the first public version. No version has been released yet; only the source is public.
+The first version with a [Windows package](https://github.com/teo46ai/LeanDicom/releases/tag/v0.1.0).
 
 **For education, research, and software development. Not for clinical use.** LeanDicom has not
 been clinically validated and is not a medical device. See [DISCLAIMER.md](../DISCLAIMER.md).
