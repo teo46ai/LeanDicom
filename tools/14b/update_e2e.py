@@ -62,6 +62,8 @@ class Site:
         def send(code, data=b"", length=None, **headers):
             h.send_response(code)
             h.send_header("Content-Length", str(len(data) if length is None else length))
+            # The client must not use this connection again.
+            h.send_header("Connection", "close")
             for k, v in headers.items():
                 h.send_header(k, v)
             h.end_headers()
@@ -130,6 +132,8 @@ def main(old_exe, new_exe):
     old, new = os.path.join(root, "old"), os.path.join(root, "new")
     for folder, exe in ((old, old_exe), (new, new_exe)):
         write(os.path.join(folder, "LeanDicom.exe"), read(exe))
+        # Loaded by the running program while it is replaced.
+        write(os.path.join(folder, release.RUNTIME), read(release.runtime_file()))
         write(os.path.join(folder, "LICENSE"), b"license of " + os.path.basename(folder).encode())
     write(os.path.join(new, "ADDED.txt"), b"new in this version")
 
