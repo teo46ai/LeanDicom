@@ -112,25 +112,44 @@ pub(crate) fn decode(
         let cfg = &inner.cfg;
         let mgr = &inner.manager;
         // 2) a small temporary budget for the metadata
-        let meta_bytes = ByteCount::new(key.revision.size.min(cfg.read_limits.max_metadata_bytes));
         let deadline = cfg.reserve_timeout.map(|t| std::time::Instant::now() + t);
         let remaining = || deadline.map(|d| d.saturating_duration_since(std::time::Instant::now()));
-        let meta_res = admit(prio_cell, &cancelled, |priority, c| {
-            let reqs = [ResourceRequest::new(
-                ResourceClass::MetadataWorking,
-                priority,
-                meta_bytes,
-            )];
-            let mut v = mgr.reserve_many_with_stall_hook(&reqs, remaining(), c, &|| {
-                inner.reclaim_for(&reqs, c)
-            })?;
-            Ok(v.remove(0))
-        })?;
-        let (meta, st) = reader
-            .read_metadata_from(&file, flen)
-            .map_err(|e| dicom(&e))?;
-        bytes_read += st.scan_bytes + st.parse_bytes;
-        drop(meta_res);
+        let clip = crate::clip_index::ForFile {
+            all: &inner.indexes,
+            manager: mgr,
+            path: &key.path,
+            revision: key.revision,
+        };
+        // `head` describes the whole object and is used to find the pixels; `meta` describes the
+        // wanted frame.
+        let head = match clip.head() {
+            Some(head) => head,
+            None => {
+                let meta_bytes =
+                    ByteCount::new(key.revision.size.min(cfg.read_limits.max_metadata_bytes));
+                let meta_res = admit(prio_cell, &cancelled, |priority, c| {
+                    let reqs = [ResourceRequest::new(
+                        ResourceClass::MetadataWorking,
+                        priority,
+                        meta_bytes,
+                    )];
+                    let mut v = mgr.reserve_many_with_stall_hook(&reqs, remaining(), c, &|| {
+                        inner.reclaim_for(&reqs, c)
+                    })?;
+                    Ok(v.remove(0))
+                })?;
+                let (head, st) = reader
+                    .read_metadata_from(&file, flen)
+                    .map_err(|e| dicom(&e))?;
+                bytes_read += st.scan_bytes + st.parse_bytes;
+                drop(meta_res);
+                let head = std::sync::Arc::new(head);
+                clip.keep_head(&head);
+                head
+            }
+        };
+        let view = head.enhanced.is_some().then(|| head.frame_view(key.frame));
+        let meta = view.as_ref().unwrap_or(&head);
         if cancelled() {
             return Err(DecodeError::Cancelled);
         }
@@ -239,19 +258,13 @@ pub(crate) fn decode(
                 }
             }
         };
-        let clip = crate::clip_index::ForFile {
-            all: &inner.indexes,
-            manager: mgr,
-            path: &key.path,
-            revision: key.revision,
-        };
         let control = DecodeControl {
             cancelled: &cancelled,
             scratch: &scratch,
             index: Some(&clip),
         };
         let decoded = reader
-            .decode_frame_at_controlled(&file, flen, &meta, key.frame, &control)
+            .decode_frame_at_controlled(&file, flen, &head, key.frame, &control)
             .map_err(|e| {
                 if let Some(held) = scratch_error.take() {
                     return held;
@@ -305,9 +318,9 @@ pub(crate) fn decode(
             key: key.clone(),
             format: decoded.format,
             pixels,
-            calibration: meta.calibration,
-            display: meta.display,
-            geometry: meta.geometry,
+            calibration: meta.calibration.clone(),
+            display: meta.display.clone(),
+            geometry: meta.geometry.clone(),
             identity,
             instance: crate::frame::next_instance(),
             lossy: meta

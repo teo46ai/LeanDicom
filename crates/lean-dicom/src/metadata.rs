@@ -7,7 +7,7 @@ use crate::calibration::Calibration;
 use crate::error::{DicomError, LimitKind, Result, TagId};
 use crate::identity::{FreeText, Identity, Uid};
 use crate::limits::ReadLimits;
-use crate::scan::PixelDataInfo;
+use crate::scan::{Groups, PixelDataInfo};
 use crate::transfer_syntax::TransferSyntax;
 
 macro_rules! tags {
@@ -51,7 +51,7 @@ tags! {
     EXPOSURE = 0x0018, 0x1152; EXPOSURE_UAS = 0x0018, 0x1153; CTDI_VOL = 0x0018, 0x9345;
     SPIRAL_PITCH = 0x0018, 0x9311; INVERSION_TIME = 0x0018, 0x0082; FLIP_ANGLE = 0x0018, 0x1314;
     FIELD_STRENGTH = 0x0018, 0x0087; AVERAGES = 0x0018, 0x0083; PIXEL_BANDWIDTH = 0x0018, 0x0095;
-    ECHO_TRAIN = 0x0018, 0x0091;
+    ECHO_TRAIN = 0x0018, 0x0091; PIXEL_PRESENTATION = 0x0008, 0x9205;
 }
 
 /// Patient/study text shown on screen and in the DICOM info window (C++ `StudyRecord` fields).
@@ -447,6 +447,11 @@ pub struct DicomMetadata {
     pub lossy_history: LossyHistory,
     /// Presence of color management and US calibration tags (these do not apply).
     pub color: ColorTags,
+    /// Functional groups of an Enhanced CT or MR object; values per frame through `frame_view`.
+    pub enhanced: Option<std::sync::Arc<crate::enhanced::Enhanced>>,
+    /// Result of `frame_view` for one frame of several: it describes the frame, but its pixels are
+    /// read through the metadata of the object.
+    pub part_of_object: bool,
     pub file: FileInfo,
 }
 
@@ -626,8 +631,8 @@ fn display<D: Dataset>(d: &D) -> DisplayInfo {
 }
 
 /// C++ `acquisition(DcmItem*)`: only single-valued (VM = 1) numbers are valid; if Exposure is
-/// absent, ExposureInuAs / 1000. Advanced multi-frame functional group sequences are not read in
-/// this version.
+/// absent, ExposureInuAs / 1000. The values of an Enhanced frame come from its functional groups
+/// (`enhanced`).
 fn acquisition<D: Dataset>(d: &D) -> Acquisition {
     let mut out = Acquisition::default();
     let one = |t| match d.floats(t) {
@@ -670,8 +675,10 @@ fn acquisition<D: Dataset>(d: &D) -> Acquisition {
 pub(crate) fn build<D: Dataset>(
     d: &D,
     file: FileInfo,
+    groups: Groups,
     limits: &ReadLimits,
 ) -> Result<DicomMetadata> {
+    let grouped = !groups.ranges.is_empty();
     let identity = Identity {
         study_instance_uid: uid(d, STUDY_UID)?,
         series_instance_uid: uid(d, SERIES_UID)?,
@@ -777,7 +784,19 @@ pub(crate) fn build<D: Dataset>(
         trigger_time: lenient_float(d, TRIGGER_TIME),
         diffusion_b_value: lenient_float(d, DIFFUSION_B),
     };
-    let multiframe = multiframe_info(d);
+    let mut multiframe = multiframe_info(d);
+    multiframe.functional_groups |= grouped;
+    let image = image(d, file.pixel_data.is_some(), limits)?;
+    let enhanced = crate::enhanced::Enhanced::new(
+        identity.sop_class_uid.as_ref(),
+        groups,
+        image.map_or(0, |i| i.number_of_frames),
+        crate::enhanced::ObjectTags {
+            concatenation: crate::enhanced::concatenation(d)?,
+            presentation: d.text(PIXEL_PRESENTATION).ok().flatten(),
+        },
+    )
+    .map(std::sync::Arc::new);
     let lossy_history = match d.text(LOSSY).ok().flatten().as_deref() {
         None => LossyHistory::Absent,
         Some("00") => LossyHistory::DeclaredNone,
@@ -787,7 +806,7 @@ pub(crate) fn build<D: Dataset>(
     Ok(DicomMetadata {
         identity,
         general,
-        image: image(d, file.pixel_data.is_some(), limits)?,
+        image,
         geometry,
         calibration,
         display: display(d),
@@ -798,6 +817,8 @@ pub(crate) fn build<D: Dataset>(
             icc_profile: d.has(ICC_PROFILE),
             us_regions: d.has(US_REGIONS),
         },
+        enhanced,
+        part_of_object: false,
         file,
     })
 }

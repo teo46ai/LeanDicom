@@ -147,6 +147,9 @@ pub struct InstanceRecord {
     pub hu_units: bool,
     /// C++ `AcquisitionInfo` (lower-left technical text).
     pub acquisition: lean_dicom::Acquisition,
+    /// Frame of the source file, from 0. Always 0 for a classic image and for a clip, whose frames
+    /// have no records of their own.
+    pub frame: u32,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -181,6 +184,65 @@ pub struct StackCandidate {
     /// SeriesInstanceUID may have different names; `SeriesRecord` fields come only from the first
     /// instance.
     pub clip: Option<ClipHead>,
+    /// Only for frames of Enhanced CT and MR objects.
+    pub group: Option<GroupInfo>,
+}
+
+/// What separates the groups of one Enhanced object.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum AxisKind {
+    Stack,
+    Spacing,
+    FrameType,
+    /// Magnitude, phase, real, imaginary.
+    Component,
+    Echo,
+    BValue,
+    Direction,
+    Velocity,
+    Energy,
+    /// Time points: temporal position, cardiac or respiratory phase.
+    Phase,
+    Contrast,
+    Inversion,
+    Flip,
+    Repetition,
+    Voltage,
+    Acquisition,
+    /// A dimension this program does not know; its groups give no volume.
+    Unknown,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct AxisValue {
+    pub text: String,
+    /// Only for `Phase`: (source, milliseconds). Times of different sources cannot be compared.
+    pub time_ms: Option<(usize, f64)>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Axis {
+    pub kind: AxisKind,
+    pub values: Vec<AxisValue>,
+}
+
+/// Place of a candidate among the groups of its Enhanced object.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GroupInfo {
+    /// Candidates with the same number come from the same object (unique within the index).
+    pub object: u32,
+    /// The object's own header fields.
+    pub head: ClipHead,
+    /// Shared by all groups of the object; only axes with more than one value.
+    pub axes: std::sync::Arc<[Axis]>,
+    /// Value index on every axis. Not every combination has to exist.
+    pub at: Box<[u16]>,
+    /// Why this group gives no volume although its geometry may be regular.
+    pub refused: Option<&'static str>,
+    /// A Real World Value Mapping exists and is not applied.
+    pub real_world_mapping: bool,
+    /// Frames of the object, over all its groups and files.
+    pub object_frames: u32,
 }
 
 /// The multi-frame clip's own SeriesNumber, SeriesDescription and ProtocolName (display and

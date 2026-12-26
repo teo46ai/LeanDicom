@@ -6,7 +6,9 @@
 //! be Frame Time (0018,1063) or Frame Time Vector (0018,1065): frames are arranged in logical order
 //! on a single time axis.
 //!
-//! Refused (explicit reason): Enhanced/Functional Groups, Dimension Index, mask subtraction,
+//! Enhanced CT and MR have their own path (`enhanced`).
+//!
+//! Refused (explicit reason): other objects with Functional Groups, Dimension Index, mask subtraction,
 //! compressed multi-frame, color/palette, 1 bit, SOP class not in the list, frame increment on
 //! another axis (for example NM vectors), Frame Time Vector whose length does not match the frame
 //! count. If NumberOfFrames is missing, the object is single-frame (PS3.3 C.7.6.6); a zero or
@@ -60,6 +62,16 @@ impl DicomMetadata {
                 crate::error::DicomError::UnsupportedColorProfile(r) => r,
                 _ => "renk-bozuk",
             });
+        }
+        if let Some(result) = self.enhanced_support() {
+            return result;
+        }
+        if self.multiframe.functional_groups
+            && let Some(why) = crate::enhanced::unsupported_class(
+                self.identity.sop_class_uid.as_ref().map(|u| u.as_str()),
+            )
+        {
+            return Err(why);
         }
         self.classic_structure()?;
         let sop = self.identity.sop_class_uid.as_ref().map(|u| u.as_str());

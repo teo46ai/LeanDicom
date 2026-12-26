@@ -41,7 +41,9 @@ pub fn synthetic_grouping(series: usize, per_series: usize) -> SyntheticTiming {
                 512,
             )
             .ok();
+            let source = crate::model::SourceId(items.len() as u32);
             items.push(Collected {
+                source,
                 path: PathBuf::from(format!("series{s:04}/img{k:05}.dcm")),
                 file_size: 524_966,
                 modified: None,
@@ -88,6 +90,8 @@ pub fn synthetic_grouping(series: usize, per_series: usize) -> SyntheticTiming {
                     demographics: Default::default(),
                     acquisition: Default::default(),
                     study_time: None,
+                    enhanced: None,
+                    object_frames: 1,
                 },
             });
         }
@@ -156,7 +160,9 @@ impl Gen<'_> {
             image_type: n.intern(sp.image_type.into()).0,
         };
         self.counter += 1;
+        let source = crate::model::SourceId(self.items.len() as u32);
         self.items.push(Collected {
+            source,
             path: PathBuf::from(format!("s{}/{}/{k}.dcm", sp.study, sp.series)),
             file_size: 40_000,
             modified: None,
@@ -196,6 +202,8 @@ impl Gen<'_> {
                 demographics: Default::default(),
                 acquisition: Default::default(),
                 study_time: None,
+                enhanced: None,
+                object_frames: 1,
             },
         });
     }

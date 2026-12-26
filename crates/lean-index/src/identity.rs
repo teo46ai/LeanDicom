@@ -16,6 +16,7 @@ use lean_geometry::{
     DUPLICATE_SLICE_THRESHOLD_MM, ImagePlane, ORIENTATION_TOLERANCE, PIXEL_SPACING_TOLERANCE,
 };
 
+use crate::enhanced::FrameSource;
 use crate::model::{DuplicateState, SourceId};
 
 /// Fields other than string fields, carried unchanged from worker to merger.
@@ -63,6 +64,9 @@ pub(crate) struct Common {
     pub demographics: lean_dicom::Demographics,
     pub acquisition: lean_dicom::Acquisition,
     pub study_time: Option<FreeText>,
+    pub enhanced: Option<FrameSource>,
+    /// Frames in the file. `frames` is 1 for a frame of an Enhanced object.
+    pub object_frames: u32,
 }
 
 /// C++ `mpr_volume.cpp` HU rule (explicit HU, or the implicit HU of the CT Image module).
@@ -114,7 +118,7 @@ pub(crate) fn parse_tm(s: &str) -> Option<f64> {
 }
 
 /// Low-cardinality string fields (`T` = string or mapped symbol).
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Copy)]
 pub(crate) struct Ids<T> {
     pub study: Option<T>,
     pub series: Option<T>,
@@ -126,11 +130,14 @@ pub(crate) struct Ids<T> {
 
 /// Worker output: a compact, owned record from `DicomMetadata` (metadata is discarded).
 pub(crate) struct Parsed {
-    pub ids: Ids<Box<str>>,
-    pub common: Common,
+    /// One record for a classic image or clip, one per frame for an Enhanced object.
+    pub frames: Vec<(Ids<Box<str>>, Common)>,
 }
 
 pub(crate) struct Collected {
+    /// Equal for the frames of one file. The scanner sets the order of arrival; `finalize` replaces
+    /// it by the place in `StudyIndex::sources`.
+    pub source: SourceId,
     pub path: PathBuf,
     pub file_size: u64,
     pub modified: Option<SystemTime>,
@@ -158,10 +165,34 @@ fn boxed(u: Option<&str>) -> Option<Box<str>> {
     u.filter(|s| !s.is_empty()).map(Box::from)
 }
 
-/// `DicomMetadata` → `Parsed`. Metadata is consumed (no copy): string fields are moved.
+/// `DicomMetadata` → `Parsed`. An Enhanced object that can be shown gives one record per frame; any
+/// other object gives one.
 pub(crate) fn extract(m: DicomMetadata, limits: &ReadLimits) -> Option<Parsed> {
-    let d = m.image?;
     let decodable = m.capabilities(limits).pixel_displayable;
+    let table = m.enhanced.clone().filter(|_| decodable);
+    let Some(table) = table else {
+        let frames = vec![record(m, decodable)?];
+        return Some(Parsed { frames });
+    };
+    let n = m.image?.number_of_frames;
+    let frame = |k| {
+        let (ids, mut common) = record(m.frame_view(k), true)?;
+        // An Enhanced image states its unit; the implicit rule of the classic CT module is not used.
+        common.hu_units &= common.calibration.rescale_type().map(str::trim) == Some("HU")
+            && matches!(common.calibration.rescale(), Ok(Some(_)));
+        common.object_frames = n;
+        common.enhanced = Some(FrameSource {
+            table: table.clone(),
+            frame: k,
+        });
+        Some((ids, common))
+    };
+    let frames = (0..n).map(frame).collect::<Option<Vec<_>>>()?;
+    Some(Parsed { frames })
+}
+
+fn record(m: DicomMetadata, decodable: bool) -> Option<(Ids<Box<str>>, Common)> {
+    let d = m.image?;
     let (plane, geometry_problem) = match image_plane(&m) {
         Ok(p) => (Some(p), None),
         Err(DicomError::InvalidGeometry(g)) => (None, Some(g)),
@@ -237,8 +268,10 @@ pub(crate) fn extract(m: DicomMetadata, limits: &ReadLimits) -> Option<Parsed> {
         demographics: m.general.demographics,
         acquisition: m.general.acquisition,
         study_time: m.general.study_time,
+        enhanced: None,
+        object_frames: d.number_of_frames,
     };
-    Some(Parsed { ids, common })
+    Some((ids, common))
 }
 
 #[derive(Default)]
@@ -272,7 +305,7 @@ fn close(a: f64, b: f64, tol: f64) -> bool {
     (a - b).abs() <= tol
 }
 
-fn plane_close(a: &Option<ImagePlane>, b: &Option<ImagePlane>) -> bool {
+pub(crate) fn plane_close(a: &Option<ImagePlane>, b: &Option<ImagePlane>) -> bool {
     match (a, b) {
         (None, None) => true,
         (Some(a), Some(b)) => {
@@ -322,15 +355,26 @@ fn same_secondary(a: &Collected, b: &Collected) -> bool {
     a.file_size == b.file_size
         && a.common.instance_number == b.common.instance_number
         && a.common.calibration == b.common.calibration
+        && match (&a.common.enhanced, &b.common.enhanced) {
+            (Some(a), Some(b)) => a.frame != 0 || a.table == b.table,
+            (a, b) => a.is_none() && b.is_none(),
+        }
 }
 
-/// `items` must be sorted by path (SourceId = position). Classifies duplicate SOP UIDs; never
-/// deletes or overwrites a record.
+/// Every frame of the two files, one by one.
+fn all_frames(a: &[Collected], b: &[Collected], f: fn(&Collected, &Collected) -> bool) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(a, b)| f(a, b))
+}
+
+/// `items` must be sorted by path, the frames of a file next to each other. Classifies files with
+/// the same SOP Instance UID; never deletes or overwrites a record. All frames of a file get the
+/// same state.
 pub(crate) fn classify_duplicates(items: &[Collected]) -> Vec<DuplicateState> {
-    let mut states = vec![DuplicateState::Unique; items.len()];
+    let files: Vec<&[Collected]> = items.chunk_by(|a, b| a.source == b.source).collect();
+    let mut states = vec![DuplicateState::Unique; files.len()];
     let mut groups: HashMap<&str, Vec<usize>> = HashMap::new();
-    for (i, it) in items.iter().enumerate() {
-        if let Some(s) = it.common.sop.as_deref() {
+    for (i, f) in files.iter().enumerate() {
+        if let Some(s) = f[0].common.sop.as_deref() {
             groups.entry(s).or_default().push(i);
         }
     }
@@ -341,13 +385,13 @@ pub(crate) fn classify_duplicates(items: &[Collected]) -> Vec<DuplicateState> {
         let mut unresolved = false;
         let mut per: Vec<DuplicateState> = Vec::with_capacity(g.len() - 1);
         for &i in &g[1..] {
-            let of = SourceId(primary as u32);
-            let s = if items[i].path == items[primary].path {
+            let of = files[primary][0].source;
+            let s = if files[i][0].path == files[primary][0].path {
                 DuplicateState::DuplicateSource { of }
-            } else if !same_identity(&items[primary], &items[i]) {
+            } else if !all_frames(files[primary], files[i], same_identity) {
                 conflict = true;
                 DuplicateState::IdentityConflict
-            } else if same_secondary(&items[primary], &items[i]) {
+            } else if all_frames(files[primary], files[i], same_secondary) {
                 DuplicateState::ProbableDuplicate { of }
             } else {
                 unresolved = true;
@@ -370,7 +414,10 @@ pub(crate) fn classify_duplicates(items: &[Collected]) -> Vec<DuplicateState> {
             }
         }
     }
-    states
+    let spread = files.iter().zip(states);
+    spread
+        .flat_map(|(f, s)| std::iter::repeat_n(s, f.len()))
+        .collect()
 }
 
 #[cfg(test)]
@@ -378,7 +425,9 @@ mod tests {
     use super::*;
 
     fn rec(path: &str, sop: &str, size: u64) -> Collected {
+        thread_local!(static NEXT: std::cell::Cell<u32> = const { std::cell::Cell::new(0) });
         Collected {
+            source: SourceId(NEXT.replace(NEXT.get() + 1)),
             path: PathBuf::from(path),
             file_size: size,
             modified: None,
@@ -425,6 +474,8 @@ mod tests {
                 demographics: Default::default(),
                 acquisition: Default::default(),
                 study_time: None,
+                enhanced: None,
+                object_frames: 1,
             },
         }
     }

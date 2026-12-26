@@ -8,6 +8,8 @@
 //! AcquisitionNumber, SeriesNumber and SeriesDescription are NOT separators. Orientation (IOP) is
 //! NOT a separator: different orientations are marked as `MixedOrientation`; merging/repair is left
 //! to a later step.
+//!
+//! Frames of Enhanced CT and MR objects have their own rules (`enhanced`).
 
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
@@ -150,34 +152,59 @@ pub(crate) fn finalize(
     let mut times = FinalizeTimes::default();
     let t_sort = Instant::now();
     let mut items = items;
-    items.sort_by(|a, b| a.path.cmp(&b.path));
+    let frame = |c: &Collected| c.common.enhanced.as_ref().map(|e| e.frame);
+    items.sort_by(|a, b| {
+        let within = || (a.source, frame(a)).cmp(&(b.source, frame(b)));
+        a.path.cmp(&b.path).then_with(within)
+    });
+    let mut sources: Vec<SourceEntry> = Vec::new();
+    for file in items.chunk_by_mut(|a, b| a.source == b.source) {
+        let id = SourceId(sources.len() as u32);
+        sources.push(SourceEntry {
+            path: file[0].path.clone(),
+            file_size: file[0].file_size,
+            modified: file[0].modified,
+        });
+        file.iter_mut().for_each(|c| c.source = id);
+    }
     times.sorting += t_sort.elapsed();
 
     let t_group = Instant::now();
     let states = classify_duplicates(&items);
 
     // (Study key, Series key) → member indexes (ascending = by path).
-    let uid = |sym: Option<u32>, id: usize| match sym {
+    let uid = |sym: Option<u32>, id: SourceId| match sym {
         Some(s) => UidKey::Uid(Box::from(names.get(s))),
-        None => UidKey::Unresolved(SourceId(id as u32)),
+        None => UidKey::Unresolved(id),
     };
     let mut groups: BTreeMap<(UidKey, UidKey), Vec<usize>> = BTreeMap::new();
     for (i, it) in items.iter().enumerate() {
         // If the Study is missing, the series key also stays record-specific: different files
         // cannot merge.
-        let study = uid(it.ids.study, i);
+        let study = uid(it.ids.study, it.source);
         let series = if it.ids.study.is_none() {
-            UidKey::Unresolved(SourceId(i as u32))
+            UidKey::Unresolved(it.source)
         } else {
-            uid(it.ids.series, i)
+            uid(it.ids.series, it.source)
         };
         groups.entry((study, series)).or_default().push(i);
     }
     times.grouping += t_group.elapsed();
 
     let mut studies: Vec<StudyRecord> = Vec::new();
+    let mut objects = 0u32;
     for ((study_key, series_key), members) in groups {
-        let candidates = build_candidates(&items, &states, names, members.clone(), &mut times);
+        let is_frame = |&i: &usize| items[i].common.enhanced.is_some();
+        let (frames, single): (Vec<usize>, Vec<usize>) = members.iter().partition(|i| is_frame(i));
+        let mut candidates = build_candidates(&items, &states, names, single, &mut times);
+        let t = Instant::now();
+        let grouped = crate::enhanced::groups(&items, &states, names, frames, &mut objects);
+        candidates.extend(
+            grouped
+                .into_iter()
+                .map(|(idx, info)| candidate(&items, &states, names, &idx, Some(info))),
+        );
+        times.grouping += t.elapsed();
         // Display fields are selected by DICOM key, not by file path (independent of renaming).
         let first = &items[*members
             .iter()
@@ -238,14 +265,6 @@ pub(crate) fn finalize(
         }
     }
 
-    let sources = items
-        .iter()
-        .map(|c| SourceEntry {
-            path: c.path.clone(),
-            file_size: c.file_size,
-            modified: c.modified,
-        })
-        .collect();
     (
         StudyIndex {
             uid: NEXT_INDEX_UID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
@@ -260,7 +279,8 @@ pub(crate) fn finalize(
 fn record(items: &[Collected], states: &[DuplicateState], i: usize) -> InstanceRecord {
     let c = &items[i].common;
     InstanceRecord {
-        source: SourceId(i as u32),
+        source: items[i].source,
+        frame: c.enhanced.as_ref().map_or(0, |e| e.frame),
         sop_uid: c.sop.clone(),
         instance_number: c.instance_number,
         acquisition_number: c.acquisition_number,
@@ -337,7 +357,7 @@ fn build_candidates(
         .map(|mut idx| {
             // Logical order (InstanceNumber, SOP UID); the file path is only the final tie-breaker.
             idx.sort_by(|&a, &b| logical_cmp(&items[a], &items[b]).then(a.cmp(&b)));
-            candidate(items, states, names, &idx)
+            candidate(items, states, names, &idx, None)
         })
         .collect();
     times.sorting += t.elapsed();
@@ -349,6 +369,7 @@ fn candidate(
     states: &[DuplicateState],
     names: &Interner,
     idx: &[usize],
+    group: Option<GroupInfo>,
 ) -> StackCandidate {
     let first = &items[idx[0]];
     let x = &first.common;
@@ -373,7 +394,14 @@ fn candidate(
         .iter()
         .any(|&i| states[i] == DuplicateState::UnresolvedDuplicate);
     let echo = echo_consistency(&members);
-    let a = analyze(&members, x.decodable, conflict, unresolved, echo);
+    let doubtful = unresolved || group.as_ref().is_some_and(|g| g.refused.is_some());
+    let a = analyze(
+        &members,
+        x.decodable,
+        conflict,
+        unresolved,
+        doubtful || echo != EchoConsistency::Consistent,
+    );
 
     // Layout: instances by presentation order; volume order is converted to this array's indexes.
     let mut pos_of_member = vec![0u32; members.len()];
@@ -433,6 +461,7 @@ fn candidate(
             description: x.description.clone(),
             protocol: x.protocol.clone(),
         }),
+        group,
     }
 }
 

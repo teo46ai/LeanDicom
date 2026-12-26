@@ -37,7 +37,7 @@ fn budget(columns: u32, rows: u32, limits: &ReadLimits) -> u64 {
     blocks
         .saturating_mul(64 * 8)
         .saturating_add(HEADER_ALLOWANCE)
-        .min(limits.max_file_bytes)
+        .min(limits.compressed_cap())
 }
 
 /// Checks that the DICOM metadata matches the narrow profile (out of scope →

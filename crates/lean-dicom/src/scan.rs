@@ -7,6 +7,9 @@
 //! - finds the position of PixelData (or Float/DoubleFloat) and stops there: value bytes are not
 //!   read, they are skipped.
 //!
+//! The functional groups of an Enhanced object are the exception: their values are collected here
+//! (`groups`), under their own budget, and the back end never sees these two sequences.
+//!
 //! The file body (pixels) is never read. Read cost ≈ number of element headers.
 
 use std::io::{BufReader, Read, Seek, SeekFrom};
@@ -21,6 +24,11 @@ use crate::limits::ReadLimits;
 use crate::transfer_syntax::TransferSyntax;
 
 const UNDEFINED: u32 = 0xFFFF_FFFF;
+pub(crate) mod groups;
+
+pub(crate) use groups::Groups;
+pub use groups::{Diffusion, Dimension, Record};
+
 const ITEM: (u16, u16) = (0xFFFE, 0xE000);
 const ITEM_DELIM: (u16, u16) = (0xFFFE, 0xE00D);
 const SEQ_DELIM: (u16, u16) = (0xFFFE, 0xE0DD);
@@ -49,13 +57,15 @@ pub struct PixelDataInfo {
     pub length_table: Option<(u64, u32)>,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug)]
 pub(crate) struct Layout {
     pub transfer_syntax: TransferSyntax,
     pub pixel: Option<PixelDataInfo>,
     /// Offset where the metadata bytes end: the pixel header or end of file. If the transfer syntax
     /// cannot be walked, `dataset_offset`.
     pub metadata_end: u64,
+    /// Functional groups and the Dimension Index Sequence of the top level.
+    pub groups: Groups,
 }
 
 #[derive(Clone, Copy)]
@@ -79,6 +89,21 @@ struct Scanner<'a, R: Read + Seek> {
     limits: ReadLimits,
     dataset_offset: u64,
     elements_seen: u64,
+    groups: Groups,
+    /// Bytes and elements inside functional groups; they have their own budget.
+    group_bytes: u64,
+    group_elements: u64,
+    /// Start of the functional group sequence being read.
+    in_groups: Option<u64>,
+}
+
+/// One data element header; the position of the scanner is at its value.
+#[derive(Clone, Copy)]
+struct Element {
+    id: TagId,
+    vr: Option<[u8; 2]>,
+    length: u32,
+    implicit: bool,
 }
 
 /// DICOM Part 5 VRs. For an unknown VR the width of the length field is ambiguous: if the preflight
@@ -193,11 +218,32 @@ impl<R: Read + Seek> Scanner<'_, R> {
     }
 
     fn budget(&self) -> Result<()> {
+        if let Some(start) = self.in_groups {
+            return ReadLimits::check(
+                LimitKind::MetadataBytes,
+                self.group_bytes + self.pos.saturating_sub(start),
+                self.limits.max_functional_group_bytes,
+            );
+        }
         ReadLimits::check(
             LimitKind::MetadataBytes,
-            self.pos.saturating_sub(self.dataset_offset),
+            self.pos
+                .saturating_sub(self.dataset_offset + self.group_bytes),
             self.limits.max_metadata_bytes,
         )
+    }
+
+    fn count_element(&mut self) -> Result<()> {
+        let (seen, max) = if self.in_groups.is_some() {
+            (
+                &mut self.group_elements,
+                self.limits.max_functional_group_elements,
+            )
+        } else {
+            (&mut self.elements_seen, self.limits.max_data_elements)
+        };
+        *seen += 1;
+        ReadLimits::check(LimitKind::DataElements, *seen, u64::from(max))
     }
 
     fn explicit_vr(&mut self) -> Result<[u8; 2]> {
@@ -282,6 +328,77 @@ impl<R: Read + Seek> Scanner<'_, R> {
         }
     }
 
+    fn vr_length(&mut self, implicit: bool) -> Result<(Option<[u8; 2]>, u32)> {
+        if implicit {
+            return Ok((None, self.u32()?));
+        }
+        let vr = self.explicit_vr()?;
+        let length = if long_vr(vr) {
+            self.skip(2)?;
+            self.u32()?
+        } else {
+            u32::from(self.u16()?)
+        };
+        Ok((Some(vr), length))
+    }
+
+    /// Checks the length of the value against its container and walks over it.
+    fn skip_value(&mut self, element: Element, container_end: u64, depth: u32) -> Result<()> {
+        let Element {
+            id,
+            vr,
+            length,
+            implicit,
+        } = element;
+        if length == UNDEFINED {
+            // Undefined length: sequence (SQ/UN) or nested encapsulated OB/OW fragments. For
+            // any other VR, how the back end will interpret it is ambiguous: it is rejected.
+            let kind = match vr {
+                Some(v) if &v == b"SQ" => Undefined::Sequence,
+                Some(v) if &v == b"UN" => Undefined::Unknown,
+                Some(v) if &v == b"OB" || &v == b"OW" => Undefined::Fragments,
+                Some(_) => {
+                    return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+                }
+                None => match self.dictionary_vr((id.0, id.1)) {
+                    Some(VR::SQ) => Undefined::Sequence,
+                    None => Undefined::Unknown,
+                    Some(VR::OB | VR::OW) => Undefined::Fragments,
+                    Some(_) => {
+                        return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+                    }
+                },
+            };
+            match kind {
+                // A sequence inside UN is encoded as Implicit VR LE (Part 5).
+                Undefined::Unknown => self.sequence(End::File, true, depth + 1, true)?,
+                Undefined::Sequence => self.sequence(End::File, implicit, depth + 1, true)?,
+                Undefined::Fragments => self.fragments()?,
+            }
+        } else {
+            let value_end = self
+                .pos
+                .checked_add(u64::from(length))
+                .ok_or(DicomError::ArithmeticOverflow)?;
+            if value_end > self.len {
+                return Err(DicomError::TruncatedData);
+            }
+            if value_end > container_end {
+                return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
+            }
+            let is_seq = match vr {
+                Some(v) => &v == b"SQ",
+                None => self.is_sequence_implicit((id.0, id.1), length)?,
+            };
+            if is_seq {
+                self.sequence(End::At(value_end), implicit, depth + 1, false)?;
+            } else {
+                self.skip(u64::from(length))?;
+            }
+        }
+        Ok(())
+    }
+
     /// Walks the element sequence. At the top level it stops at the PixelData family.
     fn elements(
         &mut self,
@@ -314,18 +431,7 @@ impl<R: Read + Seek> Scanner<'_, R> {
             if g == 0xFFFE {
                 return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
             }
-            let (vr, length) = if implicit {
-                (None, self.u32()?)
-            } else {
-                let vr = self.explicit_vr()?;
-                let l = if long_vr(vr) {
-                    self.skip(2)?;
-                    self.u32()?
-                } else {
-                    u32::from(self.u16()?)
-                };
-                (Some(vr), l)
-            };
+            let (vr, length) = self.vr_length(implicit)?;
             let id = TagId(g, e);
             if top && matches!(id, PIXEL_DATA | FLOAT_PIXEL_DATA | DOUBLE_FLOAT_PIXEL_DATA) {
                 return Ok(Some(PixelDataInfo {
@@ -346,58 +452,16 @@ impl<R: Read + Seek> Scanner<'_, R> {
             if top && id == TagId(0x7FE0, 0x0002) {
                 length_table = Some((self.pos, length));
             }
-            self.elements_seen += 1;
-            ReadLimits::check(
-                LimitKind::DataElements,
-                self.elements_seen,
-                u64::from(self.limits.max_data_elements),
-            )?;
+            self.count_element()?;
             let container_end = if let End::At(e) = end { e } else { self.len };
-            if length == UNDEFINED {
-                // Undefined length: sequence (SQ/UN) or nested encapsulated OB/OW fragments. For
-                // any other VR, how the back end will interpret it is ambiguous: it is rejected.
-                let kind = match vr {
-                    Some(v) if &v == b"SQ" => Undefined::Sequence,
-                    Some(v) if &v == b"UN" => Undefined::Unknown,
-                    Some(v) if &v == b"OB" || &v == b"OW" => Undefined::Fragments,
-                    Some(_) => {
-                        return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
-                    }
-                    None => match self.dictionary_vr((g, e)) {
-                        Some(VR::SQ) => Undefined::Sequence,
-                        None => Undefined::Unknown,
-                        Some(VR::OB | VR::OW) => Undefined::Fragments,
-                        Some(_) => {
-                            return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
-                        }
-                    },
-                };
-                match kind {
-                    // A sequence inside UN is encoded as Implicit VR LE (Part 5).
-                    Undefined::Unknown => self.sequence(End::File, true, depth + 1, true)?,
-                    Undefined::Sequence => self.sequence(End::File, implicit, depth + 1, true)?,
-                    Undefined::Fragments => self.fragments()?,
-                }
-            } else {
-                let value_end = self
-                    .pos
-                    .checked_add(u64::from(length))
-                    .ok_or(DicomError::ArithmeticOverflow)?;
-                if value_end > self.len {
-                    return Err(DicomError::TruncatedData);
-                }
-                if value_end > container_end {
-                    return Err(DicomError::InvalidDicom(InvalidReason::MalformedElement));
-                }
-                let is_seq = match vr {
-                    Some(v) => &v == b"SQ",
-                    None => self.is_sequence_implicit((g, e), length)?,
-                };
-                if is_seq {
-                    self.sequence(End::At(value_end), implicit, depth + 1, false)?;
-                } else {
-                    self.skip(u64::from(length))?;
-                }
+            let element = Element {
+                id,
+                vr,
+                length,
+                implicit,
+            };
+            if !(top && self.capture(element, container_end, depth, header_offset)?) {
+                self.skip_value(element, container_end, depth)?;
             }
             // Once the value is consumed: the budget is also applied at the end of the file or
             // container (otherwise the last element could carry a value exceeding the budget).
@@ -497,6 +561,10 @@ pub(crate) fn scan<R: Read + Seek>(
         limits: *limits,
         dataset_offset: 0,
         elements_seen: 0,
+        groups: Groups::default(),
+        group_bytes: 0,
+        group_elements: 0,
+        in_groups: None,
     };
     if len < 132 {
         return Err(DicomError::InvalidDicom(InvalidReason::NotPart10));
@@ -514,6 +582,7 @@ pub(crate) fn scan<R: Read + Seek>(
             transfer_syntax,
             pixel: None,
             metadata_end: s.pos,
+            groups: Groups::default(),
         });
     }
     let implicit = transfer_syntax.implicit();
@@ -522,5 +591,6 @@ pub(crate) fn scan<R: Read + Seek>(
         transfer_syntax,
         pixel,
         metadata_end: pixel.map_or(s.pos, |p| p.header_offset),
+        groups: s.groups,
     })
 }

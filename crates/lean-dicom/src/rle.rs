@@ -301,6 +301,22 @@ pub(crate) fn index_defect(reason: &'static str) -> DicomError {
     })
 }
 
+/// Decodes one gray frame of an object with several: `length` bytes at `at`.
+pub(crate) fn decode_frame<R: Read + Seek>(
+    source: &mut R,
+    (at, length): (u64, u64),
+    format: &PixelFormat,
+    cancelled: &dyn Fn() -> bool,
+) -> Result<PixelBuffer> {
+    ReadLimits::check(
+        LimitKind::CompressedPixelBytes,
+        length,
+        fragment_budget(format.frame_bytes()?),
+    )?;
+    source.seek(SeekFrom::Start(at))?;
+    decode_fragment(source, length, format, cancelled)
+}
+
 /// Decodes one color frame: `length` bytes at `at` hold three segments, all of the first component,
 /// then the second, then the third (G.2). The result is interleaved and not converted.
 pub(crate) fn decode_color<R: Read + Seek>(

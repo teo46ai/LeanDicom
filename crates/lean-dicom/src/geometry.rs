@@ -69,6 +69,9 @@ impl DicomMetadata {
     pub fn capabilities(&self, limits: &crate::limits::ReadLimits) -> Capabilities {
         let color = self.color_route();
         let displayable = self.image.is_some_and(|d| {
+            if let Some(support) = self.enhanced_support() {
+                return support.is_ok() && PixelFormat::from_descriptor(&d, limits).is_ok();
+            }
             if color {
                 // Narrow color profile; the size limits are the same as for decoding.
                 return self

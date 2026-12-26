@@ -106,6 +106,9 @@ pub enum Rejection {
     },
     MixedEcho,
     IncompleteEcho,
+    /// Frames of an Enhanced object that cannot be trusted to be one stack: an unsupported
+    /// dimension, missing parts, contradicting functional groups.
+    UncertainGroup(&'static str),
     /// Geometry computation overflowed or is degenerate.
     Degenerate,
     /// Catalog result conflicts with geometry analysis (internal inconsistency).
@@ -136,6 +139,7 @@ impl Rejection {
             Self::UnsupportedPixels(_) => "unsupported_pixels",
             Self::InvalidCalibration { .. } => "invalid_calibration",
             Self::MixedEcho => "mixed_echo",
+            Self::UncertainGroup(_) => "uncertain_group",
             Self::IncompleteEcho => "incomplete_echo",
             Self::Degenerate => "degenerate",
             Self::Inconsistent(_) => "inconsistent",
@@ -228,6 +232,7 @@ impl std::fmt::Display for Rejection {
             Self::UnsupportedPixels(w) => write!(f, "unsupported pixel: {w}"),
             Self::InvalidCalibration { index } => write!(f, "invalid calibration (slice {index})"),
             Self::MixedEcho => f.write_str("different echo times"),
+            Self::UncertainGroup(why) => f.write_str(why),
             Self::IncompleteEcho => f.write_str("echo time missing on some slices"),
             Self::Degenerate => f.write_str("degenerate geometry"),
             Self::Inconsistent(w) => write!(f, "internal inconsistency: {w}"),
@@ -317,6 +322,8 @@ fn has_shear(g: &VolumeGeometry) -> bool {
 #[derive(Debug, Clone)]
 pub struct SliceSource {
     pub path: Arc<Path>,
+    /// Frame of the file (Enhanced objects); 0 for a classic image.
+    pub frame: u32,
     pub revision: SourceRevision,
     pub expected: ExpectedIdentity,
     pub plane: ImagePlane,
@@ -475,6 +482,9 @@ pub(crate) fn precheck<'a>(
         ImageRole::Localizer | ImageRole::Scanogram | ImageRole::Reference
     ) {
         return Err(Rejection::NonVolumetric(cand.role));
+    }
+    if let Some(why) = cand.group.as_ref().and_then(|g| g.refused) {
+        return Err(Rejection::UncertainGroup(why));
     }
     match cand.echo {
         EchoConsistency::Consistent => {}
@@ -665,6 +675,7 @@ pub(crate) fn source_checks(
         let o = plane.origin();
         slices.push(SliceSource {
             path: Arc::from(src.path.as_path()),
+            frame: inst.frame,
             revision: SourceRevision::new(src.file_size, src.modified),
             expected: ExpectedIdentity {
                 study_instance_uid: key.study.uid().map(Into::into),

@@ -85,6 +85,36 @@ pub struct ReadStats {
     pub read_ahead_past_metadata: u64,
 }
 
+/// The metadata without the functional group sequences: their values were collected by the scanner,
+/// and as a data set tree they would take many times their size in memory.
+struct Spliced<'a, R> {
+    inner: &'a mut BufReader<R>,
+    pos: u64,
+    end: u64,
+    /// Ascending file ranges to leave out.
+    cuts: &'a [(u64, u64)],
+}
+
+impl<R: Read + Seek> Read for Spliced<'_, R> {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        while let Some((&(from, to), rest)) = self.cuts.split_first() {
+            if self.pos < from {
+                break;
+            }
+            let gap = i64::try_from(to - self.pos).map_err(std::io::Error::other)?;
+            self.inner.seek_relative(gap)?;
+            self.pos = to;
+            self.cuts = rest;
+        }
+        let stop = self.cuts.first().map_or(self.end, |c| c.0.min(self.end));
+        let left = usize::try_from(stop.saturating_sub(self.pos)).unwrap_or(usize::MAX);
+        let n = left.min(buf.len());
+        let n = self.inner.read(&mut buf[..n])?;
+        self.pos += n as u64;
+        Ok(n)
+    }
+}
+
 /// Owner of temporary memory: when dropped, the reservation is returned. The full decoder path
 /// keeps it.
 pub trait ScratchGuard {}
@@ -158,7 +188,7 @@ impl<B: Backend> DicomReader<B> {
 
     pub fn read_metadata_with_stats(&self, path: &Path) -> Result<(DicomMetadata, ReadStats)> {
         let len = std::fs::metadata(path)?.len();
-        self.limits.check_file(len)?;
+        self.limits.check_file(len, true)?;
         let (f, len) = open(path)?;
         self.read_metadata_from(f, len)
     }
@@ -169,7 +199,7 @@ impl<B: Backend> DicomReader<B> {
         source: R,
         len: u64,
     ) -> Result<(DicomMetadata, ReadStats)> {
-        self.limits.check_file(len)?;
+        self.limits.check_file(len, true)?;
         let meter = Rc::new(RefCell::new(Meter::default()));
         let mut br = BufReader::new(CountingReader {
             inner: source,
@@ -187,9 +217,12 @@ impl<B: Backend> DicomReader<B> {
         // same header a second time.)
         let here = br.stream_position()?;
         br.seek_relative(-i64::try_from(here).map_err(|_| DicomError::ArithmeticOverflow)?)?;
-        let data = self
-            .backend
-            .read_header((&mut br).take(layout.metadata_end))?;
+        let data = self.backend.read_header(Spliced {
+            inner: &mut br,
+            pos: 0,
+            end: layout.metadata_end,
+            cuts: &layout.groups.ranges,
+        })?;
         let m = meter.borrow();
         let parse_bytes = m.returned - scan_bytes;
         let file = FileInfo {
@@ -197,7 +230,8 @@ impl<B: Backend> DicomReader<B> {
             file_size: len,
             pixel_data: layout.pixel,
         };
-        let meta = build(&data, file, &self.limits)?;
+        let meta = build(&data, file, layout.groups, &self.limits)?;
+        self.limits.check_file(len, meta.enhanced.is_some())?;
         Ok((
             meta,
             ReadStats {
@@ -271,11 +305,11 @@ impl<B: Backend> DicomReader<B> {
         if frames == 1 {
             return self.decode_frame_controlled(source, len, meta, control);
         }
-        self.limits.check_file(len)?;
+        self.limits.check_file(len, meta.enhanced.is_some())?;
         if len != meta.file.file_size {
             return Err(DicomError::InvalidDicom(InvalidReason::FileChanged));
         }
-        if meta.color_route() {
+        if meta.color_route() && meta.enhanced.is_none() {
             return self.decode_color(source, len, meta, frame, control);
         }
         meta.multiframe_support()
@@ -294,6 +328,9 @@ impl<B: Backend> DicomReader<B> {
             && codec.codestream()
         {
             return self.decode_stream(source, len, meta, (codec, frame), control);
+        }
+        if px.length.is_none() && meta.enhanced.is_some() {
+            return self.decode_enhanced(source, len, meta, frame, control);
         }
         let Some(declared) = px.length else {
             return Err(DicomError::UnsupportedMultiframeProfile(
@@ -354,9 +391,24 @@ impl<B: Backend> DicomReader<B> {
         control: &DecodeControl<'_>,
     ) -> Result<(DecodedFrame, u64)> {
         let cancelled = control.cancelled;
-        self.limits.check_file(len)?;
+        self.limits.check_file(len, meta.enhanced.is_some())?;
         if len != meta.file.file_size {
             return Err(DicomError::InvalidDicom(InvalidReason::FileChanged));
+        }
+        if meta.part_of_object {
+            return Err(DicomError::UnsupportedMultiframeProfile(
+                "a frame view has no pixels of its own",
+            ));
+        }
+        if let Some(Err(why)) = meta.enhanced_support() {
+            return Err(DicomError::UnsupportedMultiframeProfile(why));
+        }
+        let codestream = meta.file.transfer_syntax.pixel_codec();
+        if meta.enhanced.is_some()
+            && meta.file.pixel_data.is_some_and(|p| p.length.is_none())
+            && !codestream.is_some_and(PixelCodec::codestream)
+        {
+            return self.decode_enhanced(source, len, meta, 0, control);
         }
         // A color photometric interpretation has its own narrow profile and its own codec choice.
         if meta.color_route() && meta.image.is_some_and(|d| d.number_of_frames == 1) {
@@ -471,14 +523,8 @@ impl<B: Backend> DicomReader<B> {
             }
             #[cfg(feature = "jpeg-lossless")]
             {
-                use crate::jpeg_lossless::Syntax;
-                let syntax = if codec == PixelCodec::JpegLossless {
-                    Syntax::Process14
-                } else {
-                    Syntax::Sv1
-                };
                 let (pixels, parsed) = crate::jpeg_lossless::decode_encapsulated(
-                    syntax,
+                    crate::jpeg_lossless::syntax(codec),
                     &mut source,
                     px.header_offset,
                     len,
@@ -527,6 +573,57 @@ impl<B: Backend> DicomReader<B> {
 }
 
 impl<B: Backend> DicomReader<B> {
+    /// An RLE or JPEG Lossless frame of an Enhanced object. JPEG-LS and JPEG 2000 have been handled
+    /// before.
+    fn decode_enhanced<R: Read + Seek>(
+        &self,
+        mut source: R,
+        len: u64,
+        meta: &DicomMetadata,
+        frame: u32,
+        control: &DecodeControl<'_>,
+    ) -> Result<(DecodedFrame, u64)> {
+        let ts = meta.file.transfer_syntax;
+        let (Some(desc), Some(px)) = (meta.image, meta.file.pixel_data) else {
+            return Err(DicomError::UnsupportedPixelFormat(
+                PixelFormatIssue::NoPixelData,
+            ));
+        };
+        let format = PixelFormat::from_descriptor(&desc, &self.limits)?;
+        ReadLimits::check(
+            LimitKind::DecodedPixelBytes,
+            format.frame_bytes()?,
+            self.limits.max_decoded_pixel_bytes,
+        )?;
+        let frames = desc.number_of_frames;
+        match ts.pixel_codec() {
+            Some(PixelCodec::Rle) => {
+                let bad = crate::rle::index_defect;
+                let kind = Start::Fragment;
+                let index = frames::index(&mut source, &px, len, frames, kind, control, bad)?;
+                let at = frames::single(&index, frame, bad)?;
+                let pixels = crate::rle::decode_frame(&mut source, at, &format, control.cancelled)?;
+                Ok((DecodedFrame { format, pixels }, at.1))
+            }
+            #[cfg(feature = "jpeg-lossless")]
+            Some(codec) if codec.jpeg_lossless() => {
+                let bad = DicomError::InvalidJpegLossless;
+                let kind = Start::Soi;
+                let index = frames::index(&mut source, &px, len, frames, kind, control, bad)?;
+                let (pixels, read) = crate::jpeg_lossless::decode_frame(
+                    crate::jpeg_lossless::syntax(codec),
+                    &mut source,
+                    (&index, frame),
+                    &format,
+                    &self.limits,
+                    control,
+                )?;
+                Ok((DecodedFrame { format, pixels }, read))
+            }
+            _ => Err(DicomError::UnsupportedTransferSyntax(ts)),
+        }
+    }
+
     /// A gray JPEG-LS or JPEG 2000 frame of a single image or a clip.
     #[cfg(any(feature = "jpeg-ls", feature = "jpeg-2000"))]
     fn decode_stream<R: Read + Seek>(

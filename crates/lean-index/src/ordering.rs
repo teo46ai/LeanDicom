@@ -12,7 +12,7 @@ use lean_geometry::{
 };
 
 use crate::identity::Collected;
-use crate::model::{EchoConsistency, StackClass};
+use crate::model::StackClass;
 
 pub(crate) struct Analysis {
     /// Member indexes, in presentation order.
@@ -23,35 +23,16 @@ pub(crate) struct Analysis {
     pub volume: Option<(VolumeGeometry, Vec<usize>)>,
 }
 
-/// Fallback order: InstanceNumber (missing ones last), then SOP UID, then source order. Since
-/// members arrive sorted by path, the index is the final tie-breaker.
-fn fallback_order(members: &[&Collected]) -> Vec<usize> {
-    let mut o: Vec<usize> = (0..members.len()).collect();
-    o.sort_by(|&a, &b| {
-        let (x, y) = (&members[a].common, &members[b].common);
-        (
-            x.instance_number.is_none(),
-            x.instance_number,
-            x.sop.as_deref(),
-        )
-            .cmp(&(
-                y.instance_number.is_none(),
-                y.instance_number,
-                y.sop.as_deref(),
-            ))
-            .then(a.cmp(&b))
-    });
-    o
-}
-
 pub(crate) fn analyze(
     members: &[&Collected],
     decodable: bool,
     conflict: bool,
     unresolved: bool,
-    echo: EchoConsistency,
+    no_volume: bool,
 ) -> Analysis {
-    let fallback = || fallback_order(members);
+    // Members arrive in logical order: InstanceNumber (missing ones last), then SOP UID, then source
+    // order; frames of an Enhanced object by their place in it.
+    let fallback = || (0..members.len()).collect::<Vec<usize>>();
     let done = |presentation, class, error, volume| Analysis {
         presentation,
         class,
@@ -99,11 +80,10 @@ pub(crate) fn analyze(
     // rejections. Error indexes (`GeometryError`) are presentation positions.
     let shown: Vec<ImagePlane> = presentation.iter().map(|&m| planes[m]).collect();
     match analyze_stack(&shown) {
-        // Even if geometry is regular, if TE is mixed or missing it is NOT a single homogeneous
-        // volume: presentation order is kept, and the volume decision is left uncertain.
-        Ok(_) if echo != EchoConsistency::Consistent => {
-            done(presentation, StackClass::AmbiguousStack, None, None)
-        }
+        // Even if geometry is regular, if TE is mixed or missing, or the frames differ in a way that
+        // is not understood, it is NOT a single homogeneous volume: presentation order is kept, and
+        // the volume decision is left uncertain.
+        Ok(_) if no_volume => done(presentation, StackClass::AmbiguousStack, None, None),
         Ok(a) => {
             let order = a.order.into_iter().map(|p| presentation[p]).collect();
             done(

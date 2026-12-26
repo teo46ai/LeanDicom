@@ -18,10 +18,20 @@ use std::io::{Read, Seek, SeekFrom};
 use std::sync::Arc;
 
 use crate::error::{DicomError, LimitKind, Result};
-#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
+#[cfg(any(
+    feature = "jpeg-color",
+    feature = "jpeg-lossless",
+    feature = "jpeg-ls",
+    feature = "jpeg-2000"
+))]
 use crate::limits::ReadLimits;
 use crate::reader::DecodeControl;
-#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
+#[cfg(any(
+    feature = "jpeg-color",
+    feature = "jpeg-lossless",
+    feature = "jpeg-ls",
+    feature = "jpeg-2000"
+))]
 use crate::reader::ScratchGuard;
 use crate::scan::PixelDataInfo;
 
@@ -31,7 +41,12 @@ const UNDEFINED: u32 = 0xFFFF_FFFF;
 /// The most fragments (bounds the memory of the index and the number of seeks).
 pub(crate) const MAX_FRAGMENTS: u32 = 65_536;
 const CANCEL_EVERY: u32 = 256;
-#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
+#[cfg(any(
+    feature = "jpeg-color",
+    feature = "jpeg-lossless",
+    feature = "jpeg-ls",
+    feature = "jpeg-2000"
+))]
 const READ_SLICE: u64 = 1024 * 1024;
 
 type Bad = fn(&'static str) -> DicomError;
@@ -362,7 +377,12 @@ pub(crate) fn single(index: &FrameIndex, frame: u32, bad: Bad) -> Result<(u64, u
 }
 
 /// The bytes of one frame, its fragments joined. `_guard` holds the admission of `data`.
-#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
+#[cfg(any(
+    feature = "jpeg-color",
+    feature = "jpeg-lossless",
+    feature = "jpeg-ls",
+    feature = "jpeg-2000"
+))]
 pub(crate) struct Gathered<'a> {
     pub data: Vec<u8>,
     pub _guard: Box<dyn ScratchGuard + 'a>,
@@ -370,7 +390,12 @@ pub(crate) struct Gathered<'a> {
 
 /// Reads the fragments of `frame`. The total is checked against `cap` and admitted before the
 /// allocation.
-#[cfg(any(feature = "jpeg-color", feature = "jpeg-ls", feature = "jpeg-2000"))]
+#[cfg(any(
+    feature = "jpeg-color",
+    feature = "jpeg-lossless",
+    feature = "jpeg-ls",
+    feature = "jpeg-2000"
+))]
 pub(crate) fn gather<'a, R: Read + Seek>(
     source: &mut R,
     index: &FrameIndex,

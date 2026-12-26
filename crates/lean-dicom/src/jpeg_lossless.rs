@@ -14,9 +14,11 @@ use lean_jpeg_ll::{Control, Error, Limits, Options, Params, Photometric, Pixels}
 
 use crate::encapsulated::{Collected, collect};
 use crate::error::{DicomError, LimitKind, Result};
+use crate::frames::{self, FrameIndex};
 use crate::limits::ReadLimits;
 use crate::pixel::{PixelBuffer, PixelFormat};
 use crate::reader::DecodeControl;
+use crate::transfer_syntax::PixelCodec;
 
 /// Header/segment allowance: for marker and table bytes.
 const HEADER_ALLOWANCE: u64 = 1024 * 1024;
@@ -31,7 +33,7 @@ fn budget(pixels: u64, limits: &ReadLimits) -> u64 {
     pixels
         .saturating_mul(8)
         .saturating_add(HEADER_ALLOWANCE)
-        .min(limits.max_file_bytes)
+        .min(limits.compressed_cap())
 }
 
 fn map(e: Error) -> DicomError {
@@ -61,13 +63,55 @@ pub(crate) fn decode_encapsulated<R: Read + Seek>(
     limits: &ReadLimits,
     control: &DecodeControl<'_>,
 ) -> Result<(PixelBuffer, u64)> {
-    let pixels = u64::from(format.rows()) * u64::from(format.columns());
-    let cap = budget(pixels, limits);
+    let cap = cap(format, limits);
     let Collected {
         data,
         guard,
         parsed,
     } = collect(source, header_offset, file, cap, limits, control, bad)?;
+    let out = decode(syntax, &data, format, limits, control)?;
+    drop(data);
+    drop(guard);
+    Ok((out, parsed))
+}
+
+pub(crate) fn syntax(codec: PixelCodec) -> Syntax {
+    if codec == PixelCodec::JpegLossless {
+        Syntax::Process14
+    } else {
+        Syntax::Sv1
+    }
+}
+
+fn cap(format: &PixelFormat, limits: &ReadLimits) -> u64 {
+    budget(
+        u64::from(format.rows()) * u64::from(format.columns()),
+        limits,
+    )
+}
+
+/// One frame of an object with several; the second value is the number of compressed bytes read.
+pub(crate) fn decode_frame<R: Read + Seek>(
+    syntax: Syntax,
+    source: &mut R,
+    (index, frame): (&FrameIndex, u32),
+    format: &PixelFormat,
+    limits: &ReadLimits,
+    control: &DecodeControl<'_>,
+) -> Result<(PixelBuffer, u64)> {
+    let g = frames::gather(source, index, frame, cap(format, limits), control, bad)?;
+    let out = decode(syntax, &g.data, format, limits, control)?;
+    Ok((out, g.data.len() as u64))
+}
+
+fn decode(
+    syntax: Syntax,
+    data: &[u8],
+    format: &PixelFormat,
+    limits: &ReadLimits,
+    control: &DecodeControl<'_>,
+) -> Result<PixelBuffer> {
+    let cap = cap(format, limits);
     let params = Params {
         syntax,
         rows: format.rows(),
@@ -92,21 +136,13 @@ pub(crate) fn decode_encapsulated<R: Read + Seek>(
         cancel: Some(control.cancelled),
         hook: None,
     };
-    let decoded = lean_jpeg_ll::decode(
-        &data,
-        &params,
-        &decoder_limits,
-        Options::default(),
-        &mut ctl,
-    )
-    .map_err(map)?;
-    drop(data);
-    drop(guard);
-    let out = match decoded {
+    let decoded =
+        lean_jpeg_ll::decode(data, &params, &decoder_limits, Options::default(), &mut ctl)
+            .map_err(map)?;
+    Ok(match decoded {
         Pixels::U8(v) => PixelBuffer::U8(v),
         Pixels::I8(v) => PixelBuffer::I8(v),
         Pixels::U16(v) => PixelBuffer::U16(v),
         Pixels::I16(v) => PixelBuffer::I16(v),
-    };
-    Ok((out, parsed))
+    })
 }

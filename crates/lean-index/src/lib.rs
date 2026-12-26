@@ -9,6 +9,7 @@ pub mod bench;
 pub mod cancellation;
 pub mod diagnostics;
 mod discovery;
+mod enhanced;
 pub mod error;
 mod grouping;
 mod identity;
@@ -28,9 +29,9 @@ pub use diagnostics::{
 pub use error::IndexError;
 pub use limits::ScanLimits;
 pub use model::{
-    DuplicateState, EchoConsistency, ImageRole, InstanceRecord, SeriesRecord, SourceEntry,
-    SourceId, StackCandidate, StackClass, StackSignature, StudyIndex, StudyPatient, StudyRecord,
-    UidKey, VolumeInfo,
+    Axis, AxisKind, AxisValue, DuplicateState, EchoConsistency, GroupInfo, ImageRole,
+    InstanceRecord, SeriesRecord, SourceEntry, SourceId, StackCandidate, StackClass,
+    StackSignature, StudyIndex, StudyPatient, StudyRecord, UidKey, VolumeInfo,
 };
 pub use progress::{EventReceiver, RuntimeId, ScanEvent, ScanId, ScanProgress};
 pub use scanner::{

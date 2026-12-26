@@ -13,6 +13,9 @@ mod codestream;
 pub mod color;
 #[cfg(any(feature = "jpeg-lossless", feature = "jpeg-baseline"))]
 mod encapsulated;
+#[doc(inline)]
+pub use enhanced::{Concatenation, Enhanced, EnhancedKind};
+pub mod enhanced;
 pub mod error;
 pub mod frames;
 pub mod geometry;
@@ -51,5 +54,5 @@ pub use metadata::{
 };
 pub use pixel::{DecodedFrame, PixelBuffer, PixelFormat, stored_value};
 pub use reader::{DecodeControl, DicomReader, ReadStats, ScratchGuard};
-pub use scan::PixelDataInfo;
+pub use scan::{Diffusion, Dimension, PixelDataInfo, Record};
 pub use transfer_syntax::{PixelCodec, TransferSyntax};

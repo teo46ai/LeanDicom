@@ -25,6 +25,7 @@ use crate::error::IndexError;
 use crate::grouping::finalize;
 use crate::identity::{Collected, Interner, Parsed, extract};
 use crate::limits::ScanLimits;
+use crate::model::SourceId;
 use crate::model::StudyIndex;
 use crate::progress::{
     Counters, EventReceiver, EventSink, RuntimeId, ScanEvent, ScanId, ScanProgress,
@@ -504,7 +505,13 @@ fn run(sh: &Arc<Shared>, opts: &ScanOptions, workers: usize, req: &ScanRequest) 
                                 record_issue(o.path, IssueKind::InstanceLimitSkipped);
                                 continue;
                             }
-                            let Parsed { ids, common } = *parsed;
+                            let source = SourceId(c.indexed.load(Ordering::Relaxed) as u32);
+                            let mut frames = parsed.frames.into_iter();
+                            // The counters and events are about files; the frames of one file share
+                            // study, series and object.
+                            let Some((ids, common)) = frames.next() else {
+                                continue;
+                            };
                             let mut sym = |s: Option<Box<str>>| s.map(|s| names.intern(s));
                             let study = sym(ids.study);
                             let series = sym(ids.series);
@@ -543,20 +550,29 @@ fn run(sh: &Arc<Shared>, opts: &ScanOptions, workers: usize, req: &ScanRequest) 
                                 });
                             }
                             Counters::add(&c.indexed);
-                            collected.push(Collected {
-                                path: o.path,
-                                file_size: o.size,
-                                modified: o.modified,
-                                ids: crate::identity::Ids {
-                                    study: study.map(|x| x.0),
-                                    series: series.map(|x| x.0),
-                                    sop_class,
-                                    frame_ref,
-                                    modality,
-                                    image_type,
-                                },
-                                common,
-                            });
+                            let of = crate::identity::Ids {
+                                study: study.map(|x| x.0),
+                                series: series.map(|x| x.0),
+                                sop_class,
+                                frame_ref,
+                                modality,
+                                image_type,
+                            };
+                            let mut keep = |ids, common| {
+                                collected.push(Collected {
+                                    source,
+                                    path: o.path.clone(),
+                                    file_size: o.size,
+                                    modified: o.modified,
+                                    ids,
+                                    common,
+                                });
+                            };
+                            keep(of, common);
+                            for (ids, common) in frames {
+                                let image_type = names.intern(ids.image_type).0;
+                                keep(crate::identity::Ids { image_type, ..of }, common);
+                            }
                         }
                     }
                 }

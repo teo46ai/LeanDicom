@@ -42,7 +42,7 @@ fn unsupported(reason: &'static str) -> DicomError {
 /// three full components, sizes rounded up to whole MCUs of 16 × 16.
 fn cap(columns: u16, rows: u16, limits: &ReadLimits) -> u64 {
     let blocks = u64::from(columns.div_ceil(16)) * u64::from(rows.div_ceil(16)) * 4 * 3;
-    (blocks * 512 + HEADER_ALLOWANCE).min(limits.max_file_bytes)
+    (blocks * 512 + HEADER_ALLOWANCE).min(limits.compressed_cap())
 }
 
 /// Whether the components are Y Cb Cr (`true`) or R G B, or why neither is certain.

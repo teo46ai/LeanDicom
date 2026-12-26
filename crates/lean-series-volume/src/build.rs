@@ -482,7 +482,7 @@ fn build_core<S: Sink>(
             let Some(source) = order.next() else { break };
             let s = &plan.slices[source];
             let req = FrameRequest::new(
-                FrameKey::new(Arc::clone(&s.path), 0, s.revision),
+                FrameKey::new(Arc::clone(&s.path), s.frame, s.revision),
                 SeriesTag(1),
             )
             .expect(s.expected.clone())
@@ -614,6 +614,10 @@ fn verify_slices(slices: &[SliceSource], cancelled: &dyn Fn() -> bool) -> Result
     for (i, s) in slices.iter().enumerate() {
         if cancelled() {
             return Err(BuildError::Cancelled);
+        }
+        // The slices of an Enhanced object are in one file.
+        if i > 0 && slices[i - 1].path == s.path && slices[i - 1].revision == s.revision {
+            continue;
         }
         match SourceRevision::probe(&s.path) {
             Ok(now) if s.revision.matches(&now) => {}

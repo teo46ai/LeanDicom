@@ -197,7 +197,7 @@ fn open<'a, R: Read + Seek>(
 ) -> Result<Frame<'a>> {
     let samples = u64::from(size.0) * u64::from(size.1) * u64::from(components);
     // No code spends more than 32 bits on a sample of at most 16 bits in the long run.
-    let cap = (samples * 4 + HEADER_ALLOWANCE).min(limits.max_file_bytes);
+    let cap = (samples * 4 + HEADER_ALLOWANCE).min(limits.compressed_cap());
     let gathered = frames::gather(source, index, frame, cap, control, bad)?;
     let stated = stated(codec, without_padding(&gathered.data))?;
     if stated.size != size {
