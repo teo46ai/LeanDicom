@@ -10,6 +10,8 @@ publish = false
 jpeg-lossless = ["lean-dicom/jpeg-lossless"]
 # Experimental, OFF by default: JPEG Baseline (.50). Independent of `jpeg-lossless`.
 jpeg-baseline = ["lean-dicom/jpeg-baseline"]
+# Three-component `.50` (US, SC). Independent of `jpeg-baseline`, which is the gray profile.
+jpeg-color = ["lean-dicom/jpeg-color"]
 
 [dependencies]
 lean-dicom = { path = "../lean-dicom" }

@@ -73,6 +73,15 @@ pub fn run(dir: &Path) -> Result<String, String> {
             "off"
         }
     );
+    let _ = writeln!(
+        out,
+        "jpeg-color build: {}",
+        if cfg!(feature = "jpeg-color") {
+            "on"
+        } else {
+            "off"
+        }
+    );
     let _ = writeln!(out, "studies: {}", catalog.studies.len());
     for (s, study) in catalog.studies.iter().enumerate() {
         let mut first: Option<Vec<Option<u64>>> = None;

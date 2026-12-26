@@ -4,6 +4,7 @@
 
 pub mod jpeg;
 pub mod jpeg50;
+pub mod jpeg_color;
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -284,6 +285,23 @@ impl Synth {
         self.transfer_syntax("1.2.840.10008.1.2.5")
             .pixel_encapsulated(fragment)
     }
+    /// Color RLE Lossless: `frames` holds interleaved 8-bit components, one entry per frame; each
+    /// frame becomes one fragment of three segments (component order). `table`: a Basic Offset
+    /// Table with one entry per frame, otherwise an empty one.
+    pub fn rle_color(&mut self, frames: &[Vec<u8>], table: bool) -> &mut Self {
+        let v = &self.elements[&(0x0028, 0x0011)].1;
+        let columns = usize::from(u16::from_le_bytes([v[0], v[1]]));
+        let parts: Vec<Vec<u8>> = frames.iter().map(|f| rle_frame(f, columns)).collect();
+        let one: Vec<Vec<Vec<u8>>> = parts.into_iter().map(|p| vec![p]).collect();
+        self.transfer_syntax("1.2.840.10008.1.2.5")
+            .pixel_items(clip_items(&one, table))
+    }
+    /// Color `.50`: one complete JPEG stream per frame, each split into `parts` fragments.
+    pub fn jpeg_color(&mut self, frames: &[Vec<u8>], parts: usize, table: bool) -> &mut Self {
+        let split: Vec<Vec<Vec<u8>>> = frames.iter().map(|f| jpeg::split_even(f, parts)).collect();
+        self.transfer_syntax("1.2.840.10008.1.2.4.50")
+            .pixel_items(clip_items(&split, table))
+    }
     pub fn transfer_syntax(&mut self, uid: &str) -> &mut Self {
         self.ts = uid.into();
         self
@@ -296,7 +314,7 @@ impl Synth {
             out.extend_from_slice(&(v.len() as u32).to_le_bytes());
         } else if matches!(
             vr,
-            "OB" | "OW" | "OF" | "SQ" | "UN" | "UT" | "OD" | "OL" | "UC" | "UR"
+            "OB" | "OW" | "OF" | "SQ" | "UN" | "UT" | "OD" | "OL" | "OV" | "UC" | "UR"
         ) {
             out.extend_from_slice(vr.as_bytes());
             out.extend_from_slice(&[0, 0]);
@@ -385,6 +403,69 @@ impl Synth {
     pub fn write_temp(&self) -> TempFile {
         TempFile::new(&self.build())
     }
+}
+
+/// PackBits per row, header and three segments (PS3.5 Annex G).
+pub fn rle_frame(px: &[u8], columns: usize) -> Vec<u8> {
+    let mut words = [0u32; 16];
+    words[0] = 3;
+    let mut body = Vec::new();
+    for c in 0..3 {
+        words[c + 1] = 64 + body.len() as u32;
+        let plane: Vec<u8> = px[c..].iter().step_by(3).copied().collect();
+        for row in plane.chunks(columns) {
+            let mut at = 0;
+            while at < row.len() {
+                let same = |i: usize| {
+                    row[i..]
+                        .iter()
+                        .take(128)
+                        .take_while(|&&b| b == row[i])
+                        .count()
+                };
+                let run = same(at);
+                if run > 2 {
+                    body.extend([(257 - run) as u8, row[at]]);
+                    at += run;
+                } else {
+                    let end = (at + 1..row.len().min(at + 128))
+                        .find(|&i| same(i) > 2)
+                        .unwrap_or(row.len().min(at + 128));
+                    body.push((end - at - 1) as u8);
+                    body.extend_from_slice(&row[at..end]);
+                    at = end;
+                }
+            }
+        }
+        if body.len() % 2 == 1 {
+            body.push(0);
+        }
+    }
+    words
+        .iter()
+        .flat_map(|w| w.to_le_bytes())
+        .chain(body)
+        .collect()
+}
+
+/// Encapsulated value: offset table, the fragments of every frame, delimiter.
+pub fn clip_items(frames: &[Vec<Vec<u8>>], table: bool) -> Vec<u8> {
+    let item = |v: &[u8]| {
+        let mut out = vec![0xFE, 0xFF, 0x00, 0xE0];
+        out.extend((v.len() as u32).to_le_bytes());
+        out.extend_from_slice(v);
+        out
+    };
+    let mut offsets = Vec::new();
+    let mut body = Vec::new();
+    for f in frames {
+        offsets.extend((body.len() as u32).to_le_bytes());
+        f.iter().for_each(|part| body.extend(item(part)));
+    }
+    let mut out = item(if table { &offsets } else { &[] });
+    out.extend(body);
+    out.extend([0xFE, 0xFF, 0xDD, 0xE0, 0, 0, 0, 0]);
+    out
 }
 
 static COUNTER: AtomicU32 = AtomicU32::new(0);

@@ -394,9 +394,10 @@ fn out_of_scope_color_objects_are_rejected_with_their_own_reason() {
             }),
         ),
         (
-            "sikistirilmis-renk",
+            // RLE has no subsampled components; the other RLE layouts are in `color_compressed`.
+            "rle-422",
             Box::new(|s| {
-                s.rle(false);
+                s.cs(0x0028, 0x0004, "YBR_FULL_422").rle(false);
             }),
         ),
     ];

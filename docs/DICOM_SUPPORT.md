@@ -14,15 +14,15 @@ tests. Nothing on this page is a clinical validation.
 
 ## Transfer syntaxes
 
-The default build is what `cargo build` and the release script make. The two JPEG features exist only in a
+The default build is what `cargo build` and the release script make. The two monochrome JPEG features exist only in a
 program you build yourself; both are experimental.
 
 | Transfer syntax | Default Windows program | With `jpeg-lossless` | With `jpeg-baseline` | Checked |
 |---|---|---|---|---|
 | Implicit VR Little Endian, `1.2.840.10008.1.2` | yes | yes | yes | S |
 | Explicit VR Little Endian, `…1.2.1` | yes | yes | yes | S |
-| RLE Lossless, `…1.2.5` | single frame, monochrome | same | same | S |
-| JPEG Baseline, `…1.2.4.50` | no | no | single frame, 8-bit monochrome, lossy, 2D only | S |
+| RLE Lossless, `…1.2.5` | monochrome, single frame; 8-bit color, single frame and clips | same | same | S |
+| JPEG Baseline, `…1.2.4.50` | 8-bit color, single frame and clips, lossy, 2D only (`jpeg-color`, on by default) | same | also single frame, 8-bit monochrome, lossy, 2D only | S |
 | JPEG Extended, `…1.2.4.51` | no | no | no | – |
 | JPEG Lossless Process 14, `…1.2.4.57` | no | single frame, monochrome | no | S |
 | JPEG Lossless SV1, `…1.2.4.70` | no | single frame, monochrome | no | S |
@@ -39,9 +39,27 @@ else.
 | Property | Shown | Not shown |
 |---|---|---|
 | Monochrome | MONOCHROME1 and MONOCHROME2, 8 or 16 bits allocated, 1 to 16 stored, signed or unsigned, high bit = bits stored − 1 | 32-bit, float and double pixel data, shifted high bit |
-| Color | 8-bit RGB, YBR_FULL, YBR_FULL_422, uncompressed, in the SOP classes named below | palette color, 16-bit color, compressed color, YBR_ICT, YBR_RCT, YBR_PARTIAL |
+| Color | 8-bit RGB, YBR_FULL, YBR_FULL_422 in the SOP classes named below; which of them in which syntax: next table | palette color, 16-bit color, ICC profiles, color JPEG Lossless, YBR_ICT, YBR_RCT, YBR_PARTIAL |
 | Values | rescale slope and intercept, pixel padding, window presets, VOI LUT function | Modality LUT and VOI LUT sequences |
 | Several frames | classic objects: uncompressed, with Frame Time or a Frame Time Vector, no mask subtraction | functional groups (Enhanced objects), Dimension Index, compressed clips |
+
+### Color, by transfer syntax
+
+"Beyond" marks a combination that the standard does not list for new files; it is read because the
+meaning of the data is certain.
+
+| Object | Uncompressed | RLE Lossless | JPEG Baseline |
+|---|---|---|---|
+| Secondary Capture | RGB, YBR_FULL, YBR_FULL_422 | RGB, YBR_FULL | YBR_FULL_422; YBR_FULL (beyond); RGB when the stream itself says RGB |
+| Ultrasound, single frame and clip | RGB, YBR_FULL, YBR_FULL_422 | RGB, YBR_FULL (interleaved tag: beyond) | YBR_FULL_422; YBR_FULL (beyond) |
+| Multi-frame True Color SC | RGB, interleaved | RGB, YBR_FULL | YBR_FULL_422; YBR_FULL (beyond) |
+
+- JPEG: 8 bit, SOF0, 4:4:4, 4:2:2, 4:4:0 and 4:2:0, one common scan or one scan per component, restart
+  intervals. The sampling is taken from the stream, whatever the tag says (PS3.5 8.2.1). A stream whose
+  JFIF or Adobe segment, or whose component names, contradict the color space of the file is refused.
+- Clips: a Basic Offset Table, an Extended Offset Table, or no table. Without a table the frames must
+  be separable: one fragment per frame, or JPEG streams that begin and end at fragment borders. RLE
+  always has one fragment per frame.
 
 ## By kind of image
 
@@ -58,7 +76,7 @@ kind that is missing here was not looked at; that does not mean that it is refus
 | Ultrasound, several frames | color RGB, YBR_FULL or YBR_FULL_422; a monochrome clip is not in the profile | yes | no, pixels | no |
 | XA, RF (classic) | monochrome, uncompressed | yes | no, pixels | no |
 | Secondary Capture, single frame | monochrome or 8-bit color | – | only when the file states position and spacing | normally not |
-| Secondary Capture, several frames | grayscale byte and word; true color (RGB, interleaved) | yes | no, pixels | no |
+| Secondary Capture, several frames | grayscale byte and word; true color | yes | no, pixels | no |
 | Enhanced CT, MR, PET, XA with several frames | no (functional groups) | no | – | no |
 | Enhanced object with one frame | stored values only | – | no, pixels: the groups are not read | no |
 | Structured report, PDF, presentation state, segmentation, RT, waveform, DICOMDIR | no, not an image for this program | – | – | – |

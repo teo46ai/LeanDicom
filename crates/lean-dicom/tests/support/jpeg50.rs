@@ -32,7 +32,7 @@ pub struct Variant {
     pub header_size: Option<(u16, u16)>,
 }
 
-fn ac_symbols() -> Vec<u8> {
+pub(crate) fn ac_symbols() -> Vec<u8> {
     let mut v = vec![0x00, 0xF0];
     for r in 0..16u8 {
         for s in 1..=10u8 {
@@ -42,7 +42,7 @@ fn ac_symbols() -> Vec<u8> {
     v
 }
 
-fn table(class: u8, len: usize, symbols: &[u8]) -> Vec<u8> {
+pub(crate) fn table(class: u8, len: usize, symbols: &[u8]) -> Vec<u8> {
     let mut b = vec![class << 4];
     let mut counts = [0u8; 16];
     counts[len - 1] = symbols.len() as u8;
@@ -51,7 +51,7 @@ fn table(class: u8, len: usize, symbols: &[u8]) -> Vec<u8> {
     b
 }
 
-fn amp(v: i32) -> (u32, u32) {
+pub(crate) fn amp(v: i32) -> (u32, u32) {
     let s = 32 - v.unsigned_abs().leading_zeros();
     (
         s,
@@ -59,15 +59,23 @@ fn amp(v: i32) -> (u32, u32) {
     )
 }
 
-struct Bits {
-    out: Vec<u8>,
+pub(crate) struct Bits {
+    pub(crate) out: Vec<u8>,
     acc: u32,
     n: u32,
     ac: Vec<u8>,
 }
 
 impl Bits {
-    fn put(&mut self, v: u32, n: u32) {
+    pub(crate) fn new() -> Self {
+        Self {
+            out: Vec::new(),
+            acc: 0,
+            n: 0,
+            ac: ac_symbols(),
+        }
+    }
+    pub(crate) fn put(&mut self, v: u32, n: u32) {
         for i in (0..n).rev() {
             self.acc = self.acc << 1 | (v >> i & 1);
             self.n += 1;
@@ -82,11 +90,11 @@ impl Bits {
             }
         }
     }
-    fn rs(&mut self, rs: u8) {
+    pub(crate) fn rs(&mut self, rs: u8) {
         let i = self.ac.iter().position(|&x| x == rs).unwrap();
         self.put(i as u32, 8);
     }
-    fn flush(&mut self) {
+    pub(crate) fn flush(&mut self) {
         while self.n != 0 {
             self.put(1, 1);
         }
@@ -127,12 +135,7 @@ pub fn encode(gray: &[u8], columns: u16, rows: u16, q: &[u8; 64]) -> Vec<u8> {
 pub fn encode_variant(gray: &[u8], columns: u16, rows: u16, q: &[u8; 64], v: Variant) -> Vec<u8> {
     let (w, h) = (usize::from(columns), usize::from(rows));
     assert_eq!(gray.len(), w * h);
-    let mut bits = Bits {
-        out: Vec::new(),
-        acc: 0,
-        n: 0,
-        ac: ac_symbols(),
-    };
+    let mut bits = Bits::new();
     let mut pred = 0;
     for by in 0..h.div_ceil(8) {
         for bx in 0..w.div_ceil(8) {

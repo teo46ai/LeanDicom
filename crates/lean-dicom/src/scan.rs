@@ -44,6 +44,9 @@ pub struct PixelDataInfo {
     pub extended_offsets: bool,
     /// Extended Offset Table Lengths (7FE0,0002) seen at the top level.
     pub extended_lengths: bool,
+    /// The same two elements: (file offset of the value, length).
+    pub offset_table: Option<(u64, u32)>,
+    pub length_table: Option<(u64, u32)>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -287,7 +290,7 @@ impl<R: Read + Seek> Scanner<'_, R> {
         depth: u32,
         top: bool,
     ) -> Result<Option<PixelDataInfo>> {
-        let (mut extended_offsets, mut extended_lengths) = (false, false);
+        let (mut offset_table, mut length_table) = (None, None);
         loop {
             match end {
                 End::File | End::At(_) => {
@@ -330,12 +333,19 @@ impl<R: Read + Seek> Scanner<'_, R> {
                     header_offset,
                     value_offset: self.pos,
                     length: (length != UNDEFINED).then_some(length),
-                    extended_offsets,
-                    extended_lengths,
+                    extended_offsets: offset_table.is_some(),
+                    extended_lengths: length_table.is_some(),
+                    offset_table,
+                    length_table,
                 }));
             }
-            extended_offsets |= top && id == TagId(0x7FE0, 0x0001);
-            extended_lengths |= top && id == TagId(0x7FE0, 0x0002);
+            // An undefined length is kept as such: it cannot match any frame count.
+            if top && id == TagId(0x7FE0, 0x0001) {
+                offset_table = Some((self.pos, length));
+            }
+            if top && id == TagId(0x7FE0, 0x0002) {
+                length_table = Some((self.pos, length));
+            }
             self.elements_seen += 1;
             ReadLimits::check(
                 LimitKind::DataElements,

@@ -169,6 +169,7 @@ fn percentile(values: &[f64], p: f64) -> f64 {
 type Assign = (usize, usize, Option<(f64, f64)>);
 
 mod cine;
+mod codec;
 mod color;
 mod jpeg50;
 pub(crate) mod measure;
@@ -211,6 +212,10 @@ pub struct GridCheck {
     /// Color image checks and measurement.
     pub color: bool,
     pub color_bench: bool,
+    /// Compressed color checks (`--codec-smoke`, `--codec-bench`).
+    pub codec: bool,
+    pub codec_bench: bool,
+    codec_state: codec::State,
     /// Counter mark (presents or bytes read) and the frame held while paused.
     mark: u64,
     held_slice: Option<(usize, usize)>,
@@ -262,6 +267,9 @@ impl GridCheck {
             cine_bench: false,
             color: false,
             color_bench: false,
+            codec: false,
+            codec_bench: false,
+            codec_state: Default::default(),
             mark: 0,
             held_slice: None,
             play_peak: 0,
@@ -475,6 +483,13 @@ impl GridCheck {
     }
 
     fn check_step(&mut self, app: &mut App) {
+        if self.codec {
+            return if self.codec_bench {
+                self.codec_bench_step(app)
+            } else {
+                self.codec_step(app)
+            };
+        }
         if self.color {
             return self.color_step(app);
         }

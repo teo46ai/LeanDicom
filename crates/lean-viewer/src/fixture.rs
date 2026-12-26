@@ -7,6 +7,8 @@
 
 use crate::demo::{DemoDir, support::Synth};
 
+pub mod codec;
+
 const ROOT: &str = "1.2.826.0.1.3680043.10.999.8.4";
 
 /// `mark`: base of the digit number read from the blocks.
@@ -2365,6 +2367,7 @@ pub fn by_name(name: &str) -> Option<std::io::Result<DemoDir>> {
         "mf" => mf(),
         // The names after `|` are those of earlier versions; scripts still pass them.
         "color" | "renk" => color(),
+        "codec" => codec::codec(),
         // Cinematic Render trial (synthetic chest CT + a small MR).
         "chest" | "toraks" => crate::cinematic::check::chest(256, 236),
         "audit" | "denetim" => audit(),
@@ -3262,11 +3265,11 @@ mod tests {
         let shown: Vec<_> = stacks.iter().map(|s| s.displayable).collect();
         assert_eq!(shown, [true, on, on]);
         if !on {
-            assert!(
-                stacks[1..]
-                    .iter()
-                    .all(|s| s.notes == ["unsupported pixel format"])
-            );
+            assert!(stacks[1..].iter().all(|s| s.notes
+                == [
+                    "unsupported pixel format",
+                    "needs a build with jpeg-lossless"
+                ]));
         }
         // Stored pixels: every `.57` (and `.70`) slice equals the native one or (with the feature
         // off) is unsupported.
@@ -3305,7 +3308,7 @@ mod tests {
         }
     }
 
-    fn decode_rgb(path: &std::path::Path, f: u32) -> Vec<u8> {
+    pub(super) fn decode_rgb(path: &std::path::Path, f: u32) -> Vec<u8> {
         let reader = lean_dicom::DicomReader::default();
         let meta = reader.read_metadata(path).expect("metadata");
         let file = std::fs::File::open(path).expect("dosya");

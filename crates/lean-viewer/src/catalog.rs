@@ -1035,6 +1035,24 @@ fn clip_slice(
     }
 }
 
+/// The feature that is off in this build and would read this kind of file. Whether the file then
+/// fits the profile of that feature is not known here.
+fn build_hint(sig: &lean_index::StackSignature) -> Option<&'static str> {
+    use lean_dicom::TransferSyntax as T;
+    match (sig.transfer_syntax, sig.samples_per_pixel) {
+        (T::JpegBaseline, 3) if !cfg!(feature = "jpeg-color") => {
+            Some("needs a build with jpeg-color")
+        }
+        (T::JpegBaseline, 1) if !cfg!(feature = "jpeg-baseline") => {
+            Some("needs a build with jpeg-baseline")
+        }
+        (T::JpegLossless | T::JpegLosslessSv1, 1) if !cfg!(feature = "jpeg-lossless") => {
+            Some("needs a build with jpeg-lossless")
+        }
+        _ => None,
+    }
+}
+
 fn notes(
     study: &lean_index::StudyRecord,
     series: &lean_index::SeriesRecord,
@@ -1042,7 +1060,10 @@ fn notes(
 ) -> Vec<&'static str> {
     let mut out = Vec::new();
     match c.class {
-        StackClass::UnsupportedPixels => out.push("unsupported pixel format"),
+        StackClass::UnsupportedPixels => {
+            out.push("unsupported pixel format");
+            out.extend(build_hint(&c.signature));
+        }
         StackClass::IdentityConflict => out.push("identity conflict"),
         StackClass::AmbiguousStack => out.push("ambiguous stack"),
         StackClass::IncompleteGeometry => out.push("missing geometry"),

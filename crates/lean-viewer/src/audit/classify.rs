@@ -236,14 +236,19 @@ pub fn decode_reason(e: &DecodeError) -> Reason {
     }
 }
 
-/// The `.50` / `.57` / `.70` features of this build.
+/// The gray `.50`, the `.57` / `.70` and the color `.50` features of this build.
 pub const JPEG_BASELINE: bool = cfg!(feature = "jpeg-baseline");
 pub const JPEG_LOSSLESS: bool = cfg!(feature = "jpeg-lossless");
+pub const JPEG_COLOR: bool = cfg!(feature = "jpeg-color");
 
 /// The static reason, from metadata, why a stack is not displayable in the catalog
 /// (`UnsupportedPixels`).
 pub fn static_reason(sig: &StackSignature) -> Reason {
+    let color = sig.samples_per_pixel == 3;
     match TsFamily::of(sig.transfer_syntax) {
+        // Color has its own feature; no build reads color JPEG Lossless.
+        TsFamily::Jpeg50 if color && !JPEG_COLOR => Reason::FeatureDisabled,
+        TsFamily::Jpeg50 | TsFamily::Jpeg57 | TsFamily::Jpeg70 if color => Reason::ProfileColor,
         TsFamily::Jpeg50 if !JPEG_BASELINE => Reason::FeatureDisabled,
         TsFamily::Jpeg57 | TsFamily::Jpeg70 if !JPEG_LOSSLESS => Reason::FeatureDisabled,
         TsFamily::Jpeg51
@@ -254,7 +259,7 @@ pub fn static_reason(sig: &StackSignature) -> Reason {
         | TsFamily::BigEndian
         | TsFamily::OtherEncapsulated
         | TsFamily::Unknown => Reason::UnsupportedTransferSyntax,
-        _ if sig.samples_per_pixel == 3 => Reason::ProfileColor,
+        _ if color => Reason::ProfileColor,
         _ if sig.frames > 1 => Reason::ProfileMultiframe,
         _ if !matches!(sig.bits_allocated, 8 | 16) => Reason::ProfileBits,
         _ => Reason::UnsupportedProfile,

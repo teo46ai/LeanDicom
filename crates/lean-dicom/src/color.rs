@@ -1,7 +1,7 @@
-//! The narrow profile for Native 8-bit color pixels (RGB, YBR_FULL, YBR_FULL_422) and the ONE color
-//! conversion.
+//! The narrow profile for 8-bit color pixels (RGB, YBR_FULL, YBR_FULL_422; Native, RLE Lossless and,
+//! with the `jpeg-color` feature, JPEG Baseline) and the ONE color conversion.
 //!
-//! Acceptance table (SOP × Photometric × Planar Configuration × frames). Source: PS3.3 C.7.6.3
+//! Acceptance table for Native (SOP × Photometric × Planar Configuration × frames). Source: PS3.3 C.7.6.3
 //! (Image Pixel), C.8.5.6 (US Image), C.8.6 (SC modules), A.8 (SC IODs) and PS3.5 §8 (pixel
 //! encoding).
 //!
@@ -11,6 +11,19 @@
 //! | US Image (…6.1) | 1 | yes | yes | no (US: YBR_FULL → planar 1) | yes | yes |
 //! | US Multi-frame (…3.1) | ≥1 | yes | yes | no | yes | yes |
 //! | Multi-frame True Color SC (…7.4) | ≥1 | yes | no | no | no | no |
+//!
+//! The same table for the compressed syntaxes (PS3.5 Tables 8.2.2-1 and 8.2.1-1, PS3.3 A.8.5.4 and
+//! Table C.8-23). "yes*" goes beyond the text of the standard for the sake of existing files; the
+//! stream is unambiguous in these cases.
+//!
+//! | SOP class | RLE RGB | RLE YBR_FULL | `.50` YBR_FULL_422 | `.50` YBR_FULL | `.50` RGB |
+//! |---|---|---|---|---|---|
+//! | Secondary Capture | yes | yes | yes | yes* | yes, if the stream says so |
+//! | US Image, US Multi-frame | yes | p1 yes, p0 yes* | yes | yes* | no (IOD: YBR_FULL_422) |
+//! | Multi-frame True Color SC | p0 | yes | yes | yes* | no (IOD: YBR_FULL_422) |
+//!
+//! RLE streams are always color by plane, so Planar Configuration does not change how they are read.
+//! For `.50` it must be 0. An odd width is fine in a JPEG stream; the rule below is for Native.
 //!
 //! For True Color SC only RGB and Planar 0 are accepted in the Native encoding (the YBR kinds are
 //! tied to compression syntaxes in this IOD; a combination that cannot be verified is not opened
@@ -36,9 +49,9 @@
 
 use std::io::Read;
 
-use crate::error::{DicomError, PixelFormatIssue, Result, TagId};
+use crate::error::{DicomError, PixelFormatIssue, Result, RleDefect, TagId};
 use crate::metadata::{DicomMetadata, Photometric};
-use crate::transfer_syntax::PixelCodec;
+use crate::transfer_syntax::{PixelCodec, TransferSyntax};
 
 const SAMPLES: TagId = TagId(0x0028, 0x0002);
 const PLANAR: TagId = TagId(0x0028, 0x0006);
@@ -85,6 +98,15 @@ enum ColorClass {
     Ultrasound,
     UltrasoundMultiframe,
     TrueColorMultiframe,
+}
+
+/// How the pixels of a color object are stored.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Carrier {
+    Native,
+    Rle,
+    #[cfg(feature = "jpeg-color")]
+    Jpeg,
 }
 
 /// SOP classes accepted in color: (UID, name).
@@ -162,6 +184,25 @@ impl DicomMetadata {
             .is_some_and(|u| ULTRASOUND_SOP_CLASSES.contains(&u.as_str()))
     }
 
+    pub(crate) fn color_carrier(&self) -> Result<Carrier> {
+        let ts = self.file.transfer_syntax;
+        let open = self.file.pixel_data.is_some_and(|p| p.length.is_none());
+        match ts {
+            TransferSyntax::Rle if open => Ok(Carrier::Rle),
+            TransferSyntax::Rle => Err(DicomError::InvalidRle(RleDefect::NotEncapsulated)),
+            #[cfg(feature = "jpeg-color")]
+            TransferSyntax::JpegBaseline if open => Ok(Carrier::Jpeg),
+            #[cfg(feature = "jpeg-color")]
+            TransferSyntax::JpegBaseline => Err(DicomError::InvalidJpegBaseline("kapsullenmemis")),
+            _ => match ts.pixel_codec() {
+                Some(PixelCodec::Native) if !open => Ok(Carrier::Native),
+                None => Err(DicomError::UnsupportedTransferSyntax(ts)),
+                // JPEG Lossless, `.50` in a build with the gray feature only, undefined length.
+                _ => Err(unsupported("sikistirilmis-renk")),
+            },
+        }
+    }
+
     /// Whether the color object fits the narrow profile of this version. Out of scope:
     /// `UnsupportedColorProfile(reason)`; a metadata conflict or a missing required field:
     /// `MissingRequiredTag`/`InvalidTagValue`.
@@ -199,18 +240,7 @@ impl DicomMetadata {
             }
             Some(_) => {}
         }
-        match self.file.transfer_syntax.pixel_codec() {
-            Some(PixelCodec::Native)
-                if self.file.pixel_data.is_some_and(|p| p.length.is_some()) => {}
-            None => {
-                return Err(DicomError::UnsupportedTransferSyntax(
-                    self.file.transfer_syntax,
-                ));
-            }
-            // RLE, JPEG (the gray JPEG features included) and undefined length: color compression
-            // is out of scope.
-            _ => return Err(unsupported("sikistirilmis-renk")),
-        }
+        let carrier = self.color_carrier()?;
         match d.bits_allocated {
             8 => {}
             16 => return Err(unsupported("16-bit-renk")),
@@ -237,7 +267,7 @@ impl DicomMetadata {
         if source == ColorSource::YbrFull422 && planar {
             return Err(DicomError::InvalidTagValue(PLANAR));
         }
-        if source == ColorSource::YbrFull422 && d.columns % 2 != 0 {
+        if carrier == Carrier::Native && source == ColorSource::YbrFull422 && d.columns % 2 != 0 {
             return Err(unsupported("422-tek-genislik"));
         }
         if self.color.icc_profile {
@@ -256,21 +286,27 @@ impl DicomMetadata {
         if d.number_of_frames > 1 && !multi_allowed {
             return Err(unsupported("sop-cok-kare"));
         }
-        match (class, source, planar) {
-            (ColorClass::SecondaryCapture, ..) => {}
-            (
-                ColorClass::Ultrasound | ColorClass::UltrasoundMultiframe,
-                ColorSource::YbrFull,
-                false,
-            ) => {
-                return Err(unsupported("us-ybr-planar"));
+        match carrier {
+            Carrier::Native => native_combination(class, source, planar)?,
+            // PS3.5 Table 8.2.2-1: RLE knows no subsampled components.
+            Carrier::Rle if source == ColorSource::YbrFull422 => {
+                return Err(unsupported("rle-422"));
             }
-            (ColorClass::Ultrasound | ColorClass::UltrasoundMultiframe, ..) => {}
-            (ColorClass::TrueColorMultiframe, ColorSource::Rgb, false) => {}
-            (ColorClass::TrueColorMultiframe, ColorSource::Rgb, true) => {
-                return Err(unsupported("planar-profili"));
+            Carrier::Rle => {
+                if class == ColorClass::TrueColorMultiframe && source == ColorSource::Rgb && planar
+                {
+                    return Err(unsupported("planar-profili"));
+                }
             }
-            (ColorClass::TrueColorMultiframe, ..) => return Err(unsupported("renk-profili")),
+            #[cfg(feature = "jpeg-color")]
+            Carrier::Jpeg => {
+                if planar {
+                    return Err(unsupported("jpeg-planar"));
+                }
+                if source == ColorSource::Rgb && class != ColorClass::SecondaryCapture {
+                    return Err(unsupported("jpeg-rgb-iod"));
+                }
+            }
         }
         if d.number_of_frames > 1 {
             self.classic_structure().map_err(unsupported)?;
@@ -279,6 +315,27 @@ impl DicomMetadata {
         }
         Ok(ColorLayout { source, planar })
     }
+}
+
+/// The Native part of the acceptance table.
+fn native_combination(class: ColorClass, source: ColorSource, planar: bool) -> Result<()> {
+    match (class, source, planar) {
+        (ColorClass::SecondaryCapture, ..) => {}
+        (
+            ColorClass::Ultrasound | ColorClass::UltrasoundMultiframe,
+            ColorSource::YbrFull,
+            false,
+        ) => {
+            return Err(unsupported("us-ybr-planar"));
+        }
+        (ColorClass::Ultrasound | ColorClass::UltrasoundMultiframe, ..) => {}
+        (ColorClass::TrueColorMultiframe, ColorSource::Rgb, false) => {}
+        (ColorClass::TrueColorMultiframe, ColorSource::Rgb, true) => {
+            return Err(unsupported("planar-profili"));
+        }
+        (ColorClass::TrueColorMultiframe, ..) => return Err(unsupported("renk-profili")),
+    }
+    Ok(())
 }
 
 /// YBR_FULL → RGB (full range). 16-bit fixed-point coefficients (1.402, 0.344136, 0.714136, 1.772).
@@ -293,6 +350,19 @@ pub fn ybr_full_to_rgb(y: u8, cb: u8, cr: u8) -> [u8; 3] {
     let cr = i32::from(cr) - 128;
     let c = |v: i32| (v >> 16).clamp(0, 255) as u8;
     [c(y + KR * cr), c(y - KGB * cb - KGR * cr), c(y + KB * cb)]
+}
+
+/// Converts interleaved full-size Y Cb Cr samples to RGB, once, in place.
+pub(crate) fn ybr_in_place(data: &mut [u8], cancelled: &dyn Fn() -> bool) -> Result<()> {
+    for part in data.chunks_mut(CHUNK * 3) {
+        if cancelled() {
+            return Err(DicomError::Cancelled);
+        }
+        for p in part.as_chunks_mut::<3>().0 {
+            *p = ybr_full_to_rgb(p[0], p[1], p[2]);
+        }
+    }
+    Ok(())
 }
 
 const CHUNK: usize = 64 * 1024;
@@ -367,10 +437,7 @@ pub(crate) fn read_rgb<R: Read>(
         }
     }
     if layout.source == ColorSource::YbrFull {
-        let (px, _) = out.as_chunks_mut::<3>();
-        for p in px {
-            *p = ybr_full_to_rgb(p[0], p[1], p[2]);
-        }
+        ybr_in_place(&mut out, cancelled)?;
     }
     Ok(out)
 }

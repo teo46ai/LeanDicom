@@ -433,7 +433,7 @@ impl Worker {
             publish(Published::Frame(Box::new(
                 outcome
                     .ok_or_else(|| "decode timeout".to_string())
-                    .and_then(|o| o.result.map_err(|e| format!("decode: {e:?}")))
+                    .and_then(|o| o.result.map_err(|e| decode_text(&e)))
                     .and_then(|frame| {
                         self.render(engine, &cpu, gpu.as_deref(), request, &command.slice, frame)
                     })
@@ -673,6 +673,31 @@ pub(crate) fn thumbnail(
         job.slice.spacing,
     );
     Some((w, h, px, false))
+}
+
+/// The error as the pane shows it. The color reasons a user can meet with a readable file are
+/// written out; the others keep their short code.
+fn decode_text(e: &lean_decode::DecodeError) -> String {
+    let text = match e {
+        lean_decode::DecodeError::Unsupported("jpeg-renk-celiskisi") => {
+            "the JPEG stream does not confirm the color space named in the file"
+        }
+        lean_decode::DecodeError::Unsupported("icc-profili") => {
+            "ICC color profiles are not supported"
+        }
+        lean_decode::DecodeError::Unsupported("ornekleme") => {
+            "this JPEG chroma sampling is not supported"
+        }
+        lean_decode::DecodeError::Unsupported("progresif") => "progressive JPEG is not supported",
+        lean_decode::DecodeError::Unsupported("aritmetik") => {
+            "arithmetic-coded JPEG is not supported"
+        }
+        lean_decode::DecodeError::JpegBaseline("kare-sinirlari") => {
+            "the file does not say where each frame of the clip starts"
+        }
+        e => return format!("decode: {e:?}"),
+    };
+    format!("Not displayed: {text}")
 }
 
 #[cfg(test)]

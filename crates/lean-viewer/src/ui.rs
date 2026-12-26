@@ -1722,7 +1722,7 @@ fn study_tab(app: &App, ui: &mut Ui, acts: &mut Vec<Act>) {
                     }
                     if let Some(note) = app.tab_note(i) {
                         ui.label(
-                            egui::RichText::new(format!("    ⚠ {note}"))
+                            egui::RichText::new(format!("    ! {note}"))
                                 .size(M.font_small)
                                 .color(P.warning),
                         );
@@ -1746,7 +1746,7 @@ fn study_tab(app: &App, ui: &mut Ui, acts: &mut Vec<Act>) {
                             let on = active == Some(i);
                             let mut tip = titles(i).join("\n");
                             if let Some(note) = app.tab_note(i) {
-                                tip.push_str(&format!("\n⚠ {note}"));
+                                tip.push_str(&format!("\n! {note}"));
                             }
                             let (clicked, close, rect, menu) = tab_button(ui, name, &tip, on);
                             if menu.middle_clicked() {
@@ -2547,7 +2547,7 @@ fn series_list(app: &mut App, ui: &mut Ui, narrow: bool, acts: &mut Vec<Act>) {
                     clip.text(
                         Pos2::new(left + slices_width + M.space[1], y),
                         Align2::LEFT_TOP,
-                        "⚠",
+                        "!",
                         FontId::proportional(M.font_small),
                         P.warning,
                     );

@@ -1,4 +1,5 @@
-//! Header and entropy syntax, moved from the checker; this is the only parser.
+//! Header and entropy syntax, moved from the checker. The tables, the bit reader and the block syntax
+//! are shared with `color`; the frame and scan rules here are those of the gray profile.
 //!
 //! Scope: SOF0, P=8, single component, 1×1 sampling, single sequential scan, Huffman, no restart.
 //! Works on an immutable byte slice; repairs nothing and invents no missing bits. The same block
@@ -101,6 +102,11 @@ impl Huffman {
         Ok(h)
     }
 
+    /// Whether the table holds any code.
+    pub(crate) fn usable(&self) -> bool {
+        self.count > 0
+    }
+
     fn decode(&self, bits: &mut Bits<'_>) -> Result<u8, Reject> {
         let (peek, avail) = bits.peek16()?;
         let (mut len, mut value) = self.fast[(peek >> 8) as usize];
@@ -122,7 +128,7 @@ impl Huffman {
 }
 
 /// Entropy bit reader: FF00 is removed, stops at a marker; no missing bit is invented.
-struct Bits<'a> {
+pub(crate) struct Bits<'a> {
     data: &'a [u8],
     pos: usize,
     /// Valid bits, left-aligned.
@@ -133,7 +139,7 @@ struct Bits<'a> {
 }
 
 impl<'a> Bits<'a> {
-    fn new(data: &'a [u8]) -> Self {
+    pub(crate) fn new(data: &'a [u8]) -> Self {
         Self {
             data,
             pos: 0,
@@ -215,6 +221,44 @@ impl<'a> Bits<'a> {
         self.skip(k);
         Ok(v)
     }
+
+    /// The rest of a partial byte is 1 bits, and no whole byte follows before the next marker.
+    fn align(&mut self) -> Result<(), Reject> {
+        let pad = self.n % 8;
+        if pad > 0 && self.take(pad)? != (1 << pad) - 1 {
+            return Err(Corrupt("dolgu"));
+        }
+        self.fill()?;
+        if self.n > 0 {
+            return Err(Corrupt("fazla-veri"));
+        }
+        Ok(())
+    }
+
+    /// Passes the restart marker RST`m`; any other marker, or none, is an error.
+    pub(crate) fn restart(&mut self, m: u8) -> Result<(), Reject> {
+        self.align()?;
+        match self.marker {
+            Some((end, c)) if c == 0xD0 + m => {
+                (self.pos, self.marker, self.acc) = (end, None, 0);
+                Ok(())
+            }
+            Some((_, 0xD0..=0xD7)) => Err(Corrupt("rst-sirasi")),
+            Some(_) => Err(Corrupt("rst-yok")),
+            None => Err(Corrupt("eoi-yok")),
+        }
+    }
+
+    /// Ends the scan; the position of the marker that follows it.
+    pub(crate) fn end_of_scan(&mut self) -> Result<usize, Reject> {
+        self.align()?;
+        match self.marker {
+            None => Err(Corrupt("eoi-yok")),
+            Some((_, 0xD0..=0xD7)) => Err(Corrupt("beklenmeyen-rst")),
+            Some((_, 0xDC)) => Err(Unsupported("dnl")),
+            Some((end, _)) => Ok(end - 2),
+        }
+    }
 }
 
 /// F.2.2.1 EXTEND: a `size`-bit magnitude → signed value.
@@ -231,7 +275,7 @@ fn extend(v: u32, size: u32) -> i32 {
 /// F.2.2: syntax of one 8×8 block. If `STORE`, coefficients are written into `coef` in zigzag order
 /// (`coef` must be zeroed by the caller). The DC difference accumulates and is bounded in both
 /// modes.
-fn block<const STORE: bool>(
+pub(crate) fn block<const STORE: bool>(
     bits: &mut Bits<'_>,
     dc: &Huffman,
     ac: &Huffman,
@@ -279,14 +323,7 @@ fn block<const STORE: bool>(
 /// After the last block: the rest of the partial byte is 1 padding, no extra full byte, a real EOI,
 /// nothing after it.
 fn finish(bits: &mut Bits<'_>) -> Result<(), Reject> {
-    let pad = bits.n % 8;
-    if pad > 0 && bits.take(pad)? != (1 << pad) - 1 {
-        return Err(Corrupt("dolgu"));
-    }
-    bits.fill()?;
-    if bits.n > 0 {
-        return Err(Corrupt("fazla-veri"));
-    }
+    bits.align()?;
     match bits.marker {
         None => Err(Corrupt("eoi-yok")),
         Some((end, 0xD9)) if end == bits.data.len() => Ok(()),
@@ -306,7 +343,7 @@ struct Frame {
     tq: u8,
 }
 
-fn be16(b: &[u8]) -> u16 {
+pub(crate) fn be16(b: &[u8]) -> u16 {
     u16::from_be_bytes([b[0], b[1]])
 }
 
@@ -344,10 +381,10 @@ fn sof0(b: &[u8]) -> Result<Frame, Reject> {
 }
 
 /// Defined quantization table: (Pq, values in zigzag order).
-type Quant = Option<(u8, [u16; 64])>;
+pub(crate) type Quant = Option<(u8, [u16; 64])>;
 
 /// B.2.4.1.
-fn dqt(mut b: &[u8], q: &mut [Quant; 4]) -> Result<(), Reject> {
+pub(crate) fn dqt(mut b: &[u8], q: &mut [Quant; 4]) -> Result<(), Reject> {
     if b.is_empty() {
         return Err(Corrupt("dqt"));
     }
@@ -377,10 +414,10 @@ fn dqt(mut b: &[u8], q: &mut [Quant; 4]) -> Result<(), Reject> {
     Ok(())
 }
 
-type Tables = [[Option<Box<Huffman>>; 4]; 2];
+pub(crate) type Tables = [[Option<Box<Huffman>>; 4]; 2];
 
 /// B.2.4.2 and F.1.2: for 8-bit baseline the DC category is ≤ 11, AC size 1–10 or EOB/ZRL.
-fn dht(mut b: &[u8], t: &mut Tables) -> Result<(), Reject> {
+pub(crate) fn dht(mut b: &[u8], t: &mut Tables) -> Result<(), Reject> {
     if b.is_empty() {
         return Err(Corrupt("dht"));
     }
@@ -438,6 +475,42 @@ impl Parsed<'_> {
     }
 }
 
+/// The next marker at `pos` with the body of its segment; `pos` moves behind it. EOI has no body.
+pub(crate) fn segment<'a>(data: &'a [u8], pos: &mut usize) -> Result<(u8, &'a [u8]), Reject> {
+    if data.get(*pos) != Some(&0xFF) {
+        return Err(Corrupt(if *pos >= data.len() {
+            "baslik-kesik"
+        } else {
+            "marker-bekleniyor"
+        }));
+    }
+    while data.get(*pos + 1) == Some(&0xFF) {
+        *pos += 1;
+    }
+    let Some(&code) = data.get(*pos + 1) else {
+        return Err(Corrupt("baslik-kesik"));
+    };
+    *pos += 2;
+    match code {
+        0xD8 => return Err(Corrupt("ikinci-soi")),
+        0xD9 => return Ok((code, &[])),
+        0x00 | 0x01 | 0xD0..=0xD7 => return Err(Corrupt("beklenmeyen-marker")),
+        _ => {}
+    }
+    let Some(len) = data.get(*pos..*pos + 2).map(be16) else {
+        return Err(Corrupt("baslik-kesik"));
+    };
+    if len < 2 {
+        return Err(Corrupt("segment-boyu"));
+    }
+    let end = *pos + usize::from(len);
+    let Some(body) = data.get(*pos + 2..end) else {
+        return Err(Corrupt("baslik-kesik"));
+    };
+    *pos = end;
+    Ok((code, body))
+}
+
 /// Verifies the headers including SOS. `cancel` is asked in every segment. Allocation: tables (at
 /// most 8 live Huffman tables); input is not copied.
 pub(crate) fn parse<'a>(data: &'a [u8], cancel: &dyn Fn() -> bool) -> Result<Parsed<'a>, Reject> {
@@ -455,37 +528,10 @@ pub(crate) fn parse<'a>(data: &'a [u8], cancel: &dyn Fn() -> bool) -> Result<Par
         if cancel() {
             return Err(Reject::Cancelled);
         }
-        if data.get(pos) != Some(&0xFF) {
-            return Err(Corrupt(if pos >= data.len() {
-                "baslik-kesik"
-            } else {
-                "marker-bekleniyor"
-            }));
+        let (code, body) = segment(data, &mut pos)?;
+        if code == 0xD9 {
+            return Err(Corrupt("tarama-yok"));
         }
-        while data.get(pos + 1) == Some(&0xFF) {
-            pos += 1;
-        }
-        let Some(&code) = data.get(pos + 1) else {
-            return Err(Corrupt("baslik-kesik"));
-        };
-        pos += 2;
-        match code {
-            0xD8 => return Err(Corrupt("ikinci-soi")),
-            0xD9 => return Err(Corrupt("tarama-yok")),
-            0x00 | 0x01 | 0xD0..=0xD7 => return Err(Corrupt("beklenmeyen-marker")),
-            _ => {}
-        }
-        let Some(len) = data.get(pos..pos + 2).map(be16) else {
-            return Err(Corrupt("baslik-kesik"));
-        };
-        let end = pos + usize::from(len);
-        if len < 2 {
-            return Err(Corrupt("segment-boyu"));
-        }
-        let Some(body) = data.get(pos + 2..end) else {
-            return Err(Corrupt("baslik-kesik"));
-        };
-        pos = end;
         let sof = matches!(code, 0xC0..=0xCF if code != 0xC4 && code != 0xC8 && code != 0xCC);
         if sof && frame.is_some() {
             return Err(Corrupt("ikinci-sof"));
@@ -539,7 +585,7 @@ fn scan_header<'a>(
     if (sos[3], sos[4], sos[5]) != (0, 63, 0) {
         return Err(Corrupt("sos-spektral"));
     }
-    let usable = |t: Option<Box<Huffman>>| t.filter(|h| h.count > 0);
+    let usable = |t: Option<Box<Huffman>>| t.filter(|h| h.usable());
     let (Some(dc), Some(ac)) = (usable(tables[0][td].take()), usable(tables[1][ta].take())) else {
         return Err(Corrupt("tablo-yok"));
     };

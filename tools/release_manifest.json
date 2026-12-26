@@ -31,7 +31,7 @@
              "tools/icon_provenance.py",
              "tools/test_license_audit.py", "tools/test_license_review.py", "tools/test_release.py",
              "tools/license_approvals.json", "tools/license_policy.json", "tools/license_notice_review.json",
-             "tools/license_extra_notices.json", "tools/10a/*", "tools/pydicom_dump.py"]}
+             "tools/license_extra_notices.json", "tools/10a/*", "tools/14a/*", "tools/pydicom_dump.py"]}
  ],
  "exclude": [
   {"why": "compiled Python", "paths": ["*/__pycache__/*", "*.pyc"]},

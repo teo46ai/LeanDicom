@@ -1,4 +1,5 @@
-//! RLE Lossless (1.2.840.10008.1.2.5): single-frame, single-sample, 8/16-bit decoding. Source:
+//! RLE Lossless (1.2.840.10008.1.2.5): 8/16-bit gray (single frame) and 8-bit three-component
+//! (single and multi-frame, `decode_color`) decoding. Source:
 //! PS3.5 2026e 8.2, A.4, A.4.2 and Annex G.
 //!
 //! Compressed data is not collected in memory: segments are read in order, with one buffer of at
@@ -176,7 +177,7 @@ fn unpack<R: Read>(
 }
 
 /// Validates the RLE header; gives the segment lengths.
-fn segment_lengths(header: &[u8; 64], fragment: u64, expected: u32) -> Result<[u64; 2]> {
+fn segment_lengths(header: &[u8; 64], fragment: u64, expected: u32) -> Result<[u64; 3]> {
     let (words, _) = header.as_chunks::<4>();
     let word = |i: usize| u64::from(u32::from_le_bytes(words[i]));
     let count = word(0);
@@ -187,7 +188,7 @@ fn segment_lengths(header: &[u8; 64], fragment: u64, expected: u32) -> Result<[u
     if (count + 1..16).any(|i| word(i) != 0) {
         return Err(bad(RleDefect::Header));
     }
-    let mut lengths = [0u64; 2];
+    let mut lengths = [0u64; 3];
     for (i, slot) in lengths.iter_mut().take(count).enumerate() {
         let start = word(i + 1);
         let end = if i + 1 < count { word(i + 2) } else { fragment };
@@ -281,6 +282,74 @@ fn decode_fragment<R: Read>(
             PixelBuffer::U16(out)
         }
     };
+    if cancelled() {
+        return Err(DicomError::Cancelled);
+    }
+    Ok(out)
+}
+
+/// The reasons of the frame index in the terms of this codec.
+pub(crate) fn index_defect(reason: &'static str) -> DicomError {
+    bad(match reason {
+        "kesik" => RleDefect::Truncated,
+        "item-yapisi" => RleDefect::ItemStructure,
+        "eleman-basligi" => RleDefect::ElementHeader,
+        "parca-uzunlugu" => RleDefect::FragmentLength,
+        "parca-sayisi" | "parca-yok" => RleDefect::FragmentCount,
+        "uzatilmis-ofset-celiskisi" => RleDefect::OffsetTableConflict,
+        _ => RleDefect::OffsetTable,
+    })
+}
+
+/// Decodes one color frame: `length` bytes at `at` hold three segments, all of the first component,
+/// then the second, then the third (G.2). The result is interleaved and not converted.
+pub(crate) fn decode_color<R: Read + Seek>(
+    source: &mut R,
+    (at, length): (u64, u64),
+    columns: usize,
+    pixels: usize,
+    cancelled: &dyn Fn() -> bool,
+) -> Result<Vec<u8>> {
+    let n = pixels
+        .checked_mul(3)
+        .ok_or(DicomError::ArithmeticOverflow)?;
+    ReadLimits::check(
+        LimitKind::CompressedPixelBytes,
+        length,
+        fragment_budget(n as u64),
+    )?;
+    if length < HEADER {
+        return Err(bad(RleDefect::Header));
+    }
+    source.seek(SeekFrom::Start(at))?;
+    let mut header = [0u8; 64];
+    source.read_exact(&mut header)?;
+    let lengths = segment_lengths(&header, length, 3)?;
+    let mut out: Vec<u8> = zeroed(n)?;
+    let mut buf = zeroed::<u8>((length - HEADER).min(CHUNK as u64) as usize)?;
+    for (index, &unread) in lengths.iter().enumerate() {
+        let mut segment = Segment {
+            source: &mut *source,
+            buf: &mut buf,
+            at: 0,
+            end: 0,
+            unread,
+        };
+        unpack(
+            &mut segment,
+            unread,
+            pixels,
+            columns,
+            cancelled,
+            |at, run| {
+                let to = out[at * 3..].as_chunks_mut::<3>().0.iter_mut();
+                match run {
+                    Run::Literal(s) => to.zip(s).for_each(|(p, &v)| p[index] = v),
+                    Run::Repeat(v, n) => to.take(n).for_each(|p| p[index] = v),
+                }
+            },
+        )?;
+    }
     if cancelled() {
         return Err(DicomError::Cancelled);
     }

@@ -266,6 +266,8 @@ pub(crate) struct Inner {
     /// eviction; NEVER while waiting on the manager or during I/O. Lock order: `reclaim_gate` →
     /// `core` (→ short counter calls into the manager, no waiting).
     reclaim_gate: Mutex<()>,
+    /// Frame tables of encapsulated clips.
+    pub indexes: crate::clip_index::ClipIndexes,
 }
 
 type Deliveries = Vec<(Arc<TicketSlot>, RawOutcome)>;
@@ -311,6 +313,8 @@ impl Inner {
             else {
                 return;
             };
+            // Cheap to rebuild and only a few KB: they never stand in the way of a frame.
+            self.indexes.clear();
             let mut evicted = Vec::new();
             let (freed, reclaimable) = {
                 let mut c = self.lock();
@@ -1032,6 +1036,7 @@ impl Inner {
     }
 
     pub(crate) fn invalidate_source(&self, path: &Path) {
+        self.indexes.forget(path);
         let mut evicted = Vec::new();
         let mut d = Vec::new();
         {
@@ -1129,6 +1134,7 @@ impl Inner {
     /// that they do not refill the emptied cache by themselves); queued requested jobs continue and
     /// enter the cache normally in the new epoch.
     pub(crate) fn clear_cache(&self) {
+        self.indexes.clear();
         let mut evicted = Vec::new();
         let mut d = Vec::new();
         {
@@ -1559,6 +1565,7 @@ impl Engine {
             viewports: Mutex::new(HashMap::new()),
             start: Instant::now(),
             last_sync_ns: AtomicU64::new(0),
+            indexes: Default::default(),
         });
         let mut handles = Vec::new();
         for i in 0..workers_n {
@@ -1694,6 +1701,7 @@ impl Engine {
             );
         }
         drop(evicted);
+        self.inner.indexes.clear();
         self.inner
             .manager
             .remove_reclaim_owner(self.inner.reclaim_owner);

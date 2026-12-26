@@ -94,6 +94,8 @@ const HELP: &str =
 --cine-bench r.json     cine measurement (512²×120 clip; 12 and 30 fps targets)
 --color-smoke r.json [--color-shots FOLDER]   color images (card at 1:1, gray/color 2×2, W/L isolation, color cine)
 --color-bench r.json    color cine measurement (512² RGB × 60 frames; 30 fps target)
+--codec-smoke r.json    compressed color: RLE and JPEG Baseline against the Native twin, on the presented screen (`jpeg-color` build)
+--codec-bench r.json    512² and 1024×768 color clips of 120 frames, Native, RLE and JPEG: first frame, jumps, playback, memory
 --measure-smoke r.json  measurement, ROI, marker and ownership checks
 --measure-bench r.json  ROI calculation time and memory measurement (512/2048/4096)
 --measure-show name   synthetic measurement scene (length, angle, cobb, roi, shared, 3x3, dense, ellipse, polygon, ink)
@@ -113,7 +115,7 @@ const HELP: &str =
 --cinematic-study new_folder [chest|skeleton|muscle|torso] [side] [samples] [Look|raw]  comparison frames
 --bench-same          --grid-bench: the other panes show the same slice
 --make-fixture name new_folder        writes a synthetic fixture (never into an existing folder)
-           names: matrix, conflict, mpr, p57, p50, mf, color, audit, geometry, spacing, irregular-mpr, long100, long1000, short100, short1000
+           names: matrix, conflict, mpr, p57, p50, mf, color, codec, audit, geometry, spacing, irregular-mpr, long100, long1000, short100, short1000
 --compat-audit INPUT NEW_OUTPUT [--mode inventory|sample|full] [--recursive]   local compatibility scan
         (opens no window; --compat-audit on its own prints the detailed usage)
 --scan-report folder new_report.txt  cards and slice decode digests without a window (new file only; writes no paths or UIDs)
@@ -201,6 +203,8 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
         cine_bench: false,
         color: false,
         color_bench: false,
+        codec: false,
+        codec_bench: false,
         gpu_budget_mib: None,
         bench_same: false,
         fixture: "matrix".into(),
@@ -508,6 +512,14 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
             "--color-bench" => {
                 o.color = true;
                 o.color_bench = true;
+                o.grid_smoke = Some(value()?.into());
+            }
+            "--codec-smoke" | "--codec-bench" => {
+                if !cfg!(feature = "jpeg-color") {
+                    return Err(format!("{flag}: built without the `jpeg-color` feature"));
+                }
+                o.codec = true;
+                o.codec_bench = flag == "--codec-bench";
                 o.grid_smoke = Some(value()?.into());
             }
             "--cine-bench" => {

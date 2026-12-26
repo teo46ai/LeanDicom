@@ -11,6 +11,8 @@ jpeg-lossless = ["dep:lean-jpeg-ll"]
 # Experimental, OFF by default: narrow JPEG Baseline (.50) decoding. Independent of `jpeg-lossless`;
 # neither turns the other on. When off, `lean-jpeg-baseline` is not built.
 jpeg-baseline = ["dep:lean-jpeg-baseline"]
+# Three-component `.50` (US, SC). Independent of `jpeg-baseline`: gray `.50` stays off without it.
+jpeg-color = ["dep:lean-jpeg-baseline"]
 
 [dependencies]
 lean-jpeg-ll = { path = "../lean-jpeg-ll", optional = true }

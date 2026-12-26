@@ -22,13 +22,19 @@ a promise that an item will be changed.
 See [DICOM_SUPPORT.md](DICOM_SUPPORT.md) for what opens and
 [DICOM_SUPPORT_MATRIX.md](DICOM_SUPPORT_MATRIX.md) for the tests.
 
-- Compressed images are read only as RLE Lossless and, in builds with the optional features, as
-  JPEG Lossless (Process 14, SV1) and a narrow JPEG Baseline profile. JPEG 2000, JPEG-LS, JPEG
-  Extended, MPEG and other transfer syntaxes are not decoded.
+- Compressed images are read only as RLE Lossless, as color JPEG Baseline and, in builds with the
+  optional features, as monochrome JPEG Lossless (Process 14, SV1) and a narrow monochrome JPEG
+  Baseline profile. JPEG 2000, JPEG-LS, JPEG Extended, progressive JPEG, MPEG and other transfer
+  syntaxes are not decoded.
+- Compressed monochrome clips are not read.
 - Enhanced multi-frame objects (functional groups), Explicit VR Big Endian and Deflated files are
   not read.
-- Color: 8-bit RGB and YBR_FULL only. Palette color, 16-bit color and compressed color are not
-  shown.
+- Color: 8-bit RGB and YBR_FULL only. Palette color, 16-bit color, ICC profiles and color JPEG
+  Lossless are not shown.
+- Color JPEG: subsampled chroma is repeated over the pixels it covers, without a smoothing filter.
+  Programs that filter show softer color edges; the brightness is the same. A JPEG that is marked
+  RGB in the file but does not confirm it in its own stream is refused, because either reading would
+  be a guess.
 - Classic multi-frame clips are shown as time series without geometry: no millimeters, no MPR.
 - Not interpreted: Modality LUT and VOI LUT sequences, overlays, presentation states, structured
   reports, segmentations, RT objects, waveforms, encapsulated documents.

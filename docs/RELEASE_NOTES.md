@@ -31,8 +31,8 @@ installation, no network connection.
 ### DICOM support
 
 Uncompressed Explicit and Implicit VR Little Endian and RLE Lossless; monochrome 8 to 16 bit;
-native 8-bit color (RGB, YBR_FULL, YBR_FULL_422); classic multi-frame clips. JPEG Lossless and a
-narrow JPEG Baseline profile are optional build features, experimental and off by default. The
+8-bit color (RGB, YBR_FULL, YBR_FULL_422), also as RLE Lossless and JPEG Baseline; classic
+multi-frame clips. Monochrome JPEG Lossless and a narrow monochrome JPEG Baseline profile are optional build features, experimental and off by default. The
 table is in [DICOM_SUPPORT_MATRIX.md](DICOM_SUPPORT_MATRIX.md).
 
 ### Please know before you use it

@@ -65,9 +65,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # `jpeg-color` is a default feature: every job has it. The last entry is the build without it.
         features: ["lean-viewer/jpeg-lossless", "lean-viewer/jpeg-baseline", "lean-viewer/jpeg-lossless,lean-viewer/jpeg-baseline"]
+        include:
+          - features: "lean-viewer/projection"
+            defaults: "--no-default-features"
     env:
       FEATURES: ${{ matrix.features }}
+      DEFAULTS: ${{ matrix.defaults }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,6 +80,8 @@ jobs:
       - name: Install the Rust version of the project
         run: rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal --component clippy
       - name: Clippy
-        run: cargo clippy --workspace --all-targets --locked --features $env:FEATURES -- -D warnings
+        shell: bash
+        run: cargo clippy --workspace --all-targets --locked $DEFAULTS --features "$FEATURES" -- -D warnings
       - name: Tests without a graphics adapter
-        run: cargo test --workspace --locked --no-fail-fast --features $env:FEATURES
+        shell: bash
+        run: cargo test --workspace --locked --no-fail-fast $DEFAULTS --features "$FEATURES"

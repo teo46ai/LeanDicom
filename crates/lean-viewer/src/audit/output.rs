@@ -249,6 +249,7 @@ pub fn json(run: &Run, a: &Audit, d: &DecodeTally, vt: &VerifyTally) -> String {
     j.open("build");
     j.flag("jpeg_lossless", classify::JPEG_LOSSLESS);
     j.flag("jpeg_baseline", classify::JPEG_BASELINE);
+    j.flag("jpeg_color", classify::JPEG_COLOR);
     j.code("version", concat!("V", env!("CARGO_PKG_VERSION")));
     j.close();
     j.open("run");
@@ -561,9 +562,10 @@ pub fn report(run: &Run, a: &Audit, d: &DecodeTally, vt: &VerifyTally) -> String
     );
     let _ = writeln!(
         w,
-        "Build: jpeg-lossless {}, jpeg-baseline {}",
+        "Build: jpeg-lossless {}, jpeg-baseline {}, jpeg-color {}",
         if classify::JPEG_LOSSLESS { "on" } else { "off" },
-        if classify::JPEG_BASELINE { "on" } else { "off" }
+        if classify::JPEG_BASELINE { "on" } else { "off" },
+        if classify::JPEG_COLOR { "on" } else { "off" }
     );
     if !run.partial.is_empty() {
         let _ = writeln!(
@@ -1150,9 +1152,10 @@ pub fn share(run: &Run, a: &Audit, d: &DecodeTally, vt: &VerifyTally) -> String 
     );
     let _ = writeln!(
         w,
-        "Build: jpeg-lossless {}, jpeg-baseline {}",
+        "Build: jpeg-lossless {}, jpeg-baseline {}, jpeg-color {}",
         u8::from(classify::JPEG_LOSSLESS),
-        u8::from(classify::JPEG_BASELINE)
+        u8::from(classify::JPEG_BASELINE),
+        u8::from(classify::JPEG_COLOR)
     );
     let instances = a.inventory.instances;
     let (files, objects) = share_totals(

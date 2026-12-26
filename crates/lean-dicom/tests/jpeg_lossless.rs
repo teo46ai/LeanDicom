@@ -289,6 +289,7 @@ fn stream_size_is_bounded_before_any_allocation() {
     let control = DecodeControl {
         cancelled: &|| false,
         scratch: &scratch,
+        index: None,
     };
     let e = run(&bytes, &control).unwrap_err();
     assert!(matches!(
@@ -327,6 +328,7 @@ fn scratch_is_requested_once_with_the_exact_total_and_its_refusal_ends_decoding(
     let control = DecodeControl {
         cancelled: &|| false,
         scratch: &scratch,
+        index: None,
     };
     let (frame, _) = run(&bytes, &control).unwrap();
     assert_eq!(frame.pixels, expected(&codes, 16, 12, false));
@@ -351,6 +353,7 @@ fn scratch_is_requested_once_with_the_exact_total_and_its_refusal_ends_decoding(
     let control = DecodeControl {
         cancelled: &|| false,
         scratch: &refuse,
+        index: None,
     };
     assert!(matches!(
         run(&bytes, &control),
@@ -684,6 +687,7 @@ fn header_walk_over_thousands_of_fragments_is_cancellable_before_any_allocation(
     let c = DecodeControl {
         cancelled: &cancelled,
         scratch: &scratch,
+        index: None,
     };
     assert_eq!(run(&bytes, &c).unwrap_err(), DicomError::Cancelled);
     assert!(!asked.get());
@@ -871,6 +875,7 @@ fn process14_cancel_at_every_check_and_scratch_refusal_deliver_no_pixels() {
     let control = DecodeControl {
         cancelled: &|| false,
         scratch: &refuse,
+        index: None,
     };
     assert!(matches!(
         run(&bytes, &control),

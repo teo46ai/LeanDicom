@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 
 pub mod cache;
+mod clip_index;
 pub mod engine;
 pub mod error;
 pub mod frame;

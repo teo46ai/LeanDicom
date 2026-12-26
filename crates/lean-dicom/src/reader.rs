@@ -12,7 +12,9 @@ use std::path::Path;
 use std::rc::Rc;
 
 use crate::backend::{Backend, DicomRs};
+use crate::color::{Carrier, ColorSource};
 use crate::error::{DicomError, InvalidReason, LimitKind, PixelFormatIssue, Result, RleDefect};
+use crate::frames;
 use crate::limits::ReadLimits;
 use crate::metadata::{DicomMetadata, FileInfo, build};
 use crate::pixel::{DecodedFrame, PixelBuffer, PixelFormat, stored_value};
@@ -97,6 +99,8 @@ impl<T> ScratchGuard for T {}
 pub struct DecodeControl<'a> {
     pub cancelled: &'a dyn Fn() -> bool,
     pub scratch: &'a dyn Fn(u64) -> Result<Box<dyn ScratchGuard + 'a>>,
+    /// Where the frame index of an encapsulated object is kept between two calls (optional).
+    pub index: Option<&'a dyn crate::frames::FrameIndexStore>,
 }
 
 impl<'a> DecodeControl<'a> {
@@ -105,6 +109,7 @@ impl<'a> DecodeControl<'a> {
         Self {
             cancelled,
             scratch: &|_| Ok(Box::new(())),
+            index: None,
         }
     }
 }
@@ -246,8 +251,8 @@ impl<B: Backend> DicomReader<B> {
 
     /// Decoding by frame index (0-based). In a single-frame object only `frame == 0` is valid, and
     /// all existing codec paths are used unchanged. A multi-frame object is accepted only in the
-    /// classic Native profile (`DicomMetadata::multiframe_support`); only the bytes of the target
-    /// frame are read.
+    /// classic Native profile (`DicomMetadata::multiframe_support`) or in the color profile
+    /// (`color_support`); only the bytes of the target frame are read.
     pub fn decode_frame_at_controlled<R: Read + Seek>(
         &self,
         mut source: R,
@@ -347,6 +352,10 @@ impl<B: Backend> DicomReader<B> {
         if len != meta.file.file_size {
             return Err(DicomError::InvalidDicom(InvalidReason::FileChanged));
         }
+        // A color photometric interpretation has its own narrow profile and its own codec choice.
+        if meta.color_route() && meta.image.is_some_and(|d| d.number_of_frames == 1) {
+            return self.decode_color(source, len, meta, 0, control);
+        }
         let ts = meta.file.transfer_syntax;
         let codec = ts
             .pixel_codec()
@@ -373,11 +382,6 @@ impl<B: Backend> DicomReader<B> {
             return issue(PixelFormatIssue::DoubleFloatPixelData);
         }
         debug_assert_eq!(px.tag, PIXEL_DATA);
-        // Color photometric, separate, in the narrow profile; compressed color (including gray
-        // JPEG/RLE) is rejected here.
-        if meta.color_route() {
-            return self.decode_color(source, len, meta, 0, control);
-        }
         if codec == PixelCodec::Rle {
             if px.length.is_some() {
                 return Err(DicomError::InvalidRle(RleDefect::NotEncapsulated));
@@ -513,9 +517,9 @@ impl<B: Backend> DicomReader<B> {
 }
 
 impl<B: Backend> DicomReader<B> {
-    /// Native 8-bit color frame. Only the bytes of the target frame are read; the conversion is in
-    /// ONE place only, inside `color::read_rgb`. The second value is the raw byte read from the
-    /// source.
+    /// 8-bit color frame. Only the bytes of the target frame are read (for encapsulated Pixel Data
+    /// also the Item headers, once per `FrameIndexStore`); YBR becomes RGB in ONE place only,
+    /// `color::ybr_full_to_rgb`. The second value is the number of pixel bytes read.
     fn decode_color<R: Read + Seek>(
         &self,
         mut source: R,
@@ -534,9 +538,6 @@ impl<B: Backend> DicomReader<B> {
             .ok_or(DicomError::UnsupportedPixelFormat(
                 PixelFormatIssue::NoPixelData,
             ))?;
-        let declared = px
-            .length
-            .ok_or(DicomError::UnsupportedColorProfile("sikistirilmis-renk"))?;
         let format = PixelFormat::color(desc.rows, desc.columns, layout, &self.limits)?;
         let raw = format.frame_bytes()?;
         ReadLimits::check(
@@ -548,6 +549,45 @@ impl<B: Backend> DicomReader<B> {
         if frame >= frames {
             return Err(DicomError::FrameIndexOutOfRange { frame, frames });
         }
+        let count = usize::try_from(u64::from(format.rows()) * u64::from(format.columns()))
+            .map_err(|_| DicomError::ArithmeticOverflow)?;
+        let carrier = meta.color_carrier()?;
+        if carrier == Carrier::Rle {
+            let bad = crate::rle::index_defect;
+            let index = frames::index(&mut source, &px, len, frames, false, control, bad)?;
+            let at = frames::single(&index, frame, bad)?;
+            let mut rgb = crate::rle::decode_color(
+                &mut source,
+                at,
+                usize::from(desc.columns),
+                count,
+                control.cancelled,
+            )?;
+            if layout.source == ColorSource::YbrFull {
+                crate::color::ybr_in_place(&mut rgb, control.cancelled)?;
+            }
+            let pixels = PixelBuffer::Rgb8(rgb);
+            return Ok((DecodedFrame { format, pixels }, at.1));
+        }
+        #[cfg(feature = "jpeg-color")]
+        if carrier == Carrier::Jpeg {
+            use crate::jpeg_color as jpeg;
+            let index = frames::index(&mut source, &px, len, frames, true, control, jpeg::bad)?;
+            let (rgb, read) = jpeg::decode(
+                &mut source,
+                &index,
+                frame,
+                (desc.columns, desc.rows),
+                layout,
+                &self.limits,
+                control,
+            )?;
+            let pixels = PixelBuffer::Rgb8(rgb);
+            return Ok((DecodedFrame { format, pixels }, read));
+        }
+        let declared = px
+            .length
+            .ok_or(DicomError::UnsupportedColorProfile("sikistirilmis-renk"))?;
         // Frames are contiguous, no padding between frames or planes; even-length padding only at
         // the end (PS3.5 §8).
         let total = raw
@@ -578,8 +618,6 @@ impl<B: Backend> DicomReader<B> {
             return Err(DicomError::Cancelled);
         }
         source.seek(SeekFrom::Start(start))?;
-        let count = usize::try_from(u64::from(format.rows()) * u64::from(format.columns()))
-            .map_err(|_| DicomError::ArithmeticOverflow)?;
         let rgb = crate::color::read_rgb(
             &mut (&mut source).take(raw),
             layout,

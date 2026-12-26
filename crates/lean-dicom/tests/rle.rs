@@ -342,12 +342,14 @@ fn valid_but_out_of_scope_formats_stay_unsupported() {
         DicomError::UnsupportedMultiframe { frames: 2 }
     );
     let mut s = synth(1, 2, 8, 8, 0);
-    s.us(0x0028, 0x0002, 3).cs(0x0028, 0x0004, "RGB");
+    s.us(0x0028, 0x0002, 3)
+        .us(0x0028, 0x0006, 0)
+        .cs(0x0028, 0x0004, "RGB");
     let bytes = file_with(&s, &value(&[], &[&f]));
-    // Color RLE is out of scope (previously only `UnsupportedPixelFormat(_)`).
+    // Color RLE is in scope for ultrasound and secondary capture, not for CT.
     assert_eq!(
         pixels(&bytes),
-        Err(DicomError::UnsupportedColorProfile("sikistirilmis-renk"))
+        Err(DicomError::UnsupportedColorProfile("sop-sinifi-renk"))
     );
 }
 

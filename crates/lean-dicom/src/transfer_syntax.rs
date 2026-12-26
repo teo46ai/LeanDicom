@@ -8,8 +8,8 @@ pub enum TransferSyntax {
     ExplicitVrLittleEndian,
     DeflatedExplicitVrLittleEndian,
     ExplicitVrBigEndian,
-    /// `.50` (SOF0, 8 bit). Decoded only with the `jpeg-baseline` feature and in the narrow
-    /// profile.
+    /// `.50` (SOF0, 8 bit). Decoded only in narrow profiles: gray with the `jpeg-baseline` feature,
+    /// three components with `jpeg-color`.
     JpegBaseline,
     JpegExtended,
     /// `.57` (Process 14, predictor 1–7). Decoded only with the `jpeg-lossless` feature and in the
@@ -28,7 +28,7 @@ pub enum TransferSyntax {
 }
 
 /// Formats this version can decode pixels for. The single source of the support decision is
-/// `pixel_codec`.
+/// `pixel_codec` for gray objects and `DicomMetadata::color_support` for color objects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PixelCodec {
     /// Uncompressed little-endian, Pixel Data with defined length.
@@ -73,6 +73,11 @@ impl TransferSyntax {
             Self::JpegBaseline => Some(PixelCodec::JpegBaseline),
             _ => None,
         }
+    }
+
+    /// Lossy by definition: decoded pixels are not the values the image was made from.
+    pub fn lossy(self) -> bool {
+        matches!(self, Self::JpegBaseline | Self::JpegExtended)
     }
 
     /// Class from the UID. Trailing NUL/space is ignored.

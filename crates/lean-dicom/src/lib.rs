@@ -12,10 +12,15 @@ pub mod color;
 #[cfg(any(feature = "jpeg-lossless", feature = "jpeg-baseline"))]
 mod encapsulated;
 pub mod error;
+pub mod frames;
 pub mod geometry;
 pub mod identity;
 #[cfg(feature = "jpeg-baseline")]
 mod jpeg_baseline;
+#[cfg(feature = "jpeg-color")]
+mod jpeg_color;
+#[cfg(any(feature = "jpeg-baseline", feature = "jpeg-color"))]
+mod jpeg_common;
 #[cfg(feature = "jpeg-lossless")]
 mod jpeg_lossless;
 pub mod limits;
@@ -33,6 +38,7 @@ pub use error::{
     CalibrationIssue, DicomError, GeometryProblem, InvalidReason, LimitKind, PixelFormatIssue,
     Result, RleDefect, TagId,
 };
+pub use frames::{FrameIndex, FrameIndexStore};
 pub use geometry::{Capabilities, image_plane};
 pub use identity::{FreeText, Identity, Uid};
 pub use limits::ReadLimits;

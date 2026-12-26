@@ -298,14 +298,20 @@ fn dicom_metadata_must_agree_with_the_profile_and_the_stream() {
         // Photometric).
         DicomError::InvalidTagValue(lean_dicom::TagId(0x0028, 0x0002))
     );
-    // Gray `.50` feature does not accept color JPEG (color compression is out of scope).
+    // The gray `.50` feature does not open color JPEG; with `jpeg-color` the object is in scope and
+    // a CT
+    // object is not.
     assert_eq!(
         case(&|s| {
             s.cs(0x0028, 0x0004, "YBR_FULL_422")
                 .us(0x0028, 0x0002, 3)
                 .us(0x0028, 0x0006, 0);
         }),
-        DicomError::UnsupportedColorProfile("sikistirilmis-renk")
+        DicomError::UnsupportedColorProfile(if cfg!(feature = "jpeg-color") {
+            "sop-sinifi-renk"
+        } else {
+            "sikistirilmis-renk"
+        })
     );
     assert_eq!(
         case(&|s| {
@@ -434,6 +440,7 @@ fn compressed_buffer_is_admitted_before_allocation() {
     let control = DecodeControl {
         cancelled: &|| false,
         scratch: &refuse,
+        index: None,
     };
     let e = run(&bytes, &control).unwrap_err();
     assert!(

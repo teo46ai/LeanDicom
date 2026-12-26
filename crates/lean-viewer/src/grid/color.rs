@@ -29,7 +29,7 @@ const BENCH_SIDE: usize = 512;
 const BENCH_FRAMES: u32 = 60;
 const BENCH_RUN_MS: u64 = 3000;
 
-fn put(app: &mut App, list: &[(usize, usize, usize)]) {
+pub(super) fn put(app: &mut App, list: &[(usize, usize, usize)]) {
     for &(i, series, slice) in list {
         let p = &mut app.panes[i];
         (p.assigned, p.series, p.slice) = (true, series, slice);

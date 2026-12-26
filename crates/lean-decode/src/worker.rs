@@ -239,9 +239,16 @@ pub(crate) fn decode(
                 }
             }
         };
+        let clip = crate::clip_index::ForFile {
+            all: &inner.indexes,
+            manager: mgr,
+            path: &key.path,
+            revision: key.revision,
+        };
         let control = DecodeControl {
             cancelled: &cancelled,
             scratch: &scratch,
+            index: Some(&clip),
         };
         let decoded = reader
             .decode_frame_at_controlled(&file, flen, &meta, key.frame, &control)
@@ -301,11 +308,7 @@ pub(crate) fn decode(
             geometry: meta.geometry,
             identity,
             instance: crate::frame::next_instance(),
-            lossy: meta
-                .file
-                .transfer_syntax
-                .pixel_codec()
-                .is_some_and(|c| c.lossy()),
+            lossy: meta.file.transfer_syntax.lossy(),
             lossy_recorded: meta.lossy_history == lean_dicom::LossyHistory::Lossy,
         }))
     })();

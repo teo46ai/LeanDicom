@@ -98,22 +98,25 @@ The tests behind every row: [docs/DICOM_SUPPORT_MATRIX.md](docs/DICOM_SUPPORT_MA
 Read by the default build:
 
 - DICOM Part 10 files, Explicit and Implicit VR Little Endian, uncompressed
-- RLE Lossless (single frame, monochrome)
+- RLE Lossless: monochrome (single frame) and 8-bit color, clips included
 - Monochrome images, 8 to 16 bit, signed or unsigned, with rescale, pixel padding and window
   presets
-- Native 8-bit color: RGB, YBR_FULL and YBR_FULL_422 for Secondary Capture and Ultrasound
+- 8-bit color for Secondary Capture and Ultrasound, uncompressed or as RLE Lossless: RGB, YBR_FULL
+  and (uncompressed) YBR_FULL_422
+- Color JPEG Baseline (`.50`, lossy) for the same kinds of image, single pictures and clips; 4:4:4,
+  4:2:2, 4:4:0 and 4:2:0 sampling, restart intervals
 - Classic multi-frame clips (Secondary Capture, XA, RF, Ultrasound), shown as time series
 
-Read only when the program is built with an optional feature (both are experimental and off by
-default):
+Color JPEG is the feature `jpeg-color`, on by default. It does not open monochrome JPEG. Two further
+features are experimental and off by default:
 
 | Feature | Transfer syntax | Notes |
 |---|---|---|
 | `jpeg-lossless` | JPEG Lossless, Process 14 (`.57`) and SV1 (`.70`) | single frame, monochrome |
 | `jpeg-baseline` | JPEG Baseline (`.50`) | lossy, 8-bit monochrome; no MPR, projections or 3D |
 
-Not read: JPEG 2000, JPEG-LS, other JPEG processes, compressed color, Enhanced CT/MR
-(functional groups), Big Endian and Deflated transfer syntaxes. Such files are listed as
+Not read: JPEG 2000, JPEG-LS, MPEG, other JPEG processes, images with an ICC color profile, 16-bit
+color, Enhanced CT/MR (functional groups), Big Endian and Deflated transfer syntaxes. Such files are listed as
 unsupported; they are not shown as something else.
 
 ## System Requirements

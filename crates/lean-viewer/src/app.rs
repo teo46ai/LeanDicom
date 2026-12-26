@@ -116,6 +116,9 @@ pub struct Options {
     /// Color image checks (`--color-smoke`, `--color-bench`).
     pub color: bool,
     pub color_bench: bool,
+    /// Compressed color checks (`--codec-smoke`, `--codec-bench`).
+    pub codec: bool,
+    pub codec_bench: bool,
     /// Budget of the window's GPU pixel cache in MiB (default 192; `--gpu-budget` for testing).
     /// `None`: chosen by the adapter ([`auto_budget`]).
     pub gpu_budget_mib: Option<u64>,
@@ -976,6 +979,8 @@ impl App {
             check.cine_bench = options.cine_bench;
             check.color = options.color;
             check.color_bench = options.color_bench;
+            check.codec = options.codec;
+            check.codec_bench = options.codec_bench;
             check
         });
         let mpr_check = if options.mpr_smoke.is_some() && options.tabs_smoke {

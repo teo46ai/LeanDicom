@@ -23,9 +23,11 @@ cargo build --release --locked -p lean-viewer
 
 The program is `target\release\lean-viewer.exe`. It is a single file and needs no installation.
 
-### Optional decoders
+### Decoder features
 
-Two decoders are experimental and off by default:
+`jpeg-color` is on by default: three-component JPEG Baseline for ultrasound and secondary capture. A
+build without it: `--no-default-features --features projection`. Two more decoders are experimental
+and off by default; they add monochrome files and change nothing for color:
 
 ```
 cargo build --release --locked -p lean-viewer --features jpeg-lossless
@@ -34,10 +36,12 @@ cargo build --release --locked -p lean-viewer --features jpeg-lossless,jpeg-base
 
 | Feature | Adds |
 |---|---|
+| `jpeg-color` (default) | JPEG Baseline (`1.2.840.10008.1.2.4.50`), lossy, 8-bit color, single pictures and clips, 2D only |
 | `jpeg-lossless` | JPEG Lossless, Process 14 (`1.2.840.10008.1.2.4.57`) and SV1 (`1.2.840.10008.1.2.4.70`) |
 | `jpeg-baseline` | JPEG Baseline (`1.2.840.10008.1.2.4.50`), lossy, 8-bit monochrome, 2D only |
 
-The first lines of a `--scan-report` say which of them a build contains.
+The first lines of a `--scan-report` say which of them a build contains. When a series could be read
+by a feature that is off, its entry in the program says `needs a build with …`.
 
 ## Try it
 
