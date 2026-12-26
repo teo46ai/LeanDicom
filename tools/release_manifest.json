@@ -17,7 +17,7 @@
   {"class": "docs", "why": "how the program behaves and how its parts work",
    "paths": ["docs/ADVANCED_SERIES_ANALYSIS.md", "docs/CPU_RENDERER.md", "docs/DECODE_ENGINE.md", "docs/DEPENDENCIES.md",
              "docs/ARCHITECTURE.md", "docs/WINDOWS_RELEASE.md", "docs/BUILDING.md", "docs/PRIVACY.md", "docs/KNOWN_LIMITATIONS.md", "docs/RELEASE_NOTES.md",
-             "docs/images/*.png", "docs/DICOM_DISPLAY_PIPELINE.md", "docs/DICOM_READER.md", "docs/DICOM_SUPPORT.md", "docs/DICOM_SUPPORT_MATRIX.md", "docs/GEOMETRY.md",
+             "docs/images/*.png", "docs/DICOM_DISPLAY_PIPELINE.md", "docs/DICOM_READER.md", "docs/DICOM_SUPPORT.md", "docs/DICOM_SUPPORT_MATRIX.md", "docs/ENHANCED.md", "docs/GEOMETRY.md",
              "docs/GPU_BACKEND.md", "docs/GPU_COMPATIBILITY.md", "docs/GPU_MEMORY.md", "docs/GPU_RENDERER.md",
              "docs/INDEXING.md", "docs/MEMORY_POLICY.md", "docs/PHANTOM_TESTS.md", "docs/PIXEL_CACHE.md",
              "docs/PREFETCH_POLICY.md", "docs/PRESENTATION_MODEL.md", "docs/RESOURCE_MANAGER.md", "docs/SERIES_GROUPING.md",
@@ -31,7 +31,7 @@
              "tools/icon_provenance.py",
              "tools/test_license_audit.py", "tools/test_license_review.py", "tools/test_release.py",
              "tools/license_approvals.json", "tools/license_policy.json", "tools/license_notice_review.json",
-             "tools/license_extra_notices.json", "tools/10a/*", "tools/14a/*", "tools/14b/*", "tools/update_key.ps1", "tools/windows_release.py", "tools/windows_package_test.ps1", "tools/pydicom_dump.py"]}
+             "tools/license_extra_notices.json", "tools/10a/*", "tools/14a/*", "tools/14b/*", "tools/14c/*", "tools/update_key.ps1", "tools/windows_release.py", "tools/windows_package_test.ps1", "tools/pydicom_dump.py"]}
  ],
  "exclude": [
   {"why": "compiled Python", "paths": ["*/__pycache__/*", "*.pyc"]},

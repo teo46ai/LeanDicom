@@ -247,7 +247,7 @@ pub struct GroupInfo {
 
 /// The multi-frame clip's own SeriesNumber, SeriesDescription and ProtocolName (display and
 /// same-number card only; not identity).
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct ClipHead {
     pub series_number: Option<i64>,
     pub description: Option<FreeText>,

@@ -12,7 +12,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use lean_dicom::{
     DecodeControl, DicomError, DicomReader, InvalidReason, LimitKind, PixelBuffer, PixelCodec,
-    PixelFormat, ScratchGuard,
+    PixelFormat, ScratchGuard, TransferSyntax,
 };
 use lean_resources::{
     AdmissionError, ByteCount, ResourceClass, ResourcePriority, ResourceRequest, TrackedBuffer,
@@ -323,11 +323,12 @@ pub(crate) fn decode(
             geometry: meta.geometry.clone(),
             identity,
             instance: crate::frame::next_instance(),
-            lossy: meta
-                .file
-                .transfer_syntax
-                .pixel_codec()
-                .filter(|c| c.lossy()),
+            // A color `.50` picture is decoded without the feature that makes `.50` a codec of
+            // gray pictures; it is as lossy as they are.
+            lossy: match meta.file.transfer_syntax {
+                TransferSyntax::JpegBaseline => Some(PixelCodec::JpegBaseline),
+                ts => ts.pixel_codec().filter(|c| c.lossy()),
+            },
             lossy_recorded: meta.lossy_history == lean_dicom::LossyHistory::Lossy,
         }))
     })();

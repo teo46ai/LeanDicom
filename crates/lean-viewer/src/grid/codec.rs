@@ -461,6 +461,9 @@ impl GridCheck {
         // the memory of one does not count for the next.
         let (name, series, count, clip) = if self.stream.is_some() {
             if self.step == 0 {
+                self.codec_state.asked = Some(Instant::now());
+                self.codec_state.times.clear();
+                app.accept_log = Some(Vec::new());
                 return self.open_folder(app);
             }
             let Some(study) = app.study.as_ref() else {
@@ -483,6 +486,24 @@ impl GridCheck {
         };
         match self.step {
             1 => {
+                // 14C: from the drop of the folder to the list and to the first picture.
+                if let Some(asked) = self.codec_state.asked.filter(|_| self.stream.is_some()) {
+                    if self.codec_state.times.is_empty() {
+                        let listed = asked.elapsed().as_secs_f64() * 1000.0;
+                        self.number(format!("{name}_open_to_list_ms"), listed);
+                        self.codec_state.times.push(listed);
+                    }
+                    let first = app
+                        .accept_log
+                        .as_ref()
+                        .and_then(|l| l.first().map(|a| a.at));
+                    let Some(at) = first else {
+                        return;
+                    };
+                    let ms = at.duration_since(asked).as_secs_f64() * 1000.0;
+                    self.number(format!("{name}_open_to_picture_ms"), ms);
+                    self.codec_state.asked = None;
+                }
                 if app.thumbs_pending() {
                     return;
                 }
@@ -555,11 +576,9 @@ impl GridCheck {
                 self.number(format!("{name}_burst20_last_ms"), ms);
                 self.number(format!("{name}_burst20_other_frames_shown"), others as f64);
                 if !clip {
-                    let peak = self.play_peak as f64;
-                    self.number(format!("{name}_peak_reserved_bytes"), peak);
-                    app.close_study();
-                    self.codec_state.case += 1;
-                    return self.goto(0);
+                    self.codec_state.times.clear();
+                    self.codec_state.target = 0;
+                    return self.goto(7);
                 }
                 put(app, &[(0, series, 0)]);
                 self.wait();
@@ -615,7 +634,94 @@ impl GridCheck {
                 self.codec_state.case += 1;
                 self.goto(0);
             }
+            // 14C: phase after phase at one slice; the second half goes over the same frames again.
+            7 => {
+                let phases = phases_of(app, series);
+                if phases.len() < 2 {
+                    return self.goto(10);
+                }
+                let k = self.codec_state.target;
+                app.accept_log = Some(Vec::new());
+                self.codec_state.asked = Some(Instant::now());
+                put(app, &[(0, phases[k % phases.len()], count / 3)]);
+                self.next();
+            }
+            8 => {
+                let accepted = app.accept_log.as_ref().and_then(|l| l.last().map(|a| a.at));
+                let (Some(at), Some(asked)) = (accepted, self.codec_state.asked) else {
+                    return;
+                };
+                let ms = at.duration_since(asked).as_secs_f64() * 1000.0;
+                self.codec_state.times.push(ms);
+                self.codec_state.target += 1;
+                let phases = phases_of(app, series).len();
+                if self.codec_state.target < phases * 4 {
+                    return self.goto(7);
+                }
+                let (cold, warm) = self.codec_state.times.split_at_mut(phases);
+                let values = [
+                    ("phase_cold_p50_ms", percentile(cold, 0.5)),
+                    ("phase_cold_p95_ms", percentile(cold, 0.95)),
+                    ("phase_warm_p50_ms", percentile(warm, 0.5)),
+                    ("phase_warm_p95_ms", percentile(warm, 0.95)),
+                ];
+                for (k, v) in values {
+                    self.number(format!("{name}_{k}"), v);
+                }
+                app.act(Act::CineSpeed(FPS));
+                app.cine.stats = Default::default();
+                app.toggle_phase_cine(0);
+                self.since = Instant::now();
+                self.next();
+            }
+            9 if self.since.elapsed() < RUN => (),
+            9 => {
+                let fps = app.cine.stats.presented as f64 / RUN.as_secs_f64();
+                self.number(format!("{name}_phase_play_fps"), fps);
+                app.toggle_phase_cine(0);
+                self.next();
+            }
+            // Slices played at the same rate; frames that were not seen before come from the disk.
+            10 => {
+                put(app, &[(0, series, 0)]);
+                self.wait();
+                self.next();
+            }
+            11 => {
+                app.act(Act::CineSpeed(FPS));
+                app.cine.stats = Default::default();
+                app.key(&Key::Named(NamedKey::Space), false);
+                self.since = Instant::now();
+                self.next();
+            }
+            12 if self.since.elapsed() < RUN => {
+                self.play_peak = self.play_peak.max(app.reserved());
+            }
+            12 => {
+                let fps = app.cine.stats.presented as f64 / RUN.as_secs_f64();
+                app.key(&Key::Named(NamedKey::Space), false);
+                self.number(format!("{name}_slice_play_fps"), fps);
+                self.number(format!("{name}_peak_reserved_bytes"), self.play_peak as f64);
+                let private = lean_platform_windows::query_process().map_or(0, |p| p.private_bytes);
+                self.number(format!("{name}_private_bytes"), private as f64);
+                app.close_study();
+                self.codec_state.case += 1;
+                self.goto(0);
+            }
             _ => self.finish(app),
         }
     }
+}
+
+/// The stacks of one Enhanced object that differ in the phase, or nothing.
+fn phases_of(app: &App, series: usize) -> Vec<usize> {
+    let has = (app.choices(0).iter()).any(|c| c.dimension.kind == lean_index::AxisKind::Phase);
+    let Some(study) = app.study.as_ref().filter(|_| has) else {
+        return Vec::new();
+    };
+    let own = &study.stacks()[series].title;
+    let all = study.stacks().iter().enumerate();
+    all.filter(|(_, s)| s.title == *own)
+        .map(|(i, _)| i)
+        .collect()
 }

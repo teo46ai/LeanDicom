@@ -203,6 +203,8 @@ pub struct Pane {
     pub slice: usize,
     /// Navigation scope. `true`: only the plane or clip shown; `false`: the whole card.
     pub single: bool,
+    /// Where a change of phase, echo and so on started (`app::groups`).
+    pub anchor: Option<crate::app::groups::Anchor>,
     /// In the tiled view the cells change places; the slot in the request queue moves with the
     /// pane.
     pub slot: Option<usize>,
@@ -236,6 +238,7 @@ impl Pane {
             series: 0,
             slice: 0,
             single: false,
+            anchor: None,
             slot: None,
             look: Look::default(),
             wanted: None,

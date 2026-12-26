@@ -62,7 +62,8 @@ Presets and cutting tools.
 | **Cinematic Render** <sup>experimental</sup> | Path-traced volume rendering with soft light and shadows (picture at the top) |
 | **MIP / MinIP** | Projections with adjustable slab thickness |
 | **Multi-study comparison** | Two studies of one patient side by side in one tab |
-| **Cine playback** | Stacks and classic multi-frame clips |
+| **Enhanced CT / MR** | Phases, echoes, b-values and directions of one file as separate stacks, with selectors on the image |
+| **Cine playback** | Stacks, phases and classic multi-frame clips |
 | **Linked navigation** | Synchronized scrolling, reference lines and "same point" across the series of one study |
 | **Measurements** | Distance, angle, Cobb angle, regions with statistics, free-hand ink |
 | **2D viewing** | Pane grid, window/level presets, zoom, pan, rotation, mirroring, tiled slices |
@@ -122,6 +123,9 @@ Read by the default build:
   and 3D as uncompressed files do. `.81` and `.91` are labelled as lossy or possibly lossy and stay
   in 2D
 - Classic multi-frame clips (Secondary Capture, XA, RF, Ultrasound), shown as time series
+- Enhanced CT and Enhanced MR objects, monochrome, one or many frames, uncompressed or in the lossless
+  syntaxes above: grouped by phase, echo, b-value, direction, frame type and stack. What is and is not
+  covered: [docs/ENHANCED.md](docs/ENHANCED.md)
 
 Color JPEG (`jpeg-color`), JPEG-LS (`jpeg-ls`) and JPEG 2000 (`jpeg-2000`) are features that are on
 by default. Color JPEG does not open monochrome JPEG. Two further
@@ -129,11 +133,11 @@ features are experimental and off by default:
 
 | Feature | Transfer syntax | Notes |
 |---|---|---|
-| `jpeg-lossless` | JPEG Lossless, Process 14 (`.57`) and SV1 (`.70`) | single frame, monochrome |
+| `jpeg-lossless` | JPEG Lossless, Process 14 (`.57`) and SV1 (`.70`) | monochrome: single frames and Enhanced CT/MR |
 | `jpeg-baseline` | JPEG Baseline (`.50`) | lossy, 8-bit monochrome; no MPR, projections or 3D |
 
 Not read: HTJ2K, JPEG 2000 Part 2, MPEG, other JPEG processes, images with an ICC color profile, 16-bit
-color, Enhanced CT/MR (functional groups), Big Endian and Deflated transfer syntaxes. Such files are listed as
+color, Enhanced objects other than CT and MR, Big Endian and Deflated transfer syntaxes. Such files are listed as
 unsupported; they are not shown as something else.
 
 ## System Requirements

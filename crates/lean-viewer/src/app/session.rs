@@ -151,6 +151,7 @@ fn closed_slot() -> Arc<Stack> {
         acquired: None,
         angio: None,
         object: Default::default(),
+        group: None,
     })
 }
 

@@ -57,4 +57,4 @@ The registry key is `FrameKey`. It supports multiple subscribers; priority promo
 `shutdown`: pending requests end with `Shutdown/Cancelled`; workers are joined; the registry is emptied; the cache is dropped. Payload with no external owner is zero. The shared `ResourceManager` is **not** shut down. Several engines may share the same manager, and each engine's cache is independent. `Drop` calls shutdown.
 
 ## Limits
-Only frame 0 (multi-frame objects → `Unsupported`). Compressed transfer syntax is limited to the scope of `lean-dicom`. For freshness limits, see `PIXEL_CACHE.md`. This development prototype must not be deployed for clinical use.
+The frame number is part of the request and of the cache key (clips: `MULTIFRAME_CINE_10E.md`, Enhanced CT/MR: `ENHANCED.md`). Compressed transfer syntax is limited to the scope of `lean-dicom`. For freshness limits, see `PIXEL_CACHE.md`. This development prototype must not be deployed for clinical use.

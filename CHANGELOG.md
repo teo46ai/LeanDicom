@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.0 (not released)
+
+### Added
+
+- Enhanced CT and Enhanced MR objects, uncompressed or in RLE Lossless, JPEG-LS and JPEG 2000. One file
+  opens as one card; its phases, echoes, b-values, directions, frame types and stacks are separate
+  stacks with selectors on the image. Changing the phase keeps the physical place; when there is no
+  slice at that place, the image says so.
+- MPR, projections, 3D and the analysis windows use the group they were opened from and name it.
+- Phases with stated times can be played at one place.
+- Objects divided into several files (concatenations) are joined when all parts are there.
+- Objects with functional groups that are not supported say which class they are.
+
+### Fixed
+
+- Color JPEG Baseline pictures are labelled "Lossy JPEG" in the published build. In 0.1.0 the label
+  appeared only when the file itself recorded a lossy compression.
+
+What is covered and what is not: [docs/ENHANCED.md](docs/ENHANCED.md).
+
 ## 0.1.0 (2026-12-26)
 
 The first version with a Windows package. Everything the version holds is described in

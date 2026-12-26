@@ -5,7 +5,7 @@ Metadata support and pixel decode support are separate columns. Tests = `crates/
 
 | Format | Metadata reading | Pixel decode | Verified test | Known limitations |
 |---|---|---|---|---|
-| Part 10, Explicit VR Little Endian | Supported and tested | Supported and tested | valid.rs, stored_values.rs, cross_check.rs (pydicom) | single frame |
+| Part 10, Explicit VR Little Endian | Supported and tested | Supported and tested | valid.rs, stored_values.rs, cross_check.rs (pydicom) | — |
 | Part 10, Implicit VR Little Endian | Supported and tested | Supported and tested | implicit_vr_little_endian, pydicom | private-tag sequence inference is heuristic |
 | MONOCHROME2, 8/16 bit, unsigned/signed | Supported and tested | Supported and tested | s01–s06, all 65,536-code reference | HighBit = BitsStored-1 required |
 | MONOCHROME1 | Supported and tested | Supported and tested (raw, NOT inverted; `needs_inversion`) | s20, pydicom | inversion is in the display layer |
@@ -14,18 +14,19 @@ Metadata support and pixel decode support are separate columns. Tests = `crates/
 | Rescale slope/intercept (negative/fractional) | Supported and tested | n/a (modality calculation `Rescale::apply`) | s11, rescale_edge_cases | Modality LUT Sequence is rejected |
 | Pixel padding (value/range) | Supported and tested | n/a | s13_s14 | in the stored-value field |
 | Multiple window presets, VOI LUT Function, Presentation LUT Shape | Supported and tested | n/a | s15 | VOI LUT Sequence presence only |
-| Geometry (IPP/IOP/PixelSpacing) → `ImagePlane` | Supported and tested | n/a | s08–s10, s17, geometry_integration | non-BIPED rejected; single frame |
+| Geometry (IPP/IOP/PixelSpacing) → `ImagePlane` | Supported and tested | n/a | s08–s10, s17, geometry_integration | non-BIPED rejected |
 | MR fields (TE, TR, Echo, Temporal, Trigger, b-value) | Supported and tested | (same as CT/MR) | s19 | optional numbers become `None` if corrupt |
 | UTF-8 (ISO_IR 192) text | Supported and tested | n/a | s18 | other character sets depend on dicom-rs and are not tested |
 | Multi-frame (NumberOfFrames>1), classic narrow profile (10E: Byte/Word SC, XA, RF; Native, MONOCHROME1/2, no functional groups) | Supported and tested (synthetic) | Per-frame read `decode_frame_at_controlled`; outside the profile `UnsupportedMultiframeProfile(reason)`; single-frame API `UnsupportedMultiframe` | tests/multiframe.rs (lean-dicom, lean-decode), multiframe_float_and_rgb… | Time series: no geometry, mm or volume (`MULTIFRAME_CINE_10E.md`) |
-| Enhanced CT / Enhanced MR | Not tested (common fields are read, functional groups are not) | Detected but unsupported (`fonksiyonel-gruplar`) | tests/multiframe.rs (synthetic rejection) | — |
+| Enhanced CT / Enhanced MR, one or many frames, monochrome 8–16 bit | Supported and tested (synthetic) | Supported and tested: Native, RLE, JPEG-LS, JPEG 2000; JPEG Lossless with its feature | enhanced.rs (lean-dicom, lean-index, lean-decode, lean-series-volume), `--enhanced-smoke`, `tools/14c` | `ENHANCED.md`; no vendor file has been tried |
+| Other classes with functional groups (Legacy Converted Enhanced, Enhanced MR Color, PET, XA, SEG, Parametric Map) | Parsed metadata only | Detected but unsupported | enhanced.rs, multiframe.rs | the list names the class |
 | JPEG Baseline (`.50`; single frame, single component, 8-bit unsigned, MONOCHROME1/2, SOF0, 1×1, single sequential Huffman scan, no restart) | Parsed metadata only | **Off by default** (detected but unsupported); experimental with the `jpeg-baseline` feature, LOSSY, flagged (`JPEG_BASELINE_10D4.md`) | jpeg_baseline.rs (dicom, decode), lean-jpeg-baseline, `--jpeg50-smoke`, `tools/10d3/run.py` | 10D.4; no real vendor file has been tried; 3 known corruption classes cannot be caught; volume/MPR/MIP/3D disabled; not for clinical use |
 | JPEG Extended (`.51`) and other lossy JPEG | Parsed metadata only | Detected but unsupported | compressed_and_unsupported… | encapsulated PixelData length is `None` |
 | JPEG Lossless Process 14 (`.57`; single frame, MONOCHROME1/2, 8–16 bit, predictor 1–7, Pt=0, no restart) | Parsed metadata only | **Off by default** (detected but unsupported); experimental with the `jpeg-lossless` feature (`JPEG_LOSSLESS_57_10D.md`) | jpeg_lossless.rs (dicom, decode), process14.rs, `--jpegll-smoke`, `tools/10d/cases.py` | 10D; no real vendor file has been tried; not for clinical use |
 | JPEG Lossless SV1 (`.70`; single frame, MONOCHROME1/2, 8–16 bit, predictor 1, Pt=0, no restart) | Parsed metadata only | **Off by default**; experimental with the `jpeg-lossless` feature (`JPEG_LOSSLESS_INTEGRATION_08G3D.md`) | jpeg_lossless.rs (dicom, decode), `--jpegll-smoke` | no real vendor file has been tried; no claim is made that there is no silent corruption; not for clinical use |
 | JPEG-LS (`.80`; `.81` unsigned only, lossy, 2D only; monochrome 8–16 bit and 8-bit color, single frame and clips) | Supported and tested | Supported and tested (`jpeg-ls`, on by default) | `lean-jpeg-ls` against CharLS, `--stream-smoke`, `--stream-volume`, `tools/14b` | synthetic files only; no vendor file has been tried |
 | JPEG 2000 Part 1 (`.90`; `.91` possibly lossy, 2D only; monochrome 8–16 bit and 8-bit color, single frame and clips) | Supported and tested | Supported and tested (`jpeg-2000`, on by default) | `lean-jpeg2000` against OpenJPEG, `--stream-smoke`, `--stream-volume`, `tools/14b` | synthetic files only; no vendor file has been tried |
-| RLE Lossless (single frame, MONOCHROME1/2, 8/16 bit) | Supported and tested | Supported and tested (strict; `RLE_08G2.md`) | rle.rs (dicom, decode), 934 cases + pydicom, `--rle-smoke` | vendor file not tried; no Extended Offset Table |
+| RLE Lossless (single frame and Enhanced CT/MR, MONOCHROME1/2, 8/16 bit) | Supported and tested | Supported and tested (strict; `RLE_08G2.md`) | rle.rs (dicom, decode), 934 cases + pydicom, `--rle-smoke` | vendor file not tried; classic monochrome clips are refused |
 | Deflated Explicit VR LE | Detected but unsupported (structure cannot be walked) | Detected but unsupported | same | metadata is also rejected |
 | Explicit VR Big Endian | Detected but unsupported | Detected but unsupported | same | metadata is also rejected |
 | Unknown transfer syntax UID | Detected but unsupported | Detected but unsupported | same | — |

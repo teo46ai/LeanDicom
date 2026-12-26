@@ -2314,6 +2314,7 @@ fn series_list(app: &mut App, ui: &mut Ui, narrow: bool, acts: &mut Vec<Act>) {
                                     .map(Into::into)
                             },
                             clip: card.clip,
+                            part: card.enhanced.as_ref().map(|e| e.part.0),
                             only: app.pane().single,
                             slices: p.len,
                             active: app.active_plan_of(card) == Some(k),
@@ -2435,7 +2436,8 @@ fn series_list(app: &mut App, ui: &mut Ui, narrow: bool, acts: &mut Vec<Act>) {
                 };
                 // The real series name takes at most two rows; below it the plain series number and
                 // the slice / frame count.
-                let title = match (group, entry.number) {
+                let title = match (group && entry.enhanced.is_none(), entry.number) {
+                    _ if entry.enhanced.is_some() => stack.title.clone(),
                     (true, Some(n)) => format!("Series {n}"),
                     _ => stack.label.clone(),
                 };
@@ -2460,9 +2462,14 @@ fn series_list(app: &mut App, ui: &mut Ui, narrow: bool, acts: &mut Vec<Act>) {
                 if group && !small {
                     // Name of the active plane: secondary, a single row. The scope of the active
                     // pane is written before the name.
-                    let plan = entry.plans[active_plan].shown();
+                    let plan = (entry.enhanced.as_ref())
+                        .map_or_else(|| entry.plans[active_plan].shown(), |e| e.count.clone());
                     let plan = line(
-                        match (selected, app.pane().single, entry.clip) {
+                        match (
+                            selected && entry.enhanced.is_none(),
+                            app.pane().single,
+                            entry.clip,
+                        ) {
                             (false, ..) => plan,
                             (_, true, true) => format!("Single clip · {plan}"),
                             (_, true, false) => format!("Single plane · {plan}"),
@@ -2479,9 +2486,20 @@ fn series_list(app: &mut App, ui: &mut Ui, narrow: bool, acts: &mut Vec<Act>) {
                 }
                 let warnings = stack.warnings();
                 let unit = if stack.clip { "frame" } else { "slice" };
-                let part = if entry.clip { "clip" } else { "plane" };
-                let part_title = if entry.clip { "Clip" } else { "Plane" };
+                let (part, parts) = match (&entry.enhanced, entry.clip) {
+                    (Some(e), _) => e.part,
+                    (None, true) => ("clip", "clips"),
+                    (None, false) => ("plane", "planes"),
+                };
+                let part_title = match (&entry.enhanced, entry.clip) {
+                    (Some(_), _) => "",
+                    (None, true) => "Clip ",
+                    (None, false) => "Plane ",
+                };
+                let counted_parts = || format!("{} {parts}", entry.plans.len());
                 let count = match (group, stack.number.filter(|_| stack.named)) {
+                    // The size is in the row above; here the group on screen.
+                    _ if entry.enhanced.is_some() => entry.plans[active_plan].shown(),
                     (true, _) => counted(entry.total, unit),
                     (false, Some(n)) => {
                         format!("Series {n} · {}", counted(stack.slices.len(), unit))
@@ -2490,12 +2508,15 @@ fn series_list(app: &mut App, ui: &mut Ui, narrow: bool, acts: &mut Vec<Act>) {
                 };
                 // 12A.7: the card keeps a calm count; any warning is a mark, its text in the tip.
                 let chip_label = |selected: bool| match (selected, small) {
+                    _ if entry.enhanced.is_some() => {
+                        format!("{}/{}", active_plan + 1, entry.plans.len())
+                    }
                     (true, true) => format!("{}/{}", active_plan + 1, entry.plans.len()),
                     (true, false) => {
-                        format!("{}/{}", active_plan + 1, counted(entry.plans.len(), part))
+                        format!("{}/{}", active_plan + 1, counted_parts())
                     }
                     (false, true) => entry.plans.len().to_string(),
-                    (false, false) => counted(entry.plans.len(), part),
+                    (false, false) => counted_parts(),
                 };
                 // The plane button is at the start of the count row; the title and the plane name
                 // keep the full width.
@@ -2536,9 +2557,16 @@ fn series_list(app: &mut App, ui: &mut Ui, narrow: bool, acts: &mut Vec<Act>) {
                         .x
                         <= avail
                 };
-                let count = [count, counted(total, unit), total.to_string()]
+                let whole = if entry.enhanced.is_some() {
+                    String::new()
+                } else {
+                    counted(total, unit)
+                };
+                let count = [count, whole, total.to_string()]
                     .into_iter()
-                    .find(|c| fits(c))
+                    .filter(|c| !c.is_empty())
+                    // The name of a group is cut rather than replaced by a number.
+                    .find(|c| entry.enhanced.is_some() || fits(c))
                     .unwrap_or_default();
                 let slices = line(count, M.font_small, P.muted, avail.max(1.0));
                 let slices_width = slices.size().x;
@@ -2658,12 +2686,8 @@ fn series_list(app: &mut App, ui: &mut Ui, narrow: bool, acts: &mut Vec<Act>) {
                     if cr.clicked() {
                         acts.push(Act::Branch(i));
                     }
-                    cr.on_hover_text(match (entry.clip, open) {
-                        (false, true) => "Collapse planes",
-                        (false, false) => "Expand planes",
-                        (true, true) => "Collapse clips",
-                        (true, false) => "Expand clips",
-                    });
+                    let what = if open { "Collapse" } else { "Expand" };
+                    cr.on_hover_text(format!("{what} {parts}"));
                 }
                 if response.drag_started_by(egui::PointerButton::Primary) {
                     dragged = Some(i);
@@ -2689,18 +2713,23 @@ fn series_list(app: &mut App, ui: &mut Ui, narrow: bool, acts: &mut Vec<Act>) {
                     // Planes in acquisition order; the right-click menu goes directly to a plane.
                     tip.push(format!(
                         "{title} · {} · {}",
-                        counted(entry.plans.len(), part),
+                        counted_parts(),
                         counted(entry.total, unit)
                     ));
                     for (k, p) in entry.plans.iter().enumerate() {
                         tip.push(format!(
-                            "{part_title} {}: {} · {}",
+                            "{part_title}{}: {} · {}",
                             k + 1,
                             p.shown(),
                             counted(p.len, unit)
                         ));
                     }
-                    tip.push(if entry.clip {
+                    tip.push(if entry.enhanced.is_some() {
+                        format!(
+                            "Click: open · the selectors over the image change the {part} · \
+                             double-click or arrow: expand / collapse"
+                        )
+                    } else if entry.clip {
                         "Click: all clips one after another · double-click or arrow: expand / \
                          collapse the clips"
                             .into()
@@ -2815,6 +2844,8 @@ struct PlanRow {
     /// The orientation if the name does not say it; the acquisition time for a clip.
     detail: Option<String>,
     clip: bool,
+    /// What a row of an Enhanced object is ("phase").
+    part: Option<&'static str>,
     /// Is the scope of the active pane this plane only (on the active row).
     only: bool,
     slices: usize,
@@ -2905,8 +2936,12 @@ fn plan_row(
         if p.active { P.text } else { P.text_secondary },
     );
     let count = counted(p.slices, if p.clip { "frame" } else { "slice" });
-    let word = if p.clip { "clip" } else { "plane" };
-    let word_title = if p.clip { "Clip" } else { "Plane" };
+    let word = (p.part).unwrap_or(if p.clip { "clip" } else { "plane" });
+    let word_title = match (p.part, p.clip) {
+        (Some(_), _) => "",
+        (None, true) => "Clip ",
+        (None, false) => "Plane ",
+    };
     let mut detail = line(
         p.detail
             .as_ref()
@@ -2939,7 +2974,7 @@ fn plan_row(
     });
     let side = (p.detail.as_ref()).map_or_else(String::new, |s| format!(" · {s}"));
     response.on_hover_text(format!(
-        "{word_title} {}: {}{side} · {count}\nClick: only this {word} · double-click: collapse the \
+        "{word_title}{}: {}{side} · {count}\nClick: only this {word} · double-click: collapse the \
          branch",
         p.k + 1,
         p.name
@@ -3384,6 +3419,142 @@ fn image_area(app: &mut App, ui: &mut Ui, acts: &mut Vec<Act>) {
 }
 
 /// As in the original, only the line is visible while dragging; the size is applied on release.
+/// The dimensions of an Enhanced object at the top right of the image: one selector for each that
+/// has a choice, nothing for a classic series. Every selector is a layer of its own, so that a click
+/// or the wheel on it does not reach the image. Returns the height it takes.
+fn group_selectors(
+    app: &App,
+    ui: &Ui,
+    index: usize,
+    inner: egui::Rect,
+    acts: &mut Vec<Act>,
+) -> f32 {
+    let ctx = ui.ctx();
+    let sheet = app.sheet.is_some() && app.maximized.is_none();
+    // One place for the tiled view: all its cells show the same group.
+    let last_column = app
+        .sheet
+        .as_ref()
+        .map_or(0, |_| app.grid.1.saturating_sub(1));
+    if app.export_layers.is_some() || sheet && index != last_column {
+        return 0.0;
+    }
+    let choices = app.choices(index);
+    if choices.is_empty() || inner.width() < 120.0 || inner.height() < 90.0 {
+        return 0.0;
+    }
+    // In a small pane the captions of the steps are left out; the list has every value.
+    let compact = inner.width() < 420.0;
+    let height: f32 = 24.0;
+    let mut y = inner.top() + 4.0;
+    for c in &choices {
+        let kind = c.dimension.kind;
+        let values = &c.dimension.values;
+        let phase = kind == lean_index::AxisKind::Phase;
+        let playing = phase && app.phases_playing(index);
+        let area = egui::Area::new(egui::Id::unique(("group", app.panes[index].id, c.axis)))
+            .order(egui::Order::Middle)
+            .pivot(Align2::RIGHT_TOP)
+            .fixed_pos(Pos2::new(inner.right() - 4.0, y))
+            .constrain_to(inner)
+            .sense(Sense::hover());
+        let mut to = None;
+        let shown = area.show(ctx, |ui| {
+            egui::Frame::new()
+                .fill(P.surface.gamma_multiply(0.92))
+                .stroke(Stroke::new(1.0, P.border))
+                .corner_radius(M.radius_sm)
+                .inner_margin(egui::Margin::symmetric(3, 1))
+                .show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing.x = 2.0;
+                        ui.spacing_mut().button_padding = Vec2::new(4.0, 1.0);
+                        let noun = crate::dims::nouns(kind).0;
+                        let step = |ui: &mut Ui, text: &str, tip: String, on: bool| {
+                            ui.add_enabled(on, egui::Button::new(text).small().frame(false))
+                                .on_hover_text(tip)
+                                .clicked()
+                        };
+                        if !compact && step(ui, "‹", format!("Previous {noun}"), c.now > 0) {
+                            to = Some(c.now - 1);
+                        }
+                        let mut text = crate::dims::value_short(c.dimension, c.now);
+                        if !compact {
+                            text.push_str(&format!("  {}/{}", c.now + 1, values.len()));
+                        }
+                        let room = (inner.width() - 90.0).clamp(60.0, 260.0);
+                        let label = egui::RichText::new(text).size(M.font_small).color(P.text);
+                        let button = egui::Button::new(label).truncate().frame(false);
+                        ui.scope(|ui| {
+                            ui.set_max_width(room);
+                            egui::containers::menu::MenuButton::from_button(button).ui(ui, |ui| {
+                                egui::ScrollArea::vertical()
+                                    .max_height(320.0)
+                                    .show(ui, |ui| {
+                                        for (k, v) in values.iter().enumerate() {
+                                            let mut text = crate::dims::value_long(kind, v);
+                                            if let Some(t) =
+                                                crate::dims::after_first(c.dimension, k)
+                                            {
+                                                text.push_str(&format!("   {t}"));
+                                            }
+                                            if ui.selectable_label(k == c.now, text).clicked() {
+                                                to = Some(k);
+                                                ui.close();
+                                            }
+                                        }
+                                    });
+                            })
+                        });
+                        let more = c.now + 1 < values.len();
+                        if !compact && step(ui, "›", format!("Next {noun}"), more) {
+                            to = Some(c.now + 1);
+                        }
+                        if phase && !sheet {
+                            let name = if playing { "Stop" } else { "Play" };
+                            let play = ui.add(
+                                egui::Button::new(egui::RichText::new(name).size(M.font_small))
+                                    .small()
+                                    .selected(playing),
+                            );
+                            if play
+                                .on_hover_text(
+                                    "Plays the phases of this slice. The speed is a display speed, \
+                                     not the acquisition time. Space plays through the slices.",
+                                )
+                                .clicked()
+                            {
+                                acts.push(Act::Phases(index));
+                            }
+                        }
+                    });
+                });
+        });
+        // The wheel over a selector changes its value; over the image it changes the slice.
+        if shown.response.contains_pointer() && to.is_none() {
+            let steps = ctx.input(|i| {
+                (i.events.iter())
+                    .map(|e| match e {
+                        egui::Event::MouseWheel { delta, .. } if delta.y > 0.0 => -1,
+                        egui::Event::MouseWheel { delta, .. } if delta.y < 0.0 => 1,
+                        _ => 0i64,
+                    })
+                    .sum::<i64>()
+            });
+            let next = (c.now as i64 + steps.signum()).clamp(0, values.len() as i64 - 1) as usize;
+            to = (next != c.now).then_some(next);
+        }
+        if let Some(value) = to {
+            acts.push(Act::Group(index, c.axis, value));
+        }
+        y += height.max(shown.response.rect.height()) + 2.0;
+        if y + height > inner.bottom() - 40.0 {
+            break;
+        }
+    }
+    y - inner.top() - 4.0
+}
+
 fn divider(
     app: &mut App,
     ui: &mut Ui,
@@ -3669,6 +3840,7 @@ fn draw_pane(
         return;
     };
     let pane_id = app.panes[index].id;
+    let selectors = group_selectors(app, ui, index, inner, acts);
     // In a PNG capture the layers follow the allow list (no navigation lines, selection box or
     // hints).
     let export = app.export_layers;
@@ -3801,6 +3973,11 @@ fn draw_pane(
         if !place.single {
             plan_long.push_str(&format!(" · Total {}/{}", place.position + 1, place.total));
         }
+    } else if let Some(place) = place.as_ref().filter(|p| p.enhanced) {
+        // The values of the PRESENTED frame's group, whatever the selectors say.
+        name = stack.map_or_else(String::new, |s| s.title.clone());
+        plan_long = format!("\n{}", place.name);
+        plan_short = format!(" · {}", place.name);
     } else if let Some(place) = place {
         name = place.name.clone();
         plan_long = if place.single {
@@ -3847,7 +4024,12 @@ fn draw_pane(
     );
     let identity = export.is_none_or(|l| l.identity);
     let top_left = (inner.left_top() + Vec2::new(6.0, 4.0), Align2::LEFT_TOP);
-    let top_right = (inner.right_top() + Vec2::new(-6.0, 4.0), Align2::RIGHT_TOP);
+    // The selectors of an Enhanced object are at the top right; the text goes below them.
+    let below = if export.is_none() { selectors } else { 0.0 };
+    let top_right = (
+        inner.right_top() + Vec2::new(-6.0, 4.0 + below),
+        Align2::RIGHT_TOP,
+    );
     let bottom_left = (
         inner.left_bottom() + Vec2::new(6.0, -4.0),
         Align2::LEFT_BOTTOM,
@@ -3908,6 +4090,9 @@ fn draw_pane(
                 "identity conflict" => "identity conflict",
                 "US calibration not applied (pixels)" => "no US calibration",
                 "frame limit exceeded" => "frame limit",
+                crate::catalog::REAL_WORLD => "no real world values",
+                crate::catalog::STORED_ONLY => "stored values only",
+                w if stack.and_then(|s| s.group.as_ref()?.refused) == Some(w) => "uncertain group",
                 other => other,
             }
             .to_string(),
@@ -3916,6 +4101,10 @@ fn draw_pane(
     if right.is_none() {
         warn_long.push("no right/left marker".to_string());
         warn_short.push("no orientation".to_string());
+    }
+    if let Some(note) = app.place_note(index) {
+        warn_short.push(note.clone());
+        warn_long.push(note);
     }
     if shown.spacing_assumed {
         warn_long.push("no pixel spacing: square pixels assumed".to_string());
@@ -4442,7 +4631,14 @@ fn export_dialog(app: &mut App, ctx: &egui::Context, acts: &mut Vec<Act>) {
         app.dicom_sources(true).len(),
     );
     // The scope is the active study; series of the patient's other studies are not counted.
-    let series_count = app.active_part().map_or(0, |p| p.study().stacks.len());
+    // The groups of an Enhanced object are one series.
+    let series_count = app.active_part().map_or(0, |p| {
+        let stacks = &p.study().stacks;
+        let mut objects = std::collections::HashSet::new();
+        (stacks.iter())
+            .filter(|s| (s.group.as_ref()).is_none_or(|g| objects.insert(g.object)))
+            .count()
+    });
     // With consecutive planes on a single card, a series export is the real stack; the scope is
     // written explicitly.
     let scope = app.card_in(app.active).and_then(|c| {
@@ -4450,7 +4646,22 @@ fn export_dialog(app: &mut App, ctx: &egui::Context, acts: &mut Vec<Act>) {
         let stack = app.study.as_ref()?.stacks().get(series)?;
         let whole = c.plans.iter().all(|p| p.stack == series);
         let others = c.plans.iter().filter(|p| p.stack != series).count();
-        Some(if c.clip {
+        Some(if let Some(e) = &c.enhanced {
+            if stack.slices.iter().any(|s| s.key.frame > 0) {
+                format!(
+                    "The files hold the whole object ({}), not only \"{}\". They are copied as \
+                     they are: nothing is taken out and nothing is anonymised.",
+                    e.count,
+                    crate::dims::group_name(stack.group.as_ref()?)
+                )
+            } else {
+                format!(
+                    "Only the files of \"{}\" ({} slices).",
+                    stack.label,
+                    stack.slices.len()
+                )
+            }
+        } else if c.clip {
             format!(
                 "The real clip that is saved: \"{}\" (one file, {} frames). The other {others} \
                  clips on the card are separate files and are not part of this selection.",
@@ -4750,6 +4961,8 @@ pub fn lossy_text(shown: &crate::app::Shown, compact: bool) -> Option<&'static s
         // The file does not say which of the two it is.
         (Some(C::Jpeg2000), ..) => Some("JPEG 2000 · may be lossy"),
         (Some(_), _, true) => Some("Lossy JPEG"),
+        // Color `.50` is on by default; only the gray profile is experimental.
+        (Some(_), _, false) if shown.color.is_some() => Some("Lossy JPEG"),
         (Some(_), _, false) => Some("Lossy JPEG · Experimental"),
         (None, true, true) => Some("Lossy history"),
         (None, true, false) => Some("Lossy compression history"),
