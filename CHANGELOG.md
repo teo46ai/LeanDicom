@@ -15,6 +15,7 @@
 
 ### Fixed
 
+- RLE Lossless frames whose segments GDCM left at an odd length are read; they were refused.
 - Color JPEG Baseline pictures are labelled "Lossy JPEG" in the published build. In 0.1.0 the label
   appeared only when the file itself recorded a lossy compression.
 

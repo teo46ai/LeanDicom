@@ -3363,6 +3363,11 @@ impl MprCheck {
         });
     }
 
+    /// The steps of a `show` run are done; the window belongs to the user.
+    pub fn shown(&self) -> bool {
+        self.show && self.at >= self.steps.len()
+    }
+
     pub fn step(&mut self, app: &mut App) -> ControlFlow {
         if self.done {
             return ControlFlow::Poll;
