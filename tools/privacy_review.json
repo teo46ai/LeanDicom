@@ -3,9 +3,9 @@
  "reviewed_by": "engineering review of phases 13B and 13C (AI-assisted), 2026-12-25",
  "owner_confirmed": {
   "by": "teo46ai",
-  "date": "2026-12-25",
-  "statement": "The project owner accepted the result of this engineering review as a whole: 111 places in the source tree and 1 in the Windows program. It does not say that every place was looked at one by one, and it does not cover later findings.",
-  "sha256": "3197715eb35ff2fcf36410b3d65b29df52331239f4402ac9e86d044846655f8b"
+  "date": "2026-12-27",
+  "statement": "The project owner accepted the result of this engineering review as a whole: 111 places in the source tree and 1 in the Windows program. It does not say that every place was looked at one by one, and it does not cover later findings. On 2026-12-27 the owner was shown the seven later places in the source tree, with the values of the address-like ones, and accepted them as not sensitive.",
+  "sha256": "c026889cbc4405aa7c07a09010a65e5b538308241400ebffcb1f764d23a37fdf"
  },
  "owner_approved_pictures": {
   "by": "teo46ai",
@@ -50,9 +50,11 @@
    }
   },
   "email-other": {
-   "what": "Addresses under example.org, example.com and example.net in the tool tests.",
+   "what": "Addresses under example.org, example.com and example.net in the tool tests. A web address with a user part that the updater must refuse; bytes of a compressed approved picture that look like an address.",
    "places": {
-    "tools/test_release.py": 3
+    "tools/test_release.py": 3,
+    "crates/lean-platform-windows/src/update.rs": 1,
+    "docs/images/vessel-analysis.png": 1
    }
   },
   "institution-word": {
@@ -72,9 +74,11 @@
    }
   },
   "ipv4-like": {
-   "what": "A private-range address used as test data of the scanner.",
+   "what": "A private-range address used as test data of the scanner. Loopback addresses in the tests of the updater.",
    "places": {
-    "tools/test_release.py": 1
+    "tools/test_release.py": 1,
+    "crates/lean-platform-windows/src/update.rs": 1,
+    "tools/14b/update_e2e.py": 1
    }
   },
   "onedrive-word": {
@@ -96,7 +100,7 @@
    }
   },
   "uid-like-not-standard": {
-   "what": "Identifiers the tests make up under a documentation root, and two made-up identifiers with a vendor-like prefix in tests of copying and of long text. No identifier of a real study.",
+   "what": "Identifiers the tests make up under a documentation root, and two made-up identifiers with a vendor-like prefix in tests of copying and of long text. No identifier of a real study. The UID root of the generated sample files.",
    "places": {
     "crates/lean-decode/tests/e2e.rs": 1,
     "crates/lean-decode/tests/identity_subscribers.rs": 2,
@@ -112,7 +116,10 @@
     "crates/lean-viewer/src/fixture.rs": 1,
     "crates/lean-viewer/src/ui.rs": 1,
     "docs/release/PRIVACY_AUDIT_13B.md": 1,
-    "tools/test_release.py": 1
+    "tools/test_release.py": 1,
+    "tools/14b/samples.py": 1,
+    "tools/14c/enhanced.py": 1,
+    "crates/lean-dicom/tests/support/enhanced.rs": 1
    }
   },
   "user-profile-path-synthetic": {
@@ -127,32 +134,6 @@
    "what": "The word the folder chooser looks for in a path; not a path of this machine.",
    "places": {
     "LeanDicom.exe": 1
-   }
-  }
- },
- "after_confirmation": {
-  "tree": {
-   "email-other": {
-    "what": "A web address with a user part that the updater must refuse; bytes of a compressed approved picture that look like an address.",
-    "places": {
-     "crates/lean-platform-windows/src/update.rs": 1,
-     "docs/images/vessel-analysis.png": 1
-    }
-   },
-   "ipv4-like": {
-    "what": "Loopback addresses in the tests of the updater.",
-    "places": {
-     "crates/lean-platform-windows/src/update.rs": 1,
-     "tools/14b/update_e2e.py": 1
-    }
-   },
-   "uid-like-not-standard": {
-    "what": "The UID root of the generated sample files.",
-    "places": {
-     "tools/14b/samples.py": 1,
-     "tools/14c/enhanced.py": 1,
-     "crates/lean-dicom/tests/support/enhanced.rs": 1
-    }
    }
   }
  }

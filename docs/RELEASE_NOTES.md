@@ -1,6 +1,6 @@
 # Release Notes
 
-## 0.2.0 (not released)
+## 0.2.0 (2026-12-27)
 
 **For education, research, and software development. Not for clinical use.**
 
