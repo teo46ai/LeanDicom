@@ -227,7 +227,7 @@ The data is in [CITATION.cff](CITATION.cff), for example:
 @software{leandicom,
   author  = {{teo46ai}},
   title   = {LeanDicom},
-  version = {0.1.0},
+  version = {0.2.0},
   year    = {2026},
   url     = {https://github.com/teo46ai/LeanDicom}
 }

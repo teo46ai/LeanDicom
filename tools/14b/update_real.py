@@ -1,8 +1,8 @@
 """TEST: updates with the package that is really delivered, signed with the key of the project.
 
-    python tools/14b/update_real.py OLD.exe NEWER.exe FOLDER [--github]
+    python tools/14b/update_real.py OLD.exe NEWER.exe FOLDER [--github | OLD_VERSION]
 
-OLD and NEWER are builds with `--features update-test` (LEANDICOM_TEST_VERSION 0.0.9 and 0.2.0): they
+OLD and NEWER are builds with `--features update-test` (OLD is 0.0.9 unless its version is given): they
 trust the published key like every build and take the steps that a person would click. FOLDER holds
 the signed package. The files come from a server on 127.0.0.1; with --github the one case is the real
 way: api.github.com and the public files. The installed program is the delivered one, without any
@@ -30,7 +30,7 @@ def stop(program):
                                            env=dict(os.environ, LEAN_EXE=os.path.join(program, "Viewer.exe"))).stdout
 
 
-def main(old_exe, newer_exe, package, mode=""):
+def main(old_exe, newer_exe, package, mode="0.0.9"):
     root = tempfile.mkdtemp(prefix="lean-update-real-")
     # the version of the package, which may be older than these sources
     version = next(n for n in os.listdir(package) if n.endswith(".zip")).split("-v")[1].split("-")[0]
@@ -65,9 +65,9 @@ def main(old_exe, newer_exe, package, mode=""):
         "changed list": (Site(changed("list", listing, -1), tag), old, "missing or not valid"),
         "damaged package": (Site(changed("zip", zip_name, -1), tag), old, "does not match the signed list"),
         "cut download": (Site(package, tag, cut=True), old, "signed list (size)"),
-        "newer version stays": (Site(package, tag), newer, "0.2.0 up to date"),
-        "no internet": (gone, old, "0.0.9"),
-        "file in use, back to the old version": (Site(package, tag), old, "0.0.9 started again after a failure"),
+        "newer version stays": (Site(package, tag), newer, "up to date"),
+        "no internet": (gone, old, mode),
+        "file in use, back to the old version": (Site(package, tag), old, f"{mode} started again after a failure"),
     }
 
     def one(item):
