@@ -55,10 +55,10 @@ impl Value {
     }
     fn order(&self, other: &Self) -> Ordering {
         let rank = |v: &Self| match v {
-            Self::Missing => 0,
-            Self::Number(_) => 1,
-            Self::Text(_) => 2,
-            Self::Vector(..) => 3,
+            Self::Number(_) => 0,
+            Self::Text(_) => 1,
+            Self::Vector(..) => 2,
+            Self::Missing => 3,
         };
         match (self, other) {
             (Self::Number(a), Self::Number(b)) => a.total_cmp(b),
@@ -561,7 +561,10 @@ fn finish(
                 .enumerate()
                 .map(|(v, value)| {
                     let mine = || (0..members.len()).filter(|&i| split.of[i] == v as u32);
-                    let mut text = axis_text(*kind, value, v);
+                    // Directions are numbered among themselves.
+                    let vectors = |v: &&Value| matches!(v, Value::Vector(..));
+                    let place = split.values[..v].iter().filter(vectors).count();
+                    let mut text = axis_text(*kind, value, place);
                     let mut time_ms = None;
                     if *kind == AxisKind::Phase {
                         // A contrast phase that is the same for the whole time point names it.

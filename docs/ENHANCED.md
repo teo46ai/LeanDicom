@@ -1,0 +1,110 @@
+# Enhanced CT and MR
+
+What LeanDicom does with Enhanced CT Image Storage (`1.2.840.10008.5.1.4.1.1.2.1`) and Enhanced MR
+Image Storage (`1.2.840.10008.5.1.4.1.1.4.1`), and where it stops. Everything here was checked with
+synthetic objects only. No file of a real scanner has been tried, so nothing is claimed about any
+manufacturer. For education, research, and software development. Not for clinical use.
+
+## In short
+
+- One file with 300 slices opens as one spatial series; a single-frame Enhanced object opens too.
+- 30 slices in 4 phases are one card, "30 slices × 4 phases", and four separate stacks. The wheel
+  changes the slice; the selector at the top right of the image changes the phase and keeps the
+  physical place.
+- Phases, echoes, b-values, directions, frame types (such as ADC), stacks and unknown dimensions never
+  share a stack, so MPR, projections, 3D and the analysis windows hold only the group they were opened
+  from. The title of such a window names the group, and the window stays with it.
+
+## Reading
+
+- The Shared and Per-frame Functional Groups are read once per object into a compact table. Each frame
+  gets its own position, orientation, spacing, thickness, rescale, window, times, exposure values, echo
+  time, b-value and direction. Missing values stay missing.
+- The same macro both shared and per frame, two items where one is allowed, or two sources that
+  contradict each other are not resolved in silence. The affected value counts as broken: broken
+  geometry prevents a volume, a frame with broken calibration is not shown, because its values would
+  be a guess.
+- The number of items must equal Number of Frames. Depth, number of elements, bytes and memory are
+  bounded; damaged or cut files end in an error.
+- HU is named only when Rescale Type says `HU`. MR values are never HU. Real World Value Mapping is not
+  applied; the image says so.
+
+## Grouping
+
+- The order of slices comes from orientation and position. File order, Instance Number and Series
+  Description do not decide.
+- Dimension Index values are used as order only, never as millimeters, seconds or b-values. The values
+  shown come from the attributes themselves.
+- A dimension that LeanDicom does not know, but whose value changes, separates its frames and prevents
+  a volume.
+- Two frames of one group at one position stay visible and prevent a volume. Nothing is dropped.
+- A missing slice in one phase affects that phase only. When the chosen group has no slice at the
+  place, the nearest one is shown together with its distance; no image is taken from another phase.
+- The geometry tolerances are the same as for classic series.
+- Parts of a concatenation form one object when all parts are there and fit together. With a part
+  missing the frames can be viewed, without a volume. Overlapping parts are not merged.
+- Different objects of one series are not merged, except single-frame objects that form a stack.
+
+## Playing
+
+"Play" next to the phase selector plays the phases at one place, at the speed chosen for cine; that is
+not the acquisition time. It is offered only when the object states times for its phases. The usual
+cine (Space) plays the slices of the phase shown.
+
+## Saving
+
+- PNG holds the view on screen.
+- Export DICOM copies whole files. A file of several phases is written once, with all its phases; the
+  dialog says so. Nothing is anonymised.
+
+## Pixel data
+
+| Transfer syntax | Enhanced CT and MR, monochrome 8 to 16 bit |
+|---|---|
+| Uncompressed, Explicit and Implicit VR Little Endian | yes |
+| RLE Lossless | yes |
+| JPEG-LS `.80`, JPEG 2000 `.90` | yes |
+| JPEG-LS `.81`, JPEG 2000 `.91` | 2D only, labelled |
+| JPEG Lossless `.57`, `.70` | only with the feature `jpeg-lossless`, off by default |
+| JPEG Baseline and Extended, HTJ2K, other syntaxes | no |
+
+Frames are found through a Basic or Extended Offset Table, or without one when each frame is one
+fragment. Only the frame that is needed is read and decoded.
+
+## Not supported
+
+Legacy Converted Enhanced CT and MR, Enhanced MR Color, Enhanced PET, Enhanced XA and XRF,
+Segmentation, Parametric Map and other classes with functional groups are listed with their name and
+the reason. An object of these classes with a single plain monochrome frame is shown with its stored
+values only, with a warning, without geometry and without volume tools. Palette and other color frames, float pixels, Modality LUT and VOI LUT
+sequences are not supported either. ADC maps are shown when the file holds them; they are not computed.
+
+## Tests
+
+| What | Where |
+|---|---|
+| Values, refusals, bounds, compressed layouts | `crates/lean-dicom/tests/enhanced.rs` |
+| Grouping, order, concatenation | `crates/lean-index/tests/enhanced.rs` |
+| Frame identity, one header read | `crates/lean-decode/tests/enhanced.rs` |
+| Volume of a phase against its classic twin | `crates/lean-series-volume/tests/enhanced.rs` |
+| Cards and exported files | `crates/lean-viewer/src/catalog/enhanced_tests.rs` |
+| The window: 42 checks read from the pixels on screen | `--enhanced-smoke` |
+| Independent samples written and read with pydicom | `tools/14c/enhanced.py` |
+| Seven deliberate mistakes, each caught by a test | `tools/14c/mutate.py` |
+
+## Measurements
+
+One development computer (Windows 11, NVIDIA GeForce RTX 5070 Ti, Direct3D 12), release build, files
+in the cache of the operating system, 512 × 512 at 16 bit. Median / 95th percentile in milliseconds.
+
+| | Enhanced 300 | Classic 300 | Enhanced 1000 | 75 × 4 | 75 × 4, JPEG 2000 |
+|---|---|---|---|---|---|
+| Folder to first picture | 15 | 23 | 18 | 12 | 24 |
+| Jump to a new slice | 1.7 / 2.2 | 1.9 / 2.5 | 1.5 / 1.8 | 1.8 / 2.3 | 14 / 16 |
+| Change to a new phase | – | – | – | 1.5 / 1.9 | 15 / 16 |
+| Slices or phases at 30 per second | 29.7 | 29.3 | 29.3 | 29.3 | 29.3 |
+| Private memory of the process, MiB | 285 | 286 | 287 | 272 | 269 |
+
+The first opening of files that the system has not cached takes longer; for 1000 new classic files it
+was 0.7 seconds. Classic series and compressed clips were measured against version 0.1.0 with the same
+method; the differences were within the noise.

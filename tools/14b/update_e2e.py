@@ -1,8 +1,8 @@
 """TEST: the whole way of an update on this computer, with real windows and real file exchange.
 
-    python tools/14b/update_e2e.py OLD.exe NEW.exe
+    python tools/14b/update_e2e.py OLD.exe NEW.exe [OLD_VERSION NEW_VERSION]
 
-Both are builds with `--features update-test` (LEANDICOM_TEST_VERSION 0.1.9 and 0.1.10). Every case
+Both are builds with `--features update-test` (LEANDICOM_TEST_VERSION, by default 0.1.9 and 0.1.10). Every case
 has its own program folder, settings folder and server on 127.0.0.1, and one key made for this run.
 The program takes the steps itself that a person would click. Nothing outside the temporary folder
 is written and no address outside this computer is asked.
@@ -23,7 +23,7 @@ import release  # noqa: E402
 import windows_release  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OLD, NEW = "0.1.9", "0.1.10"
+OLD, NEW = sys.argv[3:5] if __name__ == "__main__" and len(sys.argv) > 4 else ("0.1.9", "0.1.10")
 
 
 def read(p):
@@ -165,11 +165,11 @@ def main(old_exe, new_exe):
     replay = os.path.join(root, "site-replay")
     os.mkdir(replay)
     for name in os.listdir(good):
-        shutil.copyfile(os.path.join(good, name), os.path.join(replay, name.replace(NEW, "0.1.11")))
+        shutil.copyfile(os.path.join(good, name), os.path.join(replay, name.replace(NEW, "0.9.11")))
 
     # name: (site, part of the line in the log, new files in place, options of the run)
     cases = {
-        "success": (Site(good, tag), "0.1.10 started after the update", True, {}),
+        "success": (Site(good, tag), f"{NEW} started after the update", True, {}),
         "bad signature": (Site(foreign, tag), "signature of the update is missing or not valid", False, {}),
         "no signature file": (Site(good, tag, missing=[sig]), "signature of the update is missing", False, {}),
         "damaged package": (Site(damaged, tag), "does not match the signed list", False, {}),
@@ -177,11 +177,11 @@ def main(old_exe, new_exe):
         "redirect elsewhere": (Site(good, tag, redirect="http://127.0.0.2:9/x"), "unknown place", False, {}),
         "rate limit": (Site(good, tag, limited=True), "no more requests", False, {}),
         "prerelease": (Site(good, tag, prerelease=True), "not a stable release", False, {}),
-        "older release": (Site(good, "v0.1.8"), "0.1.9 up to date", False, {}),
-        "list of another version": (Site(replay, "v0.1.11"), "signed list (version)", False, {}),
-        "new version ends at once": (Site(broken, tag), "0.1.9 started again after a failure", False, {}),
-        "new version shows nothing": (Site(good, tag), "0.1.9 started again after a failure", False, {"hang": True}),
-        "file in use": (Site(good, tag), "0.1.9 started again after a failure", False, {"hold": True}),
+        "older release": (Site(good, "v0.0.8"), f"{OLD} up to date", False, {}),
+        "list of another version": (Site(replay, "v0.9.11"), "signed list (version)", False, {}),
+        "new version ends at once": (Site(broken, tag), f"{OLD} started again after a failure", False, {}),
+        "new version shows nothing": (Site(good, tag), f"{OLD} started again after a failure", False, {"hang": True}),
+        "file in use": (Site(good, tag), f"{OLD} started again after a failure", False, {"hold": True}),
         "installing elsewhere": (Site(good, tag), "already installing", False, {"lock": True}),
         "folder not writable": (Site(good, tag), "cannot be written", False, {"deny": True}),
     }

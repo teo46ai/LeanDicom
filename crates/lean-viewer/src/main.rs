@@ -12,6 +12,7 @@ mod cine;
 mod cinematic;
 mod commands;
 mod demo;
+mod dims;
 mod endo;
 mod engine;
 mod export;
@@ -99,6 +100,7 @@ const HELP: &str =
 --codec-bench r.json    512² and 1024×768 color clips of 120 frames, Native, RLE and JPEG: first frame, jumps, playback, memory
 --stream-smoke FOLDER r.json   JPEG-LS and JPEG 2000 series of a synthetic folder against their Native twins, on the presented screen
 --stream-volume FOLDER r.json  the same for MPR, MIP, MinIP and 3D of its first series
+--enhanced-smoke FOLDER r.json  the samples of tools/14c/enhanced.py: groups, phases, places
 --stream-bench FOLDER r.json   the measurements of --codec-bench for every series of the folder
 --measure-smoke r.json  measurement, ROI, marker and ownership checks
 --measure-bench r.json  ROI calculation time and memory measurement (512/2048/4096)
@@ -210,6 +212,7 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
         codec: false,
         codec_bench: false,
         stream: None,
+        enhanced: false,
         gpu_budget_mib: None,
         bench_same: false,
         fixture: "matrix".into(),
@@ -537,6 +540,11 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
                 }
                 o.codec = true;
                 o.codec_bench = flag == "--codec-bench";
+                o.grid_smoke = Some(value()?.into());
+            }
+            "--enhanced-smoke" => {
+                o.enhanced = true;
+                o.stream = Some(value()?.into());
                 o.grid_smoke = Some(value()?.into());
             }
             "--stream-smoke" | "--stream-bench" | "--stream-volume" => {

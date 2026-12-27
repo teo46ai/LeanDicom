@@ -43,7 +43,7 @@ else.
 | Monochrome | MONOCHROME1 and MONOCHROME2, 8 or 16 bits allocated, 1 to 16 stored, signed or unsigned, high bit = bits stored − 1 | 32-bit, float and double pixel data, shifted high bit |
 | Color | 8-bit RGB, YBR_FULL, YBR_FULL_422 in the SOP classes named below; which of them in which syntax: next table | palette color, 16-bit color, ICC profiles, color JPEG Lossless, YBR_ICT, YBR_RCT, YBR_PARTIAL |
 | Values | rescale slope and intercept, pixel padding, window presets, VOI LUT function | Modality LUT and VOI LUT sequences |
-| Several frames | classic objects: uncompressed, with Frame Time or a Frame Time Vector, no mask subtraction | functional groups (Enhanced objects), Dimension Index, compressed clips |
+| Several frames | classic objects with Frame Time or a Frame Time Vector, no mask subtraction: uncompressed, JPEG-LS and JPEG 2000; color also as RLE Lossless and JPEG Baseline. Enhanced CT and MR: [ENHANCED.md](ENHANCED.md) | functional groups of other classes; monochrome RLE, JPEG Baseline and JPEG Lossless clips |
 
 ### Color, by transfer syntax
 
@@ -79,8 +79,8 @@ kind that is missing here was not looked at; that does not mean that it is refus
 | XA, RF (classic) | monochrome, uncompressed | yes | no, pixels | no |
 | Secondary Capture, single frame | monochrome or 8-bit color | – | only when the file states position and spacing | normally not |
 | Secondary Capture, several frames | grayscale byte and word; true color | yes | no, pixels | no |
-| Enhanced CT, MR, PET, XA with several frames | no (functional groups) | no | – | no |
-| Enhanced object with one frame | stored values only | – | no, pixels: the groups are not read | no |
+| Enhanced CT, Enhanced MR, one or several frames | yes, monochrome | slices; phases when the object states their times | yes, when the frame states position, orientation and spacing | yes, for each phase, echo or other group that is a regular stack |
+| Legacy Converted Enhanced CT, MR and PET, Enhanced MR Color, Enhanced PET, Enhanced XA and XRF | no, the list gives the reason | no | – | no |
 | Structured report, PDF, presentation state, segmentation, RT, waveform, DICOMDIR | no, not an image for this program | – | – | – |
 
 Things that are easy to misread:
@@ -101,7 +101,7 @@ Things that are easy to misread:
 |---|---|---|
 | Distance, angle, area in millimeters | valid spacing in the file, otherwise pixels | S |
 | Statistics | monochrome; no Modality LUT sequence | S |
-| MPR, thick slab, MIP, MinIP, Average | one stack of single-frame monochrome images with the same orientation, size, pixel spacing and frame of reference, at regular positions, none missing, none twice; not a localizer; not `.50` | S |
+| MPR, thick slab, MIP, MinIP, Average | one stack of monochrome images (single-frame objects, or one group of an Enhanced object) with the same orientation, size, pixel spacing and frame of reference, at regular positions, none missing, none twice; not a localizer; not `.50` | S |
 | Classic 3D | the same stack; skin, bone and airway presets need CT with verified HU | S |
 | Cinematic Render (experimental) | the same stack; for MR a signal appearance only | S |
 | Vessel Analysis (experimental) | the same stack; density statistics need CT with verified HU | S |

@@ -91,7 +91,7 @@ pub fn write(out: &mut Vec<u8>, (g, e): Tag, val: &Val, enc: Encoding) {
         out.extend(length.to_le_bytes());
     } else {
         out.extend(vr.as_bytes());
-        if matches!(vr, "SQ" | "OB" | "OW" | "UN" | "UT" | "OF" | "OD") {
+        if matches!(vr, "SQ" | "OB" | "OW" | "UN" | "UT" | "OF" | "OD" | "OV") {
             out.extend([0, 0]);
             out.extend(length.to_le_bytes());
         } else {

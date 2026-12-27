@@ -31,9 +31,11 @@ See [DICOM_SUPPORT.md](DICOM_SUPPORT.md) for what opens and
 - A picture that is being decoded is finished before a cancellation takes effect; for JPEG 2000 that
   is about 25 ms for 512 × 512 and 100 ms for 1024 × 1024 color on the test computer. Large JPEG 2000
   color clips therefore play below their frame rate; no frame is skipped silently.
-- Compressed monochrome clips are read as JPEG-LS and JPEG 2000 only.
-- Enhanced multi-frame objects (functional groups), Explicit VR Big Endian and Deflated files are
-  not read.
+- Compressed classic monochrome clips are read as JPEG-LS and JPEG 2000 only.
+- Enhanced CT and Enhanced MR are read within the limits of [ENHANCED.md](ENHANCED.md), checked with
+  synthetic objects only. Legacy Converted Enhanced, Enhanced MR Color, Enhanced PET, Enhanced XA and
+  other objects with functional groups are not read. Real World Value Mapping is not applied.
+- Explicit VR Big Endian and Deflated files are not read.
 - Color: 8-bit RGB and YBR_FULL only. Palette color, 16-bit color, ICC profiles and color JPEG
   Lossless are not shown.
 - Color JPEG: subsampled chroma is repeated over the pixels it covers, without a smoothing filter.

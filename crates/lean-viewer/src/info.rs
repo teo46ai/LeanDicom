@@ -310,6 +310,7 @@ pub fn text(app: &App) -> String {
         .flat_map(|s| s.series.iter())
         .flat_map(|s| s.candidates.iter().map(move |c| (s, c)))
         .flat_map(|(s, c)| c.instances.iter().map(move |i| (s, c, i)))
+        .filter(|(_, _, i)| stack.group.is_none() || i.frame == slice.key.frame)
         .find(|(_, _, i)| match sop {
             Some(uid) => i.sop_uid.as_deref() == Some(uid),
             None => catalog
@@ -475,6 +476,27 @@ fn clip_rows(app: &App, series: usize) -> Vec<String> {
         return Vec::new();
     };
     let object = &stack.object;
+    if let Some(g) = &stack.group {
+        // The values of the group in full; for a direction these are its components.
+        let mut rows = vec![
+            format!("Object type: {}", object.kind),
+            format!("Frames in object: {}", object.frames),
+            format!("Encoding: {}", object.coding),
+        ];
+        for (axis, &v) in g.axes.iter().zip(g.at.iter()) {
+            let Some(value) = axis.values.get(usize::from(v)) else {
+                continue;
+            };
+            let (one, _) = crate::dims::nouns(axis.kind);
+            rows.push(format!(
+                "Group, {one} {}/{}: {}",
+                v + 1,
+                axis.values.len(),
+                crate::dims::value_long(axis.kind, value)
+            ));
+        }
+        return rows;
+    }
     if object.frames < 2 && !object.kind.contains("X-Ray") && !object.kind.starts_with("Enhanced X")
     {
         return Vec::new();

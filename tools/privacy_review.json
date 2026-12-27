@@ -149,7 +149,9 @@
    "uid-like-not-standard": {
     "what": "The UID root of the generated sample files.",
     "places": {
-     "tools/14b/samples.py": 1
+     "tools/14b/samples.py": 1,
+     "tools/14c/enhanced.py": 1,
+     "crates/lean-dicom/tests/support/enhanced.rs": 1
     }
    }
   }

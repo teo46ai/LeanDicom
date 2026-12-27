@@ -838,8 +838,15 @@ pub(crate) fn sources_of(
 ) -> Vec<Source> {
     let mut seen = std::collections::HashSet::new();
     let mut out = Vec::new();
+    // An object of many frames is exported whole, also when its parts are several files and the
+    // chosen group lies in one of them.
+    let object = |k: usize| {
+        let s = stacks.get(k)?;
+        let many = s.slices.iter().any(|s| s.key.frame > 0);
+        s.group.as_ref().filter(|_| many).map(|g| g.object)
+    };
     for (k, stack) in stacks.iter().enumerate() {
-        if only.is_some_and(|o| o != k) {
+        if only.is_some_and(|o| o != k && (object(o).is_none() || object(o) != object(k))) {
             continue;
         }
         let mut n = 0;

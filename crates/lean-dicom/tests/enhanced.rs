@@ -3,6 +3,13 @@
 
 #[path = "support/enhanced.rs"]
 mod enh;
+#[cfg(feature = "jpeg-lossless")]
+#[path = "support/jpeg.rs"]
+mod jpeg;
+#[cfg(all(feature = "jpeg-ls", feature = "jpeg-2000"))]
+#[path = "support/streams.rs"]
+#[allow(dead_code)]
+mod streams;
 
 use std::io::Cursor;
 
@@ -315,31 +322,114 @@ fn rle(px: &[u16]) -> Vec<u8> {
     v
 }
 
+/// RLE has exactly one fragment per frame.
 #[test]
-fn rle_frames_are_found_with_and_without_an_offset_table() {
-    let mut o = Object::ct(1, (0..6).map(|k| frame(8, k, 0, f64::from(k))).collect(), 8);
-    o.transfer_syntax = "1.2.840.10008.1.2.5".into();
-    for table in [false, true] {
-        let mut items = Vec::new();
-        let mut offsets = Vec::new();
-        for f in &o.frames {
-            offsets.extend((items.len() as u32).to_le_bytes());
-            let r = rle(&f.pixels);
-            items.extend([0xFE, 0xFF, 0x00, 0xE0]);
-            items.extend((r.len() as u32).to_le_bytes());
-            items.extend(r);
+fn rle_frames_are_found_in_every_layout() {
+    let o = Object::ct(1, (0..6).map(|k| frame(8, k, 0, f64::from(k))).collect(), 8);
+    let data: Vec<_> = o.frames.iter().map(|f| rle(&f.pixels)).collect();
+    for (table, parts) in LAYOUTS.into_iter().filter(|l| l.1 == 1) {
+        let bytes = packed(o.clone(), "1.2.840.10008.1.2.5", &data, table, parts);
+        all_frames(&bytes, |k| mark(8, k as u16, 0), &format!("rle {table}"));
+    }
+}
+
+fn fragment(out: &mut Vec<u8>, data: &[u8]) {
+    out.extend([0xFE, 0xFF, 0x00, 0xE0]);
+    out.extend((data.len() as u32).to_le_bytes());
+    out.extend(data);
+}
+
+/// Compressed frames of one object with the given offset table and fragments per frame. The
+/// Extended Offset Table goes into the object itself.
+fn packed(mut o: Object, uid: &str, frames: &[Vec<u8>], table: &str, parts: usize) -> Vec<u8> {
+    let (mut items, mut offsets, mut lengths) = (Vec::new(), Vec::new(), Vec::new());
+    for f in frames {
+        offsets.push(items.len() as u64);
+        let size = f.len().div_ceil(parts).next_multiple_of(2);
+        f.chunks(size).for_each(|c| fragment(&mut items, c));
+        lengths.push(f.len() as u64);
+    }
+    let mut all = Vec::new();
+    let basic: Vec<u8> = (offsets.iter())
+        .flat_map(|v| (*v as u32).to_le_bytes())
+        .collect();
+    fragment(&mut all, if table == "basic" { &basic } else { &[] });
+    all.extend(items);
+    all.extend([0xFE, 0xFF, 0xDD, 0xE0, 0, 0, 0, 0]);
+    if table == "extended" {
+        let bytes = |v: Vec<u64>| v.into_iter().flat_map(u64::to_le_bytes).collect();
+        o = (o.set((0x7FE0, 1), Val::Bytes("OV", bytes(offsets))))
+            .set((0x7FE0, 2), Val::Bytes("OV", bytes(lengths)));
+    }
+    o.transfer_syntax = uid.into();
+    o.encapsulated = Some(all);
+    o.build()
+}
+
+/// Every frame `k` of the object, out of order, against the picture it was made from.
+fn all_frames(bytes: &[u8], want: impl Fn(usize) -> Vec<u16>, what: &str) {
+    let m = read_with(bytes, ReadLimits::default()).unwrap();
+    for k in [5usize, 0, 3, 1, 4, 2] {
+        let got = pixels(bytes, &m, k as u32);
+        assert_eq!(got.unwrap(), want(k), "{what} frame {k}");
+    }
+}
+
+const LAYOUTS: [(&str, usize); 4] = [("none", 1), ("basic", 1), ("basic", 3), ("extended", 1)];
+
+#[cfg(all(feature = "jpeg-ls", feature = "jpeg-2000"))]
+#[test]
+fn jpeg_ls_and_jpeg_2000_frames_are_found_in_every_layout() {
+    for (name, uid) in [
+        ("stack-jls", streams::JLS),
+        ("stack-j2k", streams::J2K_LOSSLESS),
+    ] {
+        let v = streams::streams(name);
+        assert_eq!(v.len(), 6);
+        let (w, h) = (v[0].width, v[0].height);
+        let frames = (0..6).map(|k| frame(8, k, 0, f64::from(k))).collect();
+        let mut o = Object::ct(1, frames, 8);
+        (o.rows, o.columns, o.signed, o.bits_stored) = (h as u16, w as u16, true, 12);
+        let data: Vec<Vec<u8>> = (v.into_iter())
+            .map(|s| {
+                let mut d = s.data;
+                d.resize(d.len().next_multiple_of(2), 0);
+                d
+            })
+            .collect();
+        let want = |k| {
+            (streams::gray(w, h, 12, true, k).into_iter())
+                .map(|v| v as i16 as u16)
+                .collect::<Vec<_>>()
+        };
+        for (table, parts) in LAYOUTS {
+            let bytes = packed(o.clone(), uid, &data, table, parts);
+            all_frames(&bytes, want, &format!("{name} {table} {parts}"));
         }
-        let mut all = vec![0xFE, 0xFF, 0x00, 0xE0];
-        let bot = if table { offsets } else { Vec::new() };
-        all.extend((bot.len() as u32).to_le_bytes());
-        all.extend(bot);
-        all.extend(items);
-        all.extend([0xFE, 0xFF, 0xDD, 0xE0, 0, 0, 0, 0]);
-        o.encapsulated = Some(all);
-        let bytes = o.build();
+        // One damaged frame: only that one is refused, and the next one is right.
+        let mut bad = data.clone();
+        let half = bad[2].len() / 2;
+        bad[2].truncate(24.min(half) / 2 * 2);
+        let bytes = packed(o.clone(), uid, &bad, "basic", 1);
         let m = read_with(&bytes, ReadLimits::default()).unwrap();
-        for k in [5u32, 0, 3] {
-            assert_eq!(pixels(&bytes, &m, k).unwrap(), mark(8, k as u16, 0));
-        }
+        assert!(pixels(&bytes, &m, 2).is_err(), "{name}");
+        assert_eq!(pixels(&bytes, &m, 3).unwrap(), want(3), "{name}");
+    }
+}
+
+#[cfg(feature = "jpeg-lossless")]
+#[test]
+fn jpeg_lossless_frames_are_found_in_every_layout() {
+    let o = Object::ct(1, (0..6).map(|k| frame(8, k, 0, f64::from(k))).collect(), 8);
+    let data: Vec<Vec<u8>> = (0..6)
+        .map(|k| jpeg::even(jpeg::stream(&mark(8, k, 0), 8, 8, 16, &jpeg::skewed())))
+        .collect();
+    for (table, parts) in LAYOUTS {
+        let bytes = packed(o.clone(), "1.2.840.10008.1.2.4.70", &data, table, parts);
+        all_frames(
+            &bytes,
+            |k| mark(8, k as u16, 0),
+            &format!("{table} {parts}"),
+        );
     }
 }

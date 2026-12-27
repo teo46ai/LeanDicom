@@ -958,7 +958,14 @@ mod tests {
     /// Requests processed one after another with the same engine and budget on the color fixture
     /// (per slot).
     fn run_color(budget: u64, list: &[(usize, usize)]) -> (Vec<Result<Output, String>>, u64) {
-        let files = crate::fixture::color().expect("fixture");
+        run_files(crate::fixture::color().expect("fixture"), budget, list)
+    }
+
+    fn run_files(
+        files: crate::demo::DemoDir,
+        budget: u64,
+        list: &[(usize, usize)],
+    ) -> (Vec<Result<Output, String>>, u64) {
         let token = lean_index::CancellationToken::new();
         let catalog = crate::open::scan(files.path(), false, true, &token, None, |_, _| {})
             .expect("scan")
@@ -1006,6 +1013,20 @@ mod tests {
         let mut results = results.into_inner().unwrap();
         results.sort_by_key(|r| r.as_ref().map_or(0, |o| o.request.pane));
         (results, manager.snapshot().reserved.as_bytes())
+    }
+
+    /// Color `.50` says that it is lossy in every build that opens it, not only in one with the
+    /// decoder of gray `.50`; RLE and native frames never say so.
+    #[cfg(feature = "jpeg-color")]
+    #[test]
+    fn a_color_jpeg_frame_is_labelled_as_lossy() {
+        use crate::fixture::codec::stack as st;
+        let files = crate::fixture::codec::codec().expect("fixture");
+        let (results, _) = run_files(files, 64 << 20, &[(st::J420, 0), (st::RLE_RGB, 0)]);
+        let lossy: Vec<_> = (results.iter())
+            .map(|r| r.as_ref().expect("frame").lossy)
+            .collect();
+        assert_eq!(lossy, [Some(lean_dicom::PixelCodec::JpegBaseline), None]);
     }
 
     #[test]

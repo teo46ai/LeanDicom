@@ -2,6 +2,7 @@
 //! the presentation order of `lean-index` and is not re-sorted here. Paths, UIDs and free DICOM
 //! text are not put into fields that go to the screen.
 
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use lean_decode::{ExpectedIdentity, FrameKey, SourceRevision};
@@ -74,6 +75,8 @@ pub struct Stack {
     /// Short technical summary of the series record ("DICOM information"; contains no UID and no
     /// free text).
     pub object: Object,
+    /// Place among the groups of an Enhanced CT or MR object.
+    pub group: Option<lean_index::GroupInfo>,
 }
 
 /// The kind of clip that can be played together (DICOM modality). Kinds are never mixed.
@@ -125,6 +128,8 @@ fn object_of(s: &lean_index::model::StackSignature) -> Object {
         Some("1.2.840.10008.5.1.4.1.1.7.4") => "Multi-frame True Color SC",
         Some("1.2.840.10008.5.1.4.1.1.2") => "CT Image",
         Some("1.2.840.10008.5.1.4.1.1.4") => "MR Image",
+        Some("1.2.840.10008.5.1.4.1.1.2.1") => "Enhanced CT",
+        Some("1.2.840.10008.5.1.4.1.1.4.1") => "Enhanced MR",
         Some(_) => "other",
         None => "not specified",
     };
@@ -141,6 +146,11 @@ fn object_of(s: &lean_index::model::StackSignature) -> Object {
         ),
     }
 }
+
+/// The object says how its values become physical quantities, and this program does not do that.
+pub const REAL_WORLD: &str = "real world values not applied";
+/// A single image of a class whose functional groups are not read.
+pub const STORED_ONLY: &str = "functional groups not applied: stored values only";
 
 impl Stack {
     /// Why a clip is not on one card with the clips of the same number (fixed text; no personal
@@ -173,17 +183,21 @@ impl Stack {
     /// limit). Classifications such as localizer, orientation, spacing, TE or duplicate SOP are not
     /// shown on the card.
     pub fn warnings(&self) -> Vec<&'static str> {
+        let refused = self.group.as_ref().and_then(|g| g.refused);
         self.notes
             .iter()
             .copied()
             .filter(|n| {
-                matches!(
-                    *n,
-                    "unsupported pixel format"
-                        | "identity conflict"
-                        | "US calibration not applied (pixels)"
-                        | "frame limit exceeded"
-                )
+                Some(*n) == refused
+                    || matches!(
+                        *n,
+                        "unsupported pixel format"
+                            | "identity conflict"
+                            | "US calibration not applied (pixels)"
+                            | "frame limit exceeded"
+                            | REAL_WORLD
+                            | STORED_ONLY
+                    )
             })
             .collect()
     }
@@ -340,6 +354,9 @@ pub fn build(report: ScanReport, synthetic: bool, token: &CancellationToken) -> 
     let index = Arc::new(report.index);
     let mut studies = Vec::new();
     let mut clip_frames = 0u64;
+    // The frames of one file share its path and revision; the file is asked once.
+    type Probed = Option<(Arc<std::path::Path>, SourceRevision)>;
+    let mut files: HashMap<lean_index::SourceId, Probed> = HashMap::new();
     for study in &index.studies {
         // By series number; if equal or missing, the deterministic order of the index is kept.
         let mut series: Vec<_> = study.series.iter().collect();
@@ -442,25 +459,21 @@ pub fn build(report: ScanReport, synthetic: bool, token: &CancellationToken) -> 
                         acquired: plan_moment(&candidate.instances),
                         angio: angio_of(&candidate.signature),
                         object: object_of(&candidate.signature),
+                        group: None,
                     });
                     continue;
                 }
                 let mut slices = Vec::with_capacity(candidate.instances.len());
                 let mut missing = 0u64;
                 for i in &candidate.instances {
-                    let slice = index.source(i.source).and_then(|source| {
+                    let file = files.entry(i.source).or_insert_with(|| {
+                        let source = index.source(i.source)?;
                         let revision = SourceRevision::probe(&source.path).ok()?;
-                        Some(slice_of(
-                            &study.key,
-                            &s.key,
-                            candidate,
-                            i,
-                            FrameKey::new(
-                                Arc::<std::path::Path>::from(source.path.as_path()),
-                                0,
-                                revision,
-                            ),
-                        ))
+                        Some((source.path.as_path().into(), revision))
+                    });
+                    let slice = file.as_ref().map(|(path, revision)| {
+                        let key = FrameKey::new(path.clone(), i.frame, *revision);
+                        slice_of(&study.key, &s.key, candidate, i, key)
                     });
                     match slice {
                         Some(slice) => slices.push(slice),
@@ -470,6 +483,27 @@ pub fn build(report: ScanReport, synthetic: bool, token: &CancellationToken) -> 
                         }
                     }
                 }
+                // An Enhanced object brings its own name and number, and each of its groups the
+                // values that set it apart ("Phase 2"): windows opened from it carry them too.
+                let group = candidate.group.clone();
+                let (label, title, named, own_number) = match &group {
+                    Some(g) => {
+                        let own = series_title(
+                            g.head.description.as_ref().map(|v| v.as_str()),
+                            g.head.protocol.as_ref().map(|v| v.as_str()),
+                        );
+                        let named = own.is_some();
+                        let title = own.unwrap_or_else(|| number.clone());
+                        let name = crate::dims::group_name(g);
+                        let label = if name.is_empty() {
+                            title.clone()
+                        } else {
+                            format!("{title} · {name}")
+                        };
+                        (label, title, named, g.head.series_number)
+                    }
+                    None => (label.clone(), label.clone(), named, s.series_number),
+                };
                 stacks.push(Stack {
                     body_part: s.body_part.as_ref().map(|v| v.as_str().trim().to_string()),
                     volume: Some(lean_series_volume::SeriesRef {
@@ -478,10 +512,10 @@ pub fn build(report: ScanReport, synthetic: bool, token: &CancellationToken) -> 
                         series: s.key.clone(),
                         candidate: part,
                     }),
-                    label: label.clone(),
-                    title: label.clone(),
+                    label,
+                    title,
                     named,
-                    number: s.series_number,
+                    number: own_number,
                     displayable: candidate.class != StackClass::UnsupportedPixels
                         && !slices.is_empty(),
                     conflict: candidate.class == StackClass::IdentityConflict,
@@ -492,7 +526,12 @@ pub fn build(report: ScanReport, synthetic: bool, token: &CancellationToken) -> 
                     clip_limited: false,
                     acquired: plan_moment(&candidate.instances),
                     angio: None,
-                    object: object_of(&candidate.signature),
+                    object: Object {
+                        frames: (group.as_ref())
+                            .map_or(candidate.signature.frames, |g| g.object_frames),
+                        ..object_of(&candidate.signature)
+                    },
+                    group,
                 });
             }
         }
@@ -700,6 +739,17 @@ pub struct Card {
     back: Vec<(usize, Vec<u32>)>,
     /// The planes are temporal clips (frames are counted, not slices).
     pub clip: bool,
+    /// The planes are the groups of one Enhanced object ("30 slices × 4 phases"): navigation stays
+    /// within a group.
+    pub enhanced: Option<Groups>,
+}
+
+/// How the groups of an Enhanced object are written on its card.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Groups {
+    pub count: String,
+    /// One group and several.
+    pub part: (&'static str, &'static str),
 }
 
 impl Card {
@@ -735,6 +785,7 @@ impl Card {
             number,
             back,
             clip: false,
+            enhanced: None,
         }
     }
     /// More than one plane: a card navigated plane after plane.
@@ -824,6 +875,37 @@ fn joins(stack: &Stack) -> bool {
         return stack.clip_refusal().is_none();
     }
     stack.number.is_some() && stack.displayable && !stack.conflict
+}
+
+/// The card of an Enhanced object: its groups in the order of their values. Not a matter of the
+/// series number or of the preference: the groups are parts of one object.
+fn group_card(stacks: &[Arc<Stack>], own: &[usize]) -> Card {
+    let groups: Vec<_> = (own.iter())
+        .filter_map(|&i| Some((stacks[i].group.as_ref()?, stacks[i].slices.len())))
+        .collect();
+    let plans = (own.iter().zip(&groups))
+        .map(|(&i, (g, len))| {
+            let name = crate::dims::group_name(g);
+            Plan {
+                stack: i,
+                slices: None,
+                len: *len,
+                name: name.clone(),
+                title: name,
+                side: None,
+                acquired: stacks[i].acquired,
+            }
+        })
+        .collect();
+    let mut card = Card::new(plans, stacks[own[0]].number);
+    card.enhanced = Some(Groups {
+        count: crate::dims::count_text(&groups),
+        part: match &groups[0].0.axes[..] {
+            [axis] => crate::dims::nouns(axis.kind),
+            _ => ("group", "groups"),
+        },
+    });
+    card
 }
 
 /// Splits a mixed-orientation stack into orientations; each orientation is put into its own
@@ -918,6 +1000,20 @@ pub fn cards(stacks: &[Arc<Stack>], trusted: bool, on: bool) -> Cards {
     };
     for &i in &order {
         let stack = &stacks[i];
+        if let Some(g) = &stack.group {
+            if of[i] != usize::MAX {
+                continue;
+            }
+            let same = |s: &Stack| s.group.as_ref().is_some_and(|o| o.object == g.object);
+            let own: Vec<usize> = (0..stacks.len()).filter(|&k| same(&stacks[k])).collect();
+            own.iter().for_each(|&k| of[k] = list.len());
+            list.push(if own.len() > 1 {
+                group_card(stacks, &own)
+            } else {
+                Card::new(vec![whole(i)], stack.number)
+            });
+            continue;
+        }
         if on && trusted && joins(stack) {
             let number = (stack.number.unwrap_or_default(), stack.angio);
             // A second copy of the same SOP does not join the group (it does not play twice); it
@@ -1077,6 +1173,9 @@ fn notes(
     let mut out = Vec::new();
     match c.class {
         StackClass::UnsupportedPixels => {
+            // A class with functional groups says itself why it is not shown.
+            let class = c.signature.sop_class.as_deref();
+            out.extend(lean_dicom::enhanced::unsupported_class(class));
             out.push("unsupported pixel format");
             out.extend(build_hint(&c.signature));
         }
@@ -1102,6 +1201,16 @@ fn notes(
         .is_some_and(|u| lean_dicom::color::ULTRASOUND_SOP_CLASSES.contains(&u))
     {
         out.push("US calibration not applied (pixels)");
+    }
+    if let Some(g) = &c.group {
+        out.extend(g.refused);
+        if g.real_world_mapping {
+            out.push(REAL_WORLD);
+        }
+    } else if c.class != StackClass::UnsupportedPixels
+        && lean_dicom::enhanced::unsupported_class(c.signature.sop_class.as_deref()).is_some()
+    {
+        out.push(STORED_ONLY);
     }
     if c.role == ImageRole::Localizer {
         out.push("localizer");
@@ -1678,3 +1787,6 @@ mod plan_name_tests {
         assert!(!says_side("AKSIYEL 2.0", "Coronal"));
     }
 }
+
+#[cfg(test)]
+mod enhanced_tests;

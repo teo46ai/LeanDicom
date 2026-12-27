@@ -3,12 +3,15 @@
 
 pub mod clips;
 mod exporting;
+pub mod groups;
 mod ink;
 mod measuring;
 pub mod session;
 pub mod sheet;
 pub mod tabs;
 
+#[cfg(test)]
+pub(crate) use exporting::sources_of;
 pub use exporting::{ExportForm, ExportJob, ExportKind, ExportLayers, Lock};
 pub use session::{Part, Study};
 
@@ -121,6 +124,8 @@ pub struct Options {
     pub codec_bench: bool,
     /// Synthetic folder of `--stream-smoke`, `--stream-bench` and `--stream-volume`.
     pub stream: Option<PathBuf>,
+    /// `--enhanced-smoke`: the folder in `stream` holds the Enhanced samples.
+    pub enhanced: bool,
     /// Budget of the window's GPU pixel cache in MiB (default 192; `--gpu-budget` for testing).
     /// `None`: chosen by the adapter ([`auto_budget`]).
     pub gpu_budget_mib: Option<u64>,
@@ -262,6 +267,8 @@ pub struct Place {
     pub single: bool,
     /// A temporal clip card.
     pub clip: bool,
+    /// A group of an Enhanced object; `name` holds its values.
+    pub enhanced: bool,
 }
 
 pub struct Scanning {
@@ -393,6 +400,10 @@ struct SharpBefore {
 /// Commands issued by the interface.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Act {
+    /// Pane, dimension and value of an Enhanced object.
+    Group(usize, usize, usize),
+    /// Plays the phases of the slice in this pane, or stops.
+    Phases(usize),
     Update(crate::update::Step),
     /// The series panel width was released (the drag ended, or a double-click).
     SeriesWidth(u16),
@@ -701,6 +712,8 @@ pub struct App {
     pub return_to_scroll: bool,
     /// The single active cine playback (in the active pane).
     pub cine: crate::cine::Cine,
+    /// The frames cine goes through when it plays the phases of one slice (`app::groups`).
+    phase_cine: Option<Vec<(usize, usize)>>,
     /// Length with two clicks (C++ `lengthClickMode`).
     pub click_length: bool,
     /// Acquisition order of planes with the same number (preference, `catalog::plan_order`).
@@ -994,6 +1007,7 @@ impl App {
             check.codec = options.codec;
             check.codec_bench = options.codec_bench;
             check.stream = options.stream.clone();
+            check.enhanced = options.enhanced;
             check
         });
         let mpr_check = if options.mpr_smoke.is_some() && options.tabs_smoke {
@@ -1212,6 +1226,7 @@ impl App {
             right_spent: HashSet::new(),
             return_to_scroll: true,
             cine: crate::cine::Cine::new(crate::cine::DEFAULT_FPS),
+            phase_cine: None,
             click_length: false,
             plan_order: true,
             series_width: 0,
@@ -2358,28 +2373,26 @@ impl App {
     }
 
     /// The frames that cine shows after the current one, nearest first: only for a clip that is
-    /// playing in this pane and whose coding is slow to decode.
+    /// or an Enhanced object that is playing in this pane and whose coding is slow to decode. They
+    /// follow what is played: slices of one phase, or phases of one slice.
     fn cine_ahead(&self, index: usize) -> Vec<(usize, Slice)> {
         let pane = &self.panes[index];
-        if self.cine.playing() != Some(pane.id) || !self.is_clip(index) {
-            return Vec::new();
-        }
         let Some(study) = &self.study else {
             return Vec::new();
         };
-        let (at, count) = self.position_in(index);
-        let scope = self.scope_in(index);
+        let frames = (study.stacks().get(pane.series)).is_some_and(|s| s.clip || s.group.is_some());
+        if self.cine.playing() != Some(pane.id) || !frames {
+            return Vec::new();
+        }
+        let Some((at, count)) = self.cine_position(index) else {
+            return Vec::new();
+        };
+        let wrap = self.cine.looping || !self.is_clip(index);
         (1..=crate::engine::CINE_AHEAD.min(count.saturating_sub(1)))
             .map(|k| at + k)
-            .take_while(|p| self.cine.looping || *p < count)
+            .take_while(|p| wrap || *p < count)
             .filter_map(|p| {
-                let (stack, slice) = match scope {
-                    Some((card, from, _)) => {
-                        let (_, stack, slice) = card.locate(from + p % count);
-                        (stack, slice)
-                    }
-                    None => (pane.series, p % count),
-                };
+                let (stack, slice) = self.cine_at(index, p % count)?;
                 let s = study.stacks().get(stack).filter(|s| s.object.slow)?;
                 Some((stack, s.slices.get(slice)?.clone()))
             })
@@ -2484,7 +2497,8 @@ impl App {
     fn scope_in(&self, index: usize) -> Option<(&crate::catalog::Card, usize, usize)> {
         let card = self.card_in(index)?;
         let pane = &self.panes[index];
-        if !pane.single {
+        // The groups of an Enhanced object are never run through as one list.
+        if !pane.single && card.enhanced.is_none() {
             return Some((card, 0, card.total));
         }
         let (k, _, _) = card.locate(card.position(pane.series, pane.slice)?);
@@ -2527,6 +2541,7 @@ impl App {
             name: card.plans[plan].shown(),
             single: false,
             clip: card.clip,
+            enhanced: card.enhanced.is_some(),
         })
     }
 
@@ -2534,7 +2549,7 @@ impl App {
     /// plane.
     pub fn place_in(&self, index: usize, series: usize, slice: usize) -> Option<Place> {
         let mut p = self.place_of(series, slice)?;
-        if self.panes[index].single {
+        if self.panes[index].single || p.enhanced {
             (p.position, p.total, p.single) = (p.within, p.plan_len, true);
         }
         Some(p)
@@ -2610,7 +2625,7 @@ impl App {
         if self.sheet.is_some() {
             return Some("not available in the tiled view; switch back to the normal view");
         }
-        if self.position_in(index).1 < 2 {
+        if self.phase_cine.is_none() && self.position_in(index).1 < 2 {
             return Some("Cine needs at least two frames or slices");
         }
         if !self.visible(index) {
@@ -2661,6 +2676,7 @@ impl App {
             return;
         };
         let waiting = self.cine.stop(why).flatten();
+        let phases = self.phase_cine.take();
         if !matches!(why, crate::cine::Stop::Failed | crate::cine::Stop::Scrub) {
             self.status = why.text().into();
         }
@@ -2669,8 +2685,23 @@ impl App {
         };
         // The pending cine step is a card position; if the frame on screen is on the same card,
         // playback returns to it.
-        let (at, _) = self.position_in(index);
         let pane = &self.panes[index];
+        if let Some(frames) = phases {
+            // The same for phases: their positions are places in the list that was played.
+            let shown = pane.shown.as_ref().map(|s| s.request);
+            if let Some(r) = shown.filter(|r| {
+                waiting.is_some()
+                    && r.study == self.study_gen
+                    && frames.contains(&(r.series, r.slice))
+            }) {
+                let pane = &mut self.panes[index];
+                (pane.series, pane.slice) = (r.series, r.slice);
+                pane.wanted = Some(r);
+                pane.floor = self.seq;
+            }
+            return self.redraw();
+        }
+        let (at, _) = self.position_in(index);
         let back = match (waiting, pane.shown.as_ref()) {
             (Some(k), Some(shown)) if at == k && shown.request.study == self.study_gen => {
                 let r = shown.request;
@@ -2709,10 +2740,18 @@ impl App {
             self.stop_cine(crate::cine::Stop::Content);
             return;
         }
-        let (at, count) = self.position_in(index);
+        let Some((at, count)) = self.cine_position(index) else {
+            self.stop_cine(crate::cine::Stop::Content);
+            return;
+        };
         // The loop option belongs to clips only; cine over static stacks always wraps to the start.
         let wrap = self.cine.looping || !self.is_clip(index);
         match self.cine.tick(now, at, count, wrap) {
+            Some(next) if self.phase_cine.is_some() => {
+                if let Some((stack, slice)) = self.cine_at(index, next) {
+                    self.show_frame(index, stack, slice);
+                }
+            }
             Some(next) => self.go_to(index, next as i64),
             None if self.cine.playing().is_none() => {
                 self.status = crate::cine::Stop::End.text().into();
@@ -2737,10 +2776,9 @@ impl App {
                 && (s.request.series, s.request.slice) == (p.series, p.slice)
         }) {
             // The cine position is a scope position. Only the frame the pane is aiming for counts.
-            let at = self
-                .place_in(index, s.request.series, s.request.slice)
-                .map_or(s.request.slice, |p| p.position);
-            self.cine.presented(id, at, Instant::now());
+            if let Some(at) = self.cine_frame(index, s.request.series, s.request.slice) {
+                self.cine.presented(id, at, Instant::now());
+            }
         }
     }
 
@@ -3163,11 +3201,21 @@ impl App {
         if target >= self.panes.len() {
             return;
         }
-        if !self.card_in(target).is_some_and(|c| c.holds(stack)) {
+        let held = (self.card_in(target)).filter(|c| c.holds(stack));
+        if held.is_some_and(|c| c.enhanced.is_some()) {
+            // At the same place in the patient, not from the start.
+            self.activate(target);
+            self.show_group(target, stack);
+            return self.redraw();
+        }
+        if held.is_none() {
             self.assign_to(target, stack);
         }
         self.activate(target);
         self.stop_cine_in(target, crate::cine::Stop::Content);
+        if self.card_in(target).is_some_and(|c| c.enhanced.is_some()) {
+            return self.redraw();
+        }
         // A row opens only that plane; the scope changes even on the same frame of the same plane.
         self.panes[target].single = false;
         self.go_to(target, start as i64);
@@ -3182,7 +3230,9 @@ impl App {
         let part = study.part_of(first)?;
         let local = (first - part.slots().start) as i64;
         let card = study.cards(self.plan_order).of(first)?;
-        Some((part.id, card.number.unwrap_or(i64::MIN + local)))
+        // An Enhanced object can share its series number with other cards.
+        let number = card.number.filter(|_| card.enhanced.is_none());
+        Some((part.id, number.unwrap_or(i64::MIN + local)))
     }
 
     /// The plane of the frame PRESENTED in the active pane on this card.
@@ -3299,6 +3349,19 @@ impl App {
         }
         // If the pane shows the same multi-plane card, go to the start of that plane within the
         // card (a single command; the view is kept and the image is not cleared).
+        if index < self.panes.len()
+            && let Some(card) = self.card_in(index)
+            && card.enhanced.is_some()
+            && card.holds(series)
+        {
+            // The card itself does not say which phase: the pane stays where it is.
+            let whole = card.first() == series;
+            self.activate(index);
+            if !whole {
+                self.show_group(index, series);
+            }
+            return self.redraw();
+        }
         if index < self.panes.len()
             && let Some(start) = self.card_in(index).and_then(|c| {
                 c.holds(series)
@@ -3619,6 +3682,8 @@ impl App {
             }
             Act::Drop(series, index) => self.assign_to(index, series),
             Act::Plan(first, k) => self.select_plan(first, k),
+            Act::Group(index, axis, value) => self.choose_group(index, axis, value),
+            Act::Phases(index) => self.toggle_phase_cine(index),
             Act::Sheet(a) => match a {
                 SheetAct::Toggle if self.sheet.is_some() => self.sheet_off(),
                 SheetAct::Toggle | SheetAct::On => self.sheet_on(),

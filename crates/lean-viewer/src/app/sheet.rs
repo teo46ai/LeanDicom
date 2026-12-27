@@ -153,7 +153,7 @@ impl App {
         if let Some(card) = study
             .cards(self.plan_order)
             .of(series)
-            .filter(|c| c.grouped() && !single)
+            .filter(|c| c.grouped() && !single && c.enhanced.is_none())
         {
             return card.plans.iter().map(listed).collect();
         }

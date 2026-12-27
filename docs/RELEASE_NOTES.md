@@ -1,5 +1,18 @@
 # Release Notes
 
+## 0.2.0 (not released)
+
+**For education, research, and software development. Not for clinical use.**
+
+- Enhanced CT and Enhanced MR objects: one file opens as one card, with its phases, echoes, b-values,
+  directions, frame types and stacks as separate stacks. Selectors at the top right of the image change
+  them and keep the physical place.
+- MPR, projections, 3D and the analysis windows hold only the group they were opened from.
+- Uncompressed, RLE Lossless, JPEG-LS and JPEG 2000; monochrome.
+- Checked with synthetic objects only; no file of a real scanner has been tried. The limits are in
+  [ENHANCED.md](ENHANCED.md).
+- Settings of 0.1.0 are kept.
+
 ## 0.1.0
 
 The first version with a [Windows package](https://github.com/teo46ai/LeanDicom/releases/tag/v0.1.0).

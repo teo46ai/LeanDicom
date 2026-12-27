@@ -32,7 +32,7 @@ If a group contains a conflict, ALL members of the group are marked `IdentityCon
 ## Classes (in priority order)
 1. `IdentityConflict`: one of the members is in conflict.
 2. `AmbiguousStack`: an unresolved copy, or `analyze_stack` → same-position slice (`DuplicateSlice`), size/range mismatch.
-3. `UnsupportedPixels`: no local decoding according to the metadata (compressed, multi-frame, RGB, ...). Metadata readability is separate.
+3. `UnsupportedPixels`: no local decoding according to the metadata (compressed, multi-frame, RGB, ...). Metadata readability is separate. Enhanced CT/MR objects are grouped by `enhanced.rs`, see `ENHANCED.md`.
 4. `SingleImage`: one instance.
 5. `DisplayableStack`: more than one instance, but NONE has valid geometry; can be displayed by InstanceNumber. NOT a physically verified volume.
 6. `IncompleteGeometry`: geometry is missing or invalid in some instances (not BIPED, parallel IOP, missing IPP, ...), or other broken cases.

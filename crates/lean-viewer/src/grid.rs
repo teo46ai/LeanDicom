@@ -171,6 +171,7 @@ type Assign = (usize, usize, Option<(f64, f64)>);
 mod cine;
 mod codec;
 mod color;
+mod enhanced;
 mod jpeg50;
 pub(crate) mod measure;
 mod nav;
@@ -220,6 +221,9 @@ pub struct GridCheck {
     /// The folder of `--stream-smoke` and `--stream-bench` (with `codec_bench`).
     pub stream: Option<std::path::PathBuf>,
     stream_state: stream::State,
+    /// The folder in `stream` holds the Enhanced samples.
+    pub enhanced: bool,
+    enhanced_state: enhanced::State,
     /// Counter mark (presents or bytes read) and the frame held while paused.
     mark: u64,
     held_slice: Option<(usize, usize)>,
@@ -276,6 +280,8 @@ impl GridCheck {
             codec_state: Default::default(),
             stream: None,
             stream_state: Default::default(),
+            enhanced: false,
+            enhanced_state: Default::default(),
             mark: 0,
             held_slice: None,
             play_peak: 0,
@@ -489,6 +495,9 @@ impl GridCheck {
     }
 
     fn check_step(&mut self, app: &mut App) {
+        if self.enhanced {
+            return self.enhanced_step(app);
+        }
         if self.stream.is_some() && !self.codec_bench {
             return self.stream_step(app);
         }
