@@ -32,8 +32,9 @@ See [DICOM_SUPPORT.md](DICOM_SUPPORT.md) for what opens and
   is about 25 ms for 512 × 512 and 100 ms for 1024 × 1024 color on the test computer. Large JPEG 2000
   color clips therefore play below their frame rate; no frame is skipped silently.
 - Compressed classic monochrome clips are read as JPEG-LS and JPEG 2000 only.
-- Enhanced CT and Enhanced MR are read within the limits of [ENHANCED.md](ENHANCED.md), checked with
-  synthetic objects only. Legacy Converted Enhanced, Enhanced MR Color, Enhanced PET, Enhanced XA and
+- Enhanced CT and Enhanced MR are read within the limits of [ENHANCED.md](ENHANCED.md). They
+  were compared with public test files of three MR manufacturers; no Enhanced CT of a real scanner
+  has been tried. Legacy Converted Enhanced, Enhanced MR Color, Enhanced PET, Enhanced XA and
   other objects with functional groups are not read. Real World Value Mapping is not applied.
 - Explicit VR Big Endian and Deflated files are not read.
 - Color: 8-bit RGB and YBR_FULL only. Palette color, 16-bit color, ICC profiles and color JPEG

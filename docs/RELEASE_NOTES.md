@@ -9,8 +9,10 @@
   them and keep the physical place.
 - MPR, projections, 3D and the analysis windows hold only the group they were opened from.
 - Uncompressed, RLE Lossless, JPEG-LS and JPEG 2000; monochrome.
-- Checked with synthetic objects only; no file of a real scanner has been tried. The limits are in
-  [ENHANCED.md](ENHANCED.md).
+- Compared frame by frame with pydicom on public test files of Canon, Philips and Siemens MR scanners.
+  No Enhanced CT of a real scanner has been tried. The limits are in [ENHANCED.md](ENHANCED.md).
+- RLE Lossless files written by GDCM with segments of odd length open now.
+- Fixed: opening an MPR or other second window could, rarely, end the program.
 - Settings of 0.1.0 are kept.
 
 ## 0.1.0

@@ -92,7 +92,6 @@ pub enum RleDefect {
     Header,
     SegmentCount,
     SegmentOffset,
-    OddSegment,
     LiteralTruncated,
     RepeatTruncated,
     /// The segment ended before the frame was filled.

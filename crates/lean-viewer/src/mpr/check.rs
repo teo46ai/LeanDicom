@@ -2729,6 +2729,33 @@ impl MprCheck {
             ck.num("dongu_en_kotu_acilis_ms", worst_open);
             true
         });
+        // 11b'. A new window whose surface does not take its configuration at first (a busy GPU).
+        let mut phase = 0;
+        self.push("surface configured late", move |app, ck| {
+            if phase == 0 {
+                // Vulkan keeps the closed window for the next opening; a new one is wanted here.
+                app.mpr.discard_parked();
+                app.presenter.as_mut().expect("window").fail_configures = 3;
+                app.act(Act::Mpr);
+                phase = 1;
+                return false;
+            }
+            if app.mpr.window.is_none() {
+                return false;
+            }
+            app.presenter.as_mut().expect("window").fail_configures = 0;
+            let Some(w) = win(app) else { return false };
+            if !w.is_ready() || !w.settled() {
+                return false;
+            }
+            ck.num("gec_yapilandirma", w.presenter.counters.configures as f64);
+            ck.check(
+                "a window recovers when its surface is configured late",
+                w.stats.presents > 0 && w.presenter.counters.configures >= 4,
+            );
+            app.mpr.close();
+            true
+        });
         // 11c. The failure screen (the phase is forced; the real drawing path).
         let mut phase = 0;
         self.push("failure screenshot", move |app, ck| {
@@ -3361,6 +3388,11 @@ impl MprCheck {
                 }
             }
         });
+    }
+
+    /// The steps of a `show` run are done; the window belongs to the user.
+    pub fn shown(&self) -> bool {
+        self.show && self.at >= self.steps.len()
     }
 
     pub fn step(&mut self, app: &mut App) -> ControlFlow {

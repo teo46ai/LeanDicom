@@ -4345,6 +4345,21 @@ impl App {
             .map(|d| (d.start, d.last))
     }
 
+    /// A check or a measurement is driving the program. The `show` runs hand the window over to the
+    /// user once their steps are done.
+    fn scripted(&self) -> bool {
+        let main = self.smoke.is_some() || self.local.is_some() || self.grid_check.is_some();
+        (main && self.options.grid_show.is_none())
+            || self.mpr_check.as_ref().is_some_and(|c| !c.shown())
+            || self.slab_check.as_ref().is_some_and(|c| !c.shown())
+            || self.mpr_life.is_some()
+            || self.mpr_latency.is_some()
+            || self.mpr_budget.is_some()
+            || self.slab_latency.is_some()
+            || self.slab_life.is_some()
+            || self.mpr_layout.is_some()
+    }
+
     /// Close request of the main window. `true`: exit now. If confirmation is going to be asked,
     /// the MPR is NOT touched (the confirmation may be declined). If × arrives again while the
     /// question is open (double-click), it does not count as confirmation.
@@ -6315,6 +6330,21 @@ impl App {
     }
 }
 
+/// Events that come from a hand on the mouse or the keyboard.
+fn real_input(event: &WindowEvent) -> bool {
+    matches!(
+        event,
+        WindowEvent::CursorMoved { .. }
+            | WindowEvent::CursorEntered { .. }
+            | WindowEvent::CursorLeft { .. }
+            | WindowEvent::MouseInput { .. }
+            | WindowEvent::MouseWheel { .. }
+            | WindowEvent::KeyboardInput { .. }
+            | WindowEvent::ModifiersChanged(_)
+            | WindowEvent::Focused(_)
+    )
+}
+
 impl ApplicationHandler<Ev> for App {
     fn resumed(&mut self, el: &ActiveEventLoop) {
         if self.window.is_some() {
@@ -6417,6 +6447,12 @@ impl ApplicationHandler<Ev> for App {
     }
 
     fn window_event(&mut self, el: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
+        // A scripted run feeds its own input straight to the handlers; the real mouse and keyboard
+        // must not disturb the result, in the tool windows either (a pointer that crossed the MPR
+        // window failed its idle-repaint counts, 14C.1).
+        if self.scripted() && real_input(&event) {
+            return;
+        }
         if self
             .mpr
             .window
@@ -6467,22 +6503,6 @@ impl ApplicationHandler<Ev> for App {
             || self.cinematic.is_parked(_id)
             || self.vessel.is_parked(_id)
             || self.endo.is_parked(_id)
-        {
-            return;
-        }
-        // The test feeds its own input straight to the handlers; real mouse and keyboard input must
-        // not disturb the result.
-        if (self.smoke.is_some() || self.local.is_some() || self.grid_check.is_some())
-            && self.options.grid_show.is_none()
-            && matches!(
-                event,
-                WindowEvent::CursorMoved { .. }
-                    | WindowEvent::CursorEntered { .. }
-                    | WindowEvent::MouseInput { .. }
-                    | WindowEvent::MouseWheel { .. }
-                    | WindowEvent::KeyboardInput { .. }
-                    | WindowEvent::Focused(_)
-            )
         {
             return;
         }

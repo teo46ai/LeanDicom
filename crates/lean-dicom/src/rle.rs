@@ -7,9 +7,13 @@
 //! byte-plane copy.
 //!
 //! The acceptance policy is strict (this product's choice; the G.3.2 decoder algorithm tolerates
-//! some of these): a single-length fragment/segment, a run that crosses the row boundary, output
+//! some of these): a fragment of odd length, a run that crosses the row boundary, output
 //! beyond the frame, and any residual byte other than the one required `00` padding are rejected.
 //! There is no repair and no partial output.
+//!
+//! A segment of odd length is accepted if its commands use every byte of it: GDCM writes 16-bit
+//! frames without the padding between the segments (seen in files of real devices, 14C.1), and the
+//! segment offsets leave no doubt about where each one ends.
 
 use std::io::{Read, Seek, SeekFrom};
 
@@ -122,6 +126,7 @@ enum Run<'a> {
 fn unpack<R: Read>(
     segment: &mut Segment<'_, R>,
     length: u64,
+    last: bool,
     total: usize,
     columns: usize,
     cancelled: &dyn Fn() -> bool,
@@ -167,11 +172,11 @@ fn unpack<R: Read>(
             column = 0;
         }
     }
-    // If the command sequence consumed an odd number of bytes, exactly one `00` padding must
-    // remain; since the segment length is even, any other residue is excess data.
+    // One `00` of padding may remain: after an odd number of bytes in the segment, or, in the last
+    // segment, for the (always even) length of the fragment. Any other residue is excess data.
     match segment.remaining() {
         0 => Ok(()),
-        1 if !(length - 1).is_multiple_of(2) && segment.byte()? == Some(0) => Ok(()),
+        1 if (last || !(length - 1).is_multiple_of(2)) && segment.byte()? == Some(0) => Ok(()),
         _ => Err(bad(RleDefect::TrailingData)),
     }
 }
@@ -194,9 +199,6 @@ fn segment_lengths(header: &[u8; 64], fragment: u64, expected: u32) -> Result<[u
         let end = if i + 1 < count { word(i + 2) } else { fragment };
         if (i == 0 && start != HEADER) || start >= end || end > fragment {
             return Err(bad(RleDefect::SegmentOffset));
-        }
-        if !(end - start).is_multiple_of(2) {
-            return Err(bad(RleDefect::OddSegment));
         }
         *slot = end - start;
     }
@@ -230,7 +232,16 @@ fn decode_fragment<R: Read>(
             end: 0,
             unread: lengths[index],
         };
-        unpack(&mut s, lengths[index], pixels, columns, cancelled, sink)
+        let last = index as u32 + 1 == bytes;
+        unpack(
+            &mut s,
+            lengths[index],
+            last,
+            pixels,
+            columns,
+            cancelled,
+            sink,
+        )
     };
 
     let out = if bytes == 1 {
@@ -354,6 +365,7 @@ pub(crate) fn decode_color<R: Read + Seek>(
         unpack(
             &mut segment,
             unread,
+            index == 2,
             pixels,
             columns,
             cancelled,

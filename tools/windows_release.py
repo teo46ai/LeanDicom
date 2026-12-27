@@ -40,7 +40,7 @@ def read(path):
 
 def version_of(source):
     text = read(os.path.join(source, "crates", "lean-viewer", "Cargo.toml")).decode("utf-8")
-    return re.search(r'^version = "(\d+\.\d+\.\d+)"$', text, re.M)[1]
+    return re.search(r'^version = "(\d+\.\d+\.\d+)"\r?$', text, re.M)[1]
 
 
 def pack(folder, version, out):

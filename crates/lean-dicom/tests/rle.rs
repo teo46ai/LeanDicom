@@ -161,6 +161,48 @@ fn large_segment_crosses_read_chunks() {
     assert_eq!(got, PixelBuffer::U8(raw));
 }
 
+/// GDCM does not pad the segments of a 16-bit frame to an even length (14C.1).
+#[test]
+fn an_unpadded_odd_segment_is_read_when_it_is_used_up() {
+    let (high, low): (&[u8], &[u8]) = (&[1, 0x12, 0x34], &[1, 0x56, 0x78]);
+    let want = PixelBuffer::U16(vec![0x1256, 0x3478]);
+    assert_eq!(pixels(&file(1, 2, 16, &[high, low])).unwrap(), want);
+    // The same with the padding.
+    let (high0, low0): (&[u8], &[u8]) = (&[1, 0x12, 0x34, 0], &[1, 0x56, 0x78, 0]);
+    assert_eq!(pixels(&file(1, 2, 16, &[high0, low0])).unwrap(), want);
+    // An odd first segment and an even second one: the `00` at the end belongs to the fragment.
+    let even: &[u8] = &[255, 0x56];
+    let padded: &[u8] = &[255, 0x56, 0];
+    assert_eq!(
+        pixels(&file(1, 2, 16, &[high, padded])).unwrap(),
+        PixelBuffer::U16(vec![0x1256, 0x3456])
+    );
+    // Not in another place, not another value.
+    assert_eq!(
+        defect(&file(1, 2, 16, &[padded, high])),
+        RleDefect::TrailingData
+    );
+    assert_eq!(
+        defect(&file(1, 2, 16, &[high, &[255, 0x56, 1]])),
+        RleDefect::TrailingData
+    );
+    assert_eq!(
+        defect(&file(1, 2, 16, &[high, even])),
+        RleDefect::FragmentLength
+    );
+    // The fragment as a whole keeps its even length.
+    assert_eq!(
+        defect(&file(1, 2, 16, &[high, low0])),
+        RleDefect::FragmentLength
+    );
+    // A byte short of the frame is still refused.
+    let short: &[u8] = &[0, 0x12, 128];
+    assert_eq!(
+        defect(&file(1, 2, 16, &[short, low])),
+        RleDefect::OutputShort
+    );
+}
+
 #[test]
 fn strict_stream_rules() {
     use RleDefect::*;
@@ -172,8 +214,9 @@ fn strict_stream_rules() {
     );
     // At 8 bits, if one segment has a single length, the fragment is single too.
     assert_eq!(one(&[255, 5, 255]), FragmentLength);
+    // An odd segment must be used up: here a byte is left that is no padding of an odd stream.
     let odd: &[u8] = &[255, 5, 0];
-    assert_eq!(defect(&file(1, 2, 16, &[odd, odd])), OddSegment);
+    assert_eq!(defect(&file(1, 2, 16, &[odd, odd])), TrailingData);
     // A no-op after the frame is filled is NOT padding.
     assert_eq!(one(&[255, 5, 255, 6, 128, 128]), TrailingData);
     assert_eq!(one(&[253, 5]), RowCrossing);

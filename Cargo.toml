@@ -17,3 +17,16 @@ license = "Apache-2.0"
 # and `python tools/release.py check` compares NOTICE, CITATION.cff and README.md with them.
 authors = ["teo46ai"]
 repository = "https://github.com/teo46ai/LeanDicom"
+
+# Line tables keep panic and test backtraces with file and line. Full symbols of every crate and
+# every test program were more than half of `target`: 13.4 GB against 5.8 GB for the same tests
+# (14C.1). For a debugger session: `cargo build --profile debugging`.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.debugging]
+inherits = "dev"
+debug = "full"

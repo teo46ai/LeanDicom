@@ -1,9 +1,9 @@
 # Enhanced CT and MR
 
 What LeanDicom does with Enhanced CT Image Storage (`1.2.840.10008.5.1.4.1.1.2.1`) and Enhanced MR
-Image Storage (`1.2.840.10008.5.1.4.1.1.4.1`), and where it stops. Everything here was checked with
-synthetic objects only. No file of a real scanner has been tried, so nothing is claimed about any
-manufacturer. For education, research, and software development. Not for clinical use.
+Image Storage (`1.2.840.10008.5.1.4.1.1.4.1`), and where it stops. The automatic tests use
+synthetic objects only. A comparison with public test files of real scanners is
+[below](#files-of-real-scanners). For education, research, and software development. Not for clinical use.
 
 ## In short
 
@@ -108,3 +108,33 @@ in the cache of the operating system, 512 × 512 at 16 bit. Median / 95th percen
 The first opening of files that the system has not cached takes longer; for 1000 new classic files it
 was 0.7 seconds. Classic series and compressed clips were measured against version 0.1.0 with the same
 method; the differences were within the noise.
+
+## Files of real scanners
+
+Compared on 2026-12-27 with [pydicom](https://pydicom.github.io/) 3.0.2, frame by frame: stored values,
+Image Position (Patient) and rescale. The files are test scans that Chris Rorden and
+others publish for dcm2niix under the BSD 2-Clause license. They are not part of this repository.
+
+| Files | Frames | Result |
+| --- | --- | --- |
+| [dcm_qa_enh](https://github.com/neurolabusc/dcm_qa_enh): Canon, Philips, Siemens XA10; uncompressed | 928 | all equal |
+| [dcm_qa_enh_compressed](https://github.com/neurolabusc/dcm_qa_enh_compressed): uncompressed, RLE, JPEG-LS, JPEG 2000 | 4 x 780 | all equal |
+| [dcm_qa_canon_enh](https://github.com/neurolabusc/dcm_qa_canon_enh): Canon diffusion | 5720 | all equal |
+| [dcm_qa_xa30](https://github.com/neurolabusc/dcm_qa_xa30): Siemens XA30 | 2985 | all equal |
+| [dcm_qa_philips_enh](https://github.com/neurolabusc/dcm_qa_philips_enh): Philips, the same scans as Enhanced and as classic objects | 7355 + 7355 | all equal |
+
+What came out besides:
+
+- RLE frames written by GDCM leave segments at an odd length. They were refused and are read now, in
+  classic objects too.
+- Siemens marks its diffusion and similar echo-planar frames as `DISTORTED` (Volumetric Properties).
+  Such a stack opens in 2D; MPR, projections and 3D stay closed for it and say why.
+- Philips arterial spin labeling keeps label and control apart as an unknown dimension; it opens in 2D.
+- Enhanced MR Color and frames with supplemental color are refused with a message.
+- JPEG Lossless (`.70`, a build option) refuses files whose precision differs from Bits Stored.
+- All of these are MR. The only Enhanced CT tried that this project did not generate is a sample object
+  with supplemental color, which is refused. No Enhanced CT of a real scanner has been tried.
+
+This says that these files are read correctly, not that every file of these manufacturers is.
+`cargo run --release -p lean-index --example frames_report -- FOLDER` and `tools/14c1/compare.py` repeat
+the comparison.

@@ -32,7 +32,8 @@ def stop(program):
 
 def main(old_exe, newer_exe, package, mode=""):
     root = tempfile.mkdtemp(prefix="lean-update-real-")
-    version = windows_release.version_of(release.ROOT)
+    # the version of the package, which may be older than these sources
+    version = next(n for n in os.listdir(package) if n.endswith(".zip")).split("-v")[1].split("-")[0]
     zip_name, listing = windows_release.names(version)
     for name, exe in (("old", old_exe), ("newer", newer_exe)):
         write(os.path.join(root, name, "LeanDicom.exe"), read(exe))

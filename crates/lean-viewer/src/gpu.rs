@@ -345,6 +345,11 @@ pub struct Presenter {
     pub reupload: bool,
     /// TEST: this many presents count as a timeout without asking the surface.
     pub inject_timeouts: u32,
+    /// The surface took its configuration. Asking an unconfigured one for a frame ends the program.
+    configured: bool,
+    /// TEST: the next this many configurations fail; a second window starts with the number of the
+    /// first.
+    pub fail_configures: u32,
     /// TEST: the next this many Gray8 uploads fail (the real error path runs).
     pub fail_uploads: u32,
     /// Diagnostics: number of image and interface parts in the last frame that was presented
@@ -552,6 +557,8 @@ impl Presenter {
                 kept: Vec::new(),
                 reupload: false,
                 inject_timeouts: 0,
+                configured: false,
+                fail_configures: 0,
                 fail_uploads: 0,
                 last_present: (0, 0),
                 lost,
@@ -600,6 +607,8 @@ impl Presenter {
             kept: Vec::new(),
             reupload: false,
             inject_timeouts: 0,
+            configured: false,
+            fail_configures: self.fail_configures,
             fail_uploads: 0,
             last_present: (0, 0),
             lost: self.lost.clone(),
@@ -634,7 +643,6 @@ impl Presenter {
         }
         config.present_mode = wgpu::PresentMode::AutoVsync;
         config.desired_maximum_frame_latency = 1;
-        surface.configure(device, &config);
 
         let module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("viewer-image"),
@@ -677,8 +685,7 @@ impl Presenter {
         if width > 0 && height > 0 && (width, height) != (self.config.width, self.config.height) {
             self.config.width = width;
             self.config.height = height;
-            self.surface.configure(&self.device, &self.config);
-            self.counters.configures += 1;
+            self.configure();
         }
     }
 
@@ -1056,8 +1063,34 @@ impl Presenter {
     /// EXPERIMENT: present without waiting for VSync; only with `--bench`.
     pub fn immediate(&mut self) {
         self.config.present_mode = wgpu::PresentMode::AutoNoVsync;
-        self.surface.configure(&self.device, &self.config);
+        self.configure();
+    }
+
+    /// Gives the surface its configuration; `false` if it was not taken. That was seen
+    /// now and then on a busy computer. wgpu reports it only through the error scopes.
+    fn configure(&mut self) -> bool {
         self.counters.configures += 1;
+        if self.fail_configures > 0 {
+            self.fail_configures -= 1;
+            self.configured = false;
+            return false;
+        }
+        let scopes = [
+            wgpu::ErrorFilter::OutOfMemory,
+            wgpu::ErrorFilter::Internal,
+            wgpu::ErrorFilter::Validation,
+        ]
+        .map(|f| self.device.push_error_scope(f));
+        self.surface.configure(&self.device, &self.config);
+        self.configured = true;
+        // The scopes are a stack: the last one opened is closed first.
+        for scope in scopes.into_iter().rev() {
+            if let Some(e) = block_on(scope.pop()) {
+                eprintln!("the surface was not configured: {e}");
+                self.configured = false;
+            }
+        }
+        self.configured
     }
 
     /// TEST: simulates a device loss (the real recovery path runs).
@@ -1134,8 +1167,11 @@ impl Presenter {
         let acquired = if self.inject_timeouts > 0 {
             self.inject_timeouts -= 1;
             wgpu::CurrentSurfaceTexture::Timeout
-        } else {
+        } else if self.configured || self.configure() {
             self.surface.get_current_texture()
+        } else {
+            // The caller asks again, later each time.
+            wgpu::CurrentSurfaceTexture::Timeout
         };
         self.trace.mark("acquired", id, 0);
         let result = match acquired {
@@ -1156,8 +1192,7 @@ impl Presenter {
             wgpu::CurrentSurfaceTexture::Timeout => Presented::TimedOut,
             wgpu::CurrentSurfaceTexture::Occluded => Presented::Skipped,
             _ => {
-                self.surface.configure(&self.device, &self.config);
-                self.counters.configures += 1;
+                self.configure();
                 Presented::Retry
             }
         };
