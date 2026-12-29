@@ -1,6 +1,6 @@
 [package]
 name = "lean-viewer"
-version = "0.2.1"
+version = "0.3.0"
 edition = "2024"
 license.workspace = true
 authors.workspace = true
@@ -44,5 +44,6 @@ lean-platform-windows = { path = "../lean-platform-windows", features = ["shell"
 lean-series-volume = { path = "../lean-series-volume" }
 lean-update = { path = "../lean-update" }
 lean-volume = { path = "../lean-volume" }
+lean-volumetry = { path = "../lean-volumetry" }
 lean-render = { path = "../lean-render" }
 lean-resources = { path = "../lean-resources" }

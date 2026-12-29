@@ -103,27 +103,16 @@ impl Hub {
         }
         lean_mpr::reaper::dispose((w.state.take(), std::mem::take(&mut w.pictures)));
         // Same rule as the other windows (09G.2): a Vulkan surface is kept hidden and blank.
-        if w.presenter.info.backend == "Vulkan" && !w.presenter.lost() {
-            let VesselWindow {
-                window,
-                mut presenter,
-                ..
-            } = *w;
-            for v in V::ALL {
-                presenter.clear_image(v.id());
-            }
-            let mut blank = UiPaint {
-                jobs: Vec::new(),
-                textures: Default::default(),
-                pixels_per_point: window.scale_factor() as f32,
-            };
-            let cleared = matches!(presenter.present(&mut blank, &[]), Presented::Yes);
-            window.set_visible(false);
-            if cleared {
-                window.set_title(TITLE);
-                self.parked = Some((window, presenter));
-            }
-        }
+        let VesselWindow {
+            window, presenter, ..
+        } = *w;
+        self.parked = presenter.park(window, TITLE);
+    }
+
+    /// Diagnostics: a closed window is kept to be used again (Vulkan).
+    #[doc(hidden)]
+    pub fn keeps_window(&self) -> bool {
+        self.parked.is_some()
     }
 
     pub fn is_parked(&self, id: WindowId) -> bool {

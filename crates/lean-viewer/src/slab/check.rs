@@ -1014,6 +1014,10 @@ impl SlabCheck {
             if let Some(w) = app.vessel.window.as_deref() {
                 self.report.notes.push(format!("Vessel: {}", w.describe()));
             }
+            if let Some(w) = app.volumetry.window.as_deref() {
+                let text = format!("Volumetry: {}", w.describe());
+                self.report.notes.push(text);
+            }
             if let Some(w) = app.endo.window.as_deref() {
                 self.report.notes.push(format!("Endo: {}", w.describe()));
             }
@@ -1049,6 +1053,7 @@ impl SlabCheck {
         );
         app.endo.close();
         app.vessel.close();
+        app.volumetry.close();
         app.cinematic.close();
         app.slab.close();
         app.mpr.close();

@@ -702,9 +702,12 @@ impl MprCheck {
     }
 
     /// If graphics card memory is temporarily not enough, MPR recovers on its own; on a permanent
-    /// error the command rebuilds.
+    /// error the message stays, nothing is tried any more, and the command rebuilds. Three times,
+    /// because the second window must not inherit the error of the first.
     fn mpr_upload_errors(&mut self) {
-        let mut stage = 0;
+        let (mut stage, mut round) = (0, 0);
+        let mut at = Instant::now();
+        let mut left = 0;
         self.push("MPR texture error", move |app, ck| {
             app.redraw();
             let Some(w) = win(app) else {
@@ -728,6 +731,21 @@ impl MprCheck {
                     stage = 2;
                 }
                 3 if w.failure().is_some() => {
+                    left = w.presenter.fail_uploads;
+                    at = Instant::now();
+                    stage = 4;
+                }
+                4 if at.elapsed() > Duration::from_millis(400) => {
+                    ck.check(
+                        "after a permanent texture error no upload is tried any more",
+                        w.presenter.fail_uploads == left && u32::MAX - left <= 12,
+                    );
+                    ck.check(
+                        "a permanent texture error: the text is shown, the old image is not",
+                        w.failure()
+                            .is_some_and(|t| t.contains("could not be uploaded"))
+                            && w.shown.iter().any(Option::is_none),
+                    );
                     let opens = app.mpr.opens;
                     app.act(Act::Mpr);
                     ck.check(
@@ -737,13 +755,90 @@ impl MprCheck {
                     stage = 9;
                 }
                 9 if w.failure().is_none() && w.settled() => {
-                    ck.check("the rebuilt MPR is ready", true);
-                    return true;
+                    ck.check(
+                        "the rebuilt MPR shows its three planes",
+                        w.shown.iter().all(Option::is_some) && main_idle(app),
+                    );
+                    round += 1;
+                    stage = 2;
+                    return round == 3;
                 }
                 _ => {}
             }
             false
         });
+        self.failed_surfaces();
+    }
+
+    /// Every window that keeps its surface on Vulkan: a healthy one is used again, one with a
+    /// failed upload is not, and the next window shows its picture.
+    fn failed_surfaces(&mut self) {
+        macro_rules! surface {
+            ($name:literal, $hub:ident, $act:expr, $settled:expr) => {
+                let (mut round, mut asked) = (0, false);
+                self.push(concat!($name, " after a failed upload"), move |app, ck| {
+                    app.redraw();
+                    let vulkan = app
+                        .presenter
+                        .as_ref()
+                        .is_some_and(|p| p.info.backend == "Vulkan");
+                    let Some(w) = app.$hub.window.as_deref_mut() else {
+                        if !asked {
+                            asked = true;
+                            app.act($act);
+                        }
+                        return false;
+                    };
+                    w.window.request_redraw();
+                    if !$settled(w) {
+                        return false;
+                    }
+                    let broken = round == 1;
+                    if broken {
+                        w.presenter.fail_uploads = u32::MAX;
+                        ck.check(
+                            concat!($name, ": the injected upload error is reported"),
+                            w.presenter.set_gray8(99, &[0], 1, 1).is_err(),
+                        );
+                    }
+                    app.$hub.close();
+                    ck.check(
+                        concat!($name, ": only a healthy surface is kept"),
+                        app.$hub.keeps_window() == (vulkan && !broken),
+                    );
+                    asked = false;
+                    round += 1;
+                    round == 3
+                });
+            };
+        }
+        surface!("MPR", mpr, Act::Mpr, |w: &mut MprWindow| w.settled());
+        surface!("MIP", slab, Act::Mip, |w: &mut SlabWindow| w.settled()
+            || w.settled_3d());
+        surface!(
+            "Cinematic Render",
+            cinematic,
+            Act::Cinematic,
+            |w: &mut crate::cinematic::CineWindow| w.settled()
+        );
+        surface!(
+            "Volumetry",
+            volumetry,
+            Act::Volumetry,
+            |w: &mut crate::volumetry::VolumetryWindow| w.settled()
+        );
+        surface!(
+            "Vessel Analysis",
+            vessel,
+            Act::Vessel,
+            |w: &mut crate::vessel::VesselWindow| w.settled()
+        );
+        surface!(
+            "Virtual Endoscopy",
+            endo,
+            Act::Endo,
+            |w: &mut crate::endo::EndoWindow| w.settled()
+        );
     }
 
     /// Signal presets on an MR series (HU not verified), relative to the current window.

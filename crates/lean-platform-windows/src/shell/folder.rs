@@ -1,4 +1,4 @@
-//! //! Folder selection with `IFileOpenDialog`.
+//! Folder and file selection with `IFileOpenDialog`.
 
 use std::ffi::OsString;
 use std::marker::PhantomData;
@@ -11,14 +11,15 @@ use windows::Win32::System::Com::{
     CoInitializeEx, CoTaskMemFree, CoUninitialize,
 };
 use windows::Win32::UI::Shell::{
-    FOS_DONTADDTORECENT, FOS_FORCEFILESYSTEM, FOS_NOCHANGEDIR, FOS_PATHMUSTEXIST, FOS_PICKFOLDERS,
-    FileOpenDialog, IFileOpenDialog, IShellItem, SIGDN_FILESYSPATH,
+    FOS_DONTADDTORECENT, FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM, FOS_NOCHANGEDIR,
+    FOS_PATHMUSTEXIST, FOS_PICKFOLDERS, FileOpenDialog, IFileOpenDialog, IShellItem,
+    SIGDN_FILESYSPATH,
 };
-use windows::core::{HRESULT, PWSTR, w};
+use windows::core::{HRESULT, HSTRING, PWSTR, w};
 
 use super::Owner;
 
-/// /// Picker error. The message does not include a path; the HRESULT is for diagnostics only.
+/// Picker error. The message does not include a path; the HRESULT is for diagnostics only.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PickError {
     /// The owner window no longer exists.
@@ -93,27 +94,44 @@ impl Drop for TaskString {
 /// items is disabled (`FOS_DONTADDTORECENT`) and the working directory is not changed
 /// (`FOS_NOCHANGEDIR`); no extra guarantee is given about the Shell's own history behavior.
 pub fn pick_folder(owner: Owner) -> Result<Option<PathBuf>, PickError> {
+    pick(owner, None)
+}
+
+/// Modal file picker under the same rules; the file must exist. All files are offered: a DICOM file
+/// often has no ending, and whoever opens the file looks at its content.
+pub fn pick_file(owner: Owner, title: &str) -> Result<Option<PathBuf>, PickError> {
+    pick(owner, Some(HSTRING::from(title)))
+}
+
+fn pick(owner: Owner, file: Option<HSTRING>) -> Result<Option<PathBuf>, PickError> {
     // Declaration order is the reverse of drop order: COM objects are dropped before the scope.
     let _apartment = Apartment::enter()?;
     // SAFETY: The STA is open on this thread. The CLSID is constant; the returned interface is a
     // counted reference, and `IFileOpenDialog` is `Release`-d on drop.
     let dialog: IFileOpenDialog =
         unsafe { CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER) }.map_err(com)?;
-    // SAFETY: `dialog` is a valid interface; the options are only flags, and the title is a static
-    // NUL-terminated UTF-16 constant (`w!`).
+    // SAFETY: `dialog` is a valid interface; the options are only flags. Titles are
+    // NUL-terminated UTF-16 that outlives the call, which copies it (`w!`, `HSTRING`).
     unsafe {
         let options = dialog.GetOptions().map_err(com)?;
         dialog
             .SetOptions(
                 options
-                    | FOS_PICKFOLDERS
+                    | if file.is_some() {
+                        FOS_FILEMUSTEXIST
+                    } else {
+                        FOS_PICKFOLDERS
+                    }
                     | FOS_FORCEFILESYSTEM
                     | FOS_PATHMUSTEXIST
                     | FOS_NOCHANGEDIR
                     | FOS_DONTADDTORECENT,
             )
             .map_err(com)?;
-        dialog.SetTitle(w!("Select Folder")).map_err(com)?;
+        match &file {
+            Some(title) => dialog.SetTitle(title).map_err(com)?,
+            None => dialog.SetTitle(w!("Select Folder")).map_err(com)?,
+        }
     }
     let hwnd = owner.live().ok_or(PickError::OwnerGone)?;
     // SAFETY: `hwnd` is a window just verified in this process. `Show` runs the modal loop on this

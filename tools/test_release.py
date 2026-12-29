@@ -425,7 +425,7 @@ class SourceSnapshot(unittest.TestCase):
         review["tree"]["ipv4-like"]["places"]["c.png"] = 1
         self.assertIn("changed since", release.owner_review_problem(review))
 
-    # The owner's approval of 2026-12-26, written down a second time: a changed picture and a changed
+    # The owner's approval of 2026-12-26 and the synthetic pictures of 0.3.0, written down a second time: a changed picture and a changed
     # record together still fail here.
     APPROVED = {
         "docs/images/cinematic-render.png": "e2111354e9d48c0e8789d5ed5b3bd31eaf8fd893d7c3e119fa89e77feac28773",
@@ -434,6 +434,8 @@ class SourceSnapshot(unittest.TestCase):
         "docs/images/vessel-analysis.png": "d20217a887f30aaad863615be63a6b2d6a1e7f089e2546d613b4824eb4a383cf",
         "docs/images/virtual-endoscopy.png": "2d157dc456a7738bfdd54901a6eec641a6cb1cc8f709ac005a153f0018b2dea1",
         "docs/images/volume-3d.png": "07fd41c93a79a32836c13e9055f04e1faa6ba85950ba7db2277dcfb53dbbf6d5",
+        "docs/images/volumetry-compare.png": "feb970b621f55c91321a42d6d0dcbee07af86d106d5b56bc1bea80c5c7dad491",
+        "docs/images/volumetry.png": "d65ba29df16807d782b59964efcde742bf18ea1c2acbce5443116c5c124486a0",
     }
 
     def test_the_pictures_of_the_repository_are_the_approved_ones(self):

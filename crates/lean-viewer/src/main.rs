@@ -50,6 +50,7 @@ mod update;
 mod usage;
 mod vessel;
 mod view;
+mod volumetry;
 mod winpos;
 
 use std::ffi::OsString;
@@ -115,13 +116,17 @@ const HELP: &str =
 --vessel-show          opens the Vessel Analysis window on the synthetic vessel volume (product window)
 --vessel-smoke r.json [--volume-shots folder]  window check: selection, path, CPR, contour, export
 --vessel-bench r.json [--volume-size SIDExSLICES]  path, cross-section, CPR and chart times
+--volumetry-show       opens the Volumetry window on a synthetic abdomen (product window)
+--volumetry-smoke r.json [--volume-shots folder]  window check: tools, results, history, files
+--volumetry-shots folder  the same check; pictures of every scene and report.json go into the folder
+--volumetry-bench r.json [--volume-size SIDExSLICES]  navigation, brush, smart brush, surface and memory
 --endoscopy-show       opens the Virtual Endoscopy window on the synthetic chest CT (product window)
 --endoscopy-smoke r.json [--volume-shots folder]  window check: point, route, branch point, fly-through, export
 --endoscopy-bench r.json [--volume-size SIDExSLICES]  first image, route and navigation times
 --cinematic-study new_folder [chest|skeleton|muscle|torso] [side] [samples] [Look|raw]  comparison frames
 --bench-same          --grid-bench: the other panes show the same slice
 --make-fixture name new_folder        writes a synthetic fixture (never into an existing folder)
-           names: matrix, conflict, mpr, p57, p50, mf, color, codec, audit, geometry, spacing, irregular-mpr, long100, long1000, short100, short1000
+           names: matrix, conflict, mpr, p57, p50, mf, color, codec, audit, geometry, spacing, volumetry, irregular-mpr, long100, long1000, short100, short1000
 --compat-audit INPUT NEW_OUTPUT [--mode inventory|sample|full] [--recursive]   local compatibility scan
         (opens no window; --compat-audit on its own prints the detailed usage)
 --scan-report folder new_report.txt  cards and slice decode digests without a window (new file only; writes no paths or UIDs)
@@ -152,6 +157,7 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
         slab_show: false,
         cinematic_run: None,
         vessel_run: None,
+        volumetry_run: None,
         endo_run: None,
         volume_run: None,
         volume_size: (256, 180),
@@ -281,6 +287,7 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
             "--slab-show",
             "--cinematic-show",
             "--vessel-show",
+            "--volumetry-show",
             "--endoscopy-show",
             "--volume-show",
             "--memory-mib",
@@ -304,6 +311,7 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
             "--slab-show" => o.slab_show = true,
             "--cinematic-show" => o.cinematic_run = Some(CinematicRun::Show),
             "--vessel-show" => o.vessel_run = Some(vessel::check::Run::Show),
+            "--volumetry-show" => o.volumetry_run = Some(volumetry::check::Run::Show),
             "--endoscopy-show" => o.endo_run = Some(endo::check::Run::Show),
             "--endoscopy-smoke" => {
                 o.endo_run = Some(endo::check::Run::Smoke);
@@ -319,6 +327,20 @@ fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Options, String> {
             }
             "--vessel-bench" => {
                 o.vessel_run = Some(vessel::check::Run::Bench);
+                o.slab_smoke = Some(value()?.into());
+            }
+            "--volumetry-smoke" => {
+                o.volumetry_run = Some(volumetry::check::Run::Smoke);
+                o.slab_smoke = Some(value()?.into());
+            }
+            "--volumetry-shots" => {
+                let folder = std::path::PathBuf::from(value()?);
+                o.volumetry_run = Some(volumetry::check::Run::Smoke);
+                o.slab_smoke = Some(folder.join("report.json"));
+                o.slab_shots = Some(folder);
+            }
+            "--volumetry-bench" => {
+                o.volumetry_run = Some(volumetry::check::Run::Bench);
                 o.slab_smoke = Some(value()?.into());
             }
             "--cinematic-smoke" => {

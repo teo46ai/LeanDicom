@@ -132,6 +132,7 @@ pub enum Origin {
     Slab,
     Cinematic,
     Vessel,
+    Volumetry,
     Endo,
 }
 

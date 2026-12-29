@@ -3,7 +3,7 @@
 //! this module the window and its events. It never touches the settings of the classic 3D page.
 
 pub mod check;
-mod cube;
+pub(crate) mod cube;
 pub(crate) mod panel;
 pub mod phantom;
 #[cfg(feature = "projection")]
@@ -103,25 +103,16 @@ impl Hub {
         // The last references to a large volume are not dropped on the interface thread.
         lean_mpr::reaper::dispose((w.volume.take(), w.view.take()));
         // Same rule as the other windows (09G.2): a Vulkan surface is kept hidden and blank.
-        if w.presenter.info.backend == "Vulkan" && !w.presenter.lost() {
-            let CineWindow {
-                window,
-                mut presenter,
-                ..
-            } = *w;
-            presenter.clear_image(0);
-            let mut blank = UiPaint {
-                jobs: Vec::new(),
-                textures: Default::default(),
-                pixels_per_point: window.scale_factor() as f32,
-            };
-            let cleared = matches!(presenter.present(&mut blank, &[]), Presented::Yes);
-            window.set_visible(false);
-            if cleared {
-                window.set_title(TITLE);
-                self.parked = Some((window, presenter));
-            }
-        }
+        let CineWindow {
+            window, presenter, ..
+        } = *w;
+        self.parked = presenter.park(window, TITLE);
+    }
+
+    /// Diagnostics: a closed window is kept to be used again (Vulkan).
+    #[doc(hidden)]
+    pub fn keeps_window(&self) -> bool {
+        self.parked.is_some()
     }
 
     pub fn is_parked(&self, id: WindowId) -> bool {

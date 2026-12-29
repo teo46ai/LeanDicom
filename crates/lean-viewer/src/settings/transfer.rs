@@ -724,8 +724,8 @@ mod tests {
         let s = e.s();
         assert_eq!((s.theme, s.scale, s.mouse.zoom), ("professional", 100, 100));
         assert_eq!(s.keys.preset(3), Chord::parse("F9"));
-        // An old file does not list the save group or the tiled-slices tool: the personal order is
-        // kept, and the two are added once.
+        // An old file does not list the save group or the later tools: the personal order is
+        // kept, and the tools that came later are added once.
         assert_eq!(
             s.toolbar.slots(),
             [
@@ -738,6 +738,7 @@ mod tests {
                 "cinematic",
                 "vessel",
                 "endo",
+                "volumetry",
                 "|",
                 "save"
             ]

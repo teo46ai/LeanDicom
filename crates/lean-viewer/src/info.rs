@@ -53,7 +53,7 @@ fn civil(days: i64) -> (i32, u32, u32) {
     ((yoe + era * 400 + i64::from(m <= 2)) as i32, m, d)
 }
 
-fn parse_date(raw: &str) -> Option<(i32, u32, u32)> {
+pub(crate) fn parse_date(raw: &str) -> Option<(i32, u32, u32)> {
     let t = raw.trim();
     if t.len() != 8 || !t.bytes().all(|b| b.is_ascii_digit()) {
         return None;

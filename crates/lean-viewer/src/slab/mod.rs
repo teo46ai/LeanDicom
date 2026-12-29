@@ -227,30 +227,21 @@ impl Hub {
         // The last references to a large volume are not dropped on the interface thread.
         lean_mpr::reaper::dispose((w.volume.take(), w.volume3d.take()));
         // Same rule as MPR (09G.2): a Vulkan surface is kept hidden, after it shows nothing.
-        if w.presenter.info.backend == "Vulkan" && !w.presenter.lost() {
-            let SlabWindow {
-                window,
-                mut presenter,
-                ..
-            } = *w;
-            presenter.clear_image(0);
-            let mut blank = UiPaint {
-                jobs: Vec::new(),
-                textures: Default::default(),
-                pixels_per_point: window.scale_factor() as f32,
-            };
-            let cleared = matches!(presenter.present(&mut blank, &[]), Presented::Yes);
-            window.set_visible(false);
-            if cleared {
-                window.set_title(TITLE);
-                self.parked = Some((window, presenter));
-            }
-        }
+        let SlabWindow {
+            window, presenter, ..
+        } = *w;
+        self.parked = presenter.park(window, TITLE);
     }
 
     #[doc(hidden)]
     pub fn parked_blank(&self) -> Option<bool> {
         self.parked.as_ref().map(|(_, p)| p.last_present == (0, 0))
+    }
+
+    /// Diagnostics: a closed window is kept to be used again (Vulkan).
+    #[doc(hidden)]
+    pub fn keeps_window(&self) -> bool {
+        self.parked.is_some()
     }
 
     pub fn is_parked(&self, id: WindowId) -> bool {

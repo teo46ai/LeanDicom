@@ -113,7 +113,7 @@ are not supported either. ADC maps are shown when the file holds them; they are 
 | Colors of every encoding, wrong channel order, neighbouring frames, refusals | `crates/lean-dicom/tests/enhanced_color.rs` |
 | The window: 43 checks read from the pixels on screen; 11 for one color file | `--enhanced-smoke FOLDER`, `--enhanced-smoke FILE` |
 | Independent samples written and read with pydicom | `tools/14c/enhanced.py` |
-| Seven deliberate mistakes, each caught by a test | `tools/14c/mutate.py` |
+| Thirteen deliberate mistakes, each caught by a test | `tools/14c/mutate.py` |
 
 ## Measurements
 

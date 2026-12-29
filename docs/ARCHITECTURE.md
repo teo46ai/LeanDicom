@@ -45,6 +45,8 @@ layer and is drawn apart for that reason.
 | `lean-volume` | Volumes on the CPU: MPR sampling, slabs, surface and volume rendering, vessel and airway analysis | none |
 | `lean-series-volume` | Decides whether a series can become a volume, and builds it | none |
 | `lean-mpr` | MPR session: three linked planes with one cursor in patient coordinates | none |
+| `lean-volumetry` | Segmentation and measuring: masks, tools, measurements, surfaces, undo, project files, DICOM Segmentation and NIfTI | none |
+| `lean-deflate` | gzip for NIfTI files | none |
 | `lean-viewer` | The program: windows, toolbar, panes, tools, settings, self-checks | `egui`, `egui-winit`, `egui-wgpu`, `winit`, `wgpu` |
 
 The complete list of packages, with versions and licenses, is in

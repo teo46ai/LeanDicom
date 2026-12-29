@@ -22,7 +22,8 @@
              "docs/INDEXING.md", "docs/MEMORY_POLICY.md", "docs/PHANTOM_TESTS.md", "docs/PIXEL_CACHE.md",
              "docs/PREFETCH_POLICY.md", "docs/PRESENTATION_MODEL.md", "docs/RESOURCE_MANAGER.md", "docs/SERIES_GROUPING.md",
              "docs/SERIES_TEST_MATRIX.md", "docs/UI_ARCHITECTURE.md", "docs/WINDOWS_MEMORY_PROVIDER.md",
-             "docs/CINEMATIC_RENDER_12F.md", "docs/CINEMATIC_RENDER_12F1.md", "docs/VESSEL_ANALYSIS_12G.md",
+             "docs/CINEMATIC_RENDER_12F.md", "docs/CINEMATIC_RENDER_12F1.md", "docs/VESSEL_ANALYSIS_12G.md", "docs/VOLUMETRY.md", "docs/SEGMENTATION_ALGORITHMS.md",
+             "docs/VOLUMETRY_VALIDATION.md", "docs/VOLUMETRY_PERFORMANCE.md",
              "docs/VESSEL_ANALYSIS_12G1.md", "docs/VIRTUAL_ENDOSCOPY_12H.md", "docs/VOLUME_RENDERING_09I.md",
              "docs/release/README-windows.txt", "docs/release/MICROSOFT-RUNTIME.txt", "docs/release/RELEASE_BODY.md"]},
   {"class": "tools", "why": "the audits and the release can be repeated by anyone; the icon generator with its drawings; the helper one test calls",
@@ -31,7 +32,7 @@
              "tools/icon_provenance.py",
              "tools/test_license_audit.py", "tools/test_license_review.py", "tools/test_release.py",
              "tools/license_approvals.json", "tools/license_policy.json", "tools/license_notice_review.json",
-             "tools/license_extra_notices.json", "tools/10a/*", "tools/14a/*", "tools/14b/*", "tools/14c/*", "tools/14c1/*", "tools/cleanup.py", "tools/test_cleanup.py", "tools/feature_matrix.py", "tools/update_key.ps1", "tools/windows_release.py", "tools/windows_package_test.ps1", "tools/pydicom_dump.py"]}
+             "tools/license_extra_notices.json", "tools/10a/*", "tools/14a/*", "tools/14b/*", "tools/14c/*", "tools/14c1/*", "tools/14d/*", "tools/cleanup.py", "tools/test_cleanup.py", "tools/feature_matrix.py", "tools/update_key.ps1", "tools/windows_release.py", "tools/windows_package_test.ps1", "tools/pydicom_dump.py"]}
  ],
  "exclude": [
   {"why": "compiled Python", "paths": ["*/__pycache__/*", "*.pyc"]},

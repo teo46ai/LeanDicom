@@ -46,6 +46,7 @@ display only.
 | Start-up error | `%LOCALAPPDATA%\LeanDicom-RS\baslatma-hatasi.txt` | the reason the program could not start; written only then |
 | Exported settings | the folder you choose | the same contents as the settings file |
 | Saved images and exported DICOM files | the folder you choose | see below |
+| Segmentations, surfaces and measurements | the folder you choose | see below |
 
 The file names keep the wording of earlier versions so that existing installations keep working.
 `--prefs-dir <folder>` moves these files to another folder; `--no-prefs` neither reads nor writes
@@ -60,6 +61,13 @@ date and UID in them is in the copies. The program asks for confirmation before 
 with patient and study data. With the overlay off, text that is part of the pixels remains:
 ultrasound, secondary capture, dose reports and scanned documents often carry burned-in names.
 The program cannot detect or remove burned-in text.
+
+**Volumetry.** A project file (`.ldseg`) holds the DICOM identifiers of the images, the date of the examination and
+the names you gave the segments, but no patient name and no patient number. A DICOM Segmentation holds the
+identifiers too; with **Include patient and study details** also name, number and birth date. Neither is
+anonymous: with the identifiers an archive finds the patient. NIfTI, surfaces, CSV and JSON hold no
+identifiers of the images, but the names of your segments; a face can be recognized in a surface of
+the skin.
 
 File names proposed for saved files are neutral: they do not contain the patient name or ID.
 

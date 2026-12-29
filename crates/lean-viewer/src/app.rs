@@ -150,6 +150,8 @@ pub struct Options {
     pub cinematic_run: Option<crate::cinematic::check::Run>,
     /// 12G: `--vessel-show`, `--vessel-smoke`, `--vessel-bench`.
     pub vessel_run: Option<crate::vessel::check::Run>,
+    /// 14D: `--volumetry-show`, `--volumetry-smoke`, `--volumetry-bench`.
+    pub volumetry_run: Option<crate::volumetry::check::Run>,
     /// 12H: `--endoscopy-show`, `--endoscopy-smoke`, `--endoscopy-bench`.
     pub endo_run: Option<crate::endo::check::Run>,
     /// 09I: `--volume-show`, `--volume-smoke`, `--volume-bench`.
@@ -243,6 +245,8 @@ pub enum Ev {
     Cinematic,
     /// Vessel Analysis: volume progress or a finished job.
     Vessel,
+    /// Volumetry: volume progress or a finished job.
+    Volumetry,
     /// Virtual Endoscopy: volume progress, a finished job or a drawn preview.
     Endo,
     Open(Box<OpenEvent>),
@@ -511,6 +515,8 @@ pub enum Act {
     Cinematic,
     /// 12G: Vessel Analysis window.
     Vessel,
+    /// 14D: Volumetry window.
+    Volumetry,
     /// 12H: Virtual Endoscopy window.
     Endo,
     /// The settings window (KEY-V-19).
@@ -609,6 +615,7 @@ pub struct App {
     pub slab: crate::slab::Hub,
     pub cinematic: crate::cinematic::Hub,
     pub vessel: crate::vessel::Hub,
+    pub volumetry: crate::volumetry::Hub,
     pub endo: crate::endo::Hub,
     slab_click: crate::slab::DoubleClick,
     pub manager: Arc<ResourceManager>,
@@ -1067,6 +1074,12 @@ impl App {
                 options.volume_size,
                 options.slab_shots.clone(),
             ))
+        } else if let Some(run) = options.volumetry_run {
+            Some(crate::slab::check::SlabCheck::volumetry(
+                run,
+                options.volume_size,
+                options.slab_shots.clone(),
+            ))
         } else if let Some(run) = options.cinematic_run {
             let (side, slices) = options.volume_size;
             Some(crate::slab::check::SlabCheck::cinematic(
@@ -1099,6 +1112,7 @@ impl App {
         let enter_3d = options.volume_run.is_some()
             || options.cinematic_run.is_some()
             || options.vessel_run.is_some()
+            || options.volumetry_run.is_some()
             || options.endo_run.is_some()
             || options.slab_smoke.is_none()
                 && options.slab_latency.is_none()
@@ -1168,6 +1182,7 @@ impl App {
             },
             cinematic: Default::default(),
             vessel: Default::default(),
+            volumetry: Default::default(),
             endo: Default::default(),
             slab_click: Default::default(),
             reclaim,
@@ -1386,6 +1401,7 @@ impl App {
             self.slab.restyle();
             self.cinematic.restyle();
             self.vessel.restyle();
+            self.volumetry.restyle();
             self.endo.restyle();
             self.styled = true;
         }
@@ -1663,6 +1679,15 @@ impl App {
     pub fn remember_window(&self) {
         if let (Some(dir), Some(place)) = (self.window_dir(), self.place) {
             crate::winpos::save(dir, place);
+        }
+        let open = self
+            .volumetry
+            .window
+            .as_ref()
+            .and_then(|w| w.state.as_ref());
+        let plan = open.map(|s| &s.plan).or(self.volumetry.plan.as_ref());
+        if let (Some(dir), Some(plan)) = (self.window_dir(), plan) {
+            crate::winpos::save_volumetry(dir, plan);
         }
     }
 
@@ -1981,6 +2006,7 @@ impl App {
         self.slab.close_study(&indexes);
         self.cinematic.close_study(&indexes);
         self.vessel.close_study(&indexes);
+        self.volumetry.close_study(&indexes);
         self.endo.close_study(&indexes);
         self.clear_study_measurements();
         self.ink_clear_all();
@@ -3563,6 +3589,7 @@ impl App {
             Act::Mip => self.request_mip(),
             Act::Cinematic => self.request_cinematic(),
             Act::Vessel => self.request_vessel(),
+            Act::Volumetry => self.request_volumetry(),
             Act::Endo => self.request_endo(),
             Act::Fit => {
                 self.disarm_fine();
@@ -4379,6 +4406,7 @@ impl App {
             self.slab.close();
             self.cinematic.close();
             self.vessel.close();
+            self.volumetry.close();
             self.endo.close();
             true
         } else {
@@ -5358,6 +5386,8 @@ impl App {
         self.slab.set_gpu(None);
         self.vessel.close();
         self.vessel.discard_parked();
+        self.volumetry.close();
+        self.volumetry.discard_parked();
         self.endo.close();
         self.endo.discard_parked();
         self.endo.set_gpu(None);
@@ -5713,7 +5743,7 @@ impl App {
     }
 
     /// The series of the active pane as a volume view opens it.
-    fn view_want(&self, k: usize) -> Option<crate::mpr::Want> {
+    pub(crate) fn view_want(&self, k: usize) -> Option<crate::mpr::Want> {
         let study = self.study.as_ref()?;
         let stack = &study.stacks()[k];
         let key = stack.volume.clone()?;
@@ -5808,6 +5838,12 @@ impl App {
         let Some(want) = self.view_want(k) else {
             return;
         };
+        // A window that shows an error is closed and tried again.
+        if (self.slab.window.as_ref())
+            .is_some_and(|w| matches!(w.phase, crate::slab::Phase::Failed(_)))
+        {
+            self.slab.close();
+        }
         if self
             .slab
             .window
@@ -5904,6 +5940,12 @@ impl App {
         let Some(want) = self.view_want(k) else {
             return;
         };
+        // A window that shows an error is closed and tried again.
+        if (self.cinematic.window.as_ref())
+            .is_some_and(|w| matches!(w.phase, crate::cinematic::Phase::Failed(_)))
+        {
+            self.cinematic.close();
+        }
         if let Some(w) = self.cinematic.window.as_ref()
             && w.series == want.key
         {
@@ -5932,6 +5974,12 @@ impl App {
         let Some(want) = self.view_want(k) else {
             return;
         };
+        // A window that shows an error is closed and tried again.
+        if (self.vessel.window.as_ref())
+            .is_some_and(|w| matches!(w.phase, crate::vessel::Phase::Failed(_)))
+        {
+            self.vessel.close();
+        }
         let want = crate::slab::Want {
             index: want.index,
             key: want.key,
@@ -6014,6 +6062,116 @@ impl App {
             w.on_event(event, &mut self.slab_click);
         }
         self.vessel_service(el);
+        self.volumetry_service(el);
+        self.endo_service(el);
+    }
+
+    /// The active pane's series in the Volumetry window. An open window keeps its series: a
+    /// change is offered there and made by the user.
+    pub fn request_volumetry(&mut self) {
+        let Some(k) = self.mpr_stack() else { return };
+        if !self.mpr_regular_enabled() {
+            self.status = self.mpr_reason();
+            return;
+        }
+        let Some(want) = self.view_want(k) else {
+            return;
+        };
+        // A window that shows an error is closed and tried again.
+        if (self.volumetry.window.as_ref())
+            .is_some_and(|w| matches!(w.phase, crate::volumetry::Phase::Failed(_)))
+        {
+            self.volumetry.close();
+        }
+        let want = crate::slab::Want {
+            index: want.index,
+            key: want.key,
+            label: want.label,
+            window: want.window,
+            invert: want.invert,
+            start: want.start,
+        };
+        match self.volumetry.window.as_mut() {
+            Some(w) => {
+                w.offer(want);
+                w.window.focus_window();
+            }
+            None => self.volumetry.want = Some(want),
+        }
+    }
+
+    fn volumetry_service(&mut self, el: &ActiveEventLoop) {
+        if self.volumetry.window.is_some() && self.presenter.as_ref().is_some_and(Presenter::lost) {
+            self.recover();
+        }
+        if let Some(w) = self.volumetry.window.as_mut() {
+            w.tick();
+            if let Some(next) = w.accepted.take() {
+                self.volumetry.close();
+                self.volumetry.want = Some(*next);
+            } else if w.close_requested {
+                self.volumetry.close();
+            }
+        }
+        let Some(mut want) = self.volumetry.want.take() else {
+            return;
+        };
+        let Some(presenter) = &self.presenter else {
+            self.status = "The display is not ready for Volumetry".into();
+            return;
+        };
+        let provider = self
+            .mpr
+            .provider(&self.manager, self.reclaim.get().cloned());
+        self.volumes.get_or_init(|| Arc::downgrade(&provider));
+        // MONOCHROME1 is drawn inverted; the values stay calibrated.
+        if let Ok(plan) = lean_series_volume::assess(&want.index, &want.key) {
+            want.invert ^= plan.monochrome1;
+        }
+        if self.volumetry.plan.is_none() {
+            self.volumetry.plan = self.window_dir().and_then(crate::winpos::volumetry);
+        }
+        let opened = self.volumetry.open(
+            want,
+            el,
+            self.proxy.clone(),
+            presenter,
+            self.manager.clone(),
+            self.font.clone(),
+            &provider,
+            self.options.mpr_size,
+            self.window.as_ref().is_some_and(|w| w.is_maximized()),
+        );
+        if let Err(e) = opened {
+            self.volumetry.last_error = e.clone();
+            self.fail(e);
+        }
+        if let Some(w) = self.volumetry.window.as_mut() {
+            w.files.shell = Some(self.shell.clone());
+            w.files.owner = owner_of(&w.window);
+        }
+    }
+
+    fn volumetry_poll(&mut self) {
+        if let Some(w) = &mut self.volumetry.window
+            && w.poll()
+        {
+            w.redraw();
+        }
+    }
+
+    fn volumetry_event(&mut self, el: &ActiveEventLoop, event: WindowEvent) {
+        if let Some(w) = &self.volumetry.window
+            && !w.typing()
+            && let Some(act) = self.aux_key(&event, w.winit_modifiers())
+            && self.aux_command(crate::saving::Origin::Volumetry, &act)
+        {
+            return;
+        }
+        if let Some(w) = &mut self.volumetry.window {
+            w.on_event(event, &mut self.slab_click);
+        }
+        self.volumetry_service(el);
         self.endo_service(el);
     }
 
@@ -6028,6 +6186,12 @@ impl App {
         let Some(want) = self.view_want(k) else {
             return;
         };
+        // A window that shows an error is closed and tried again.
+        if (self.endo.window.as_ref())
+            .is_some_and(|w| matches!(w.phase, crate::endo::Phase::Failed(_)))
+        {
+            self.endo.close();
+        }
         let want = crate::slab::Want {
             index: want.index,
             key: want.key,
@@ -6226,6 +6390,15 @@ impl App {
                     w.redraw();
                 }
             }
+            Origin::Volumetry => {
+                if let Some(w) = self.volumetry.window.as_mut() {
+                    match kind {
+                        ExportKind::Png => w.save.asked = Some(Instant::now()),
+                        ExportKind::Dicom => w.file(crate::volumetry::files::Do::Save),
+                    }
+                    w.redraw();
+                }
+            }
             Origin::Endo => {
                 if let Some(w) = self.endo.window.as_mut() {
                     match kind {
@@ -6279,6 +6452,14 @@ impl App {
                 _ => return false,
             },
             Origin::Vessel => match (act, self.vessel.window.as_mut()) {
+                (Act::Fit, Some(w)) => w.fit(),
+                (Act::Undo, Some(w)) => w.undo(),
+                (Act::Invert, Some(w)) => w.invert(),
+                (Act::Reset, Some(w)) => w.reset_window(),
+                (Act::Preset(r), Some(w)) => w.preset(*r),
+                _ => return false,
+            },
+            Origin::Volumetry => match (act, self.volumetry.window.as_mut()) {
                 (Act::Fit, Some(w)) => w.fit(),
                 (Act::Undo, Some(w)) => w.undo(),
                 (Act::Invert, Some(w)) => w.invert(),
@@ -6405,6 +6586,7 @@ impl ApplicationHandler<Ev> for App {
             Ev::Slab => self.slab_poll(),
             Ev::Cinematic => self.cinematic_poll(),
             Ev::Vessel => self.vessel_poll(),
+            Ev::Volumetry => self.volumetry_poll(),
             Ev::Endo => self.endo_poll(),
             Ev::Font(Ok(bytes)) => {
                 self.times.font = Some(self.ms());
@@ -6445,6 +6627,7 @@ impl ApplicationHandler<Ev> for App {
         self.slab_service(el);
         self.cinematic_service(el);
         self.vessel_service(el);
+        self.volumetry_service(el);
         self.endo_service(el);
         self.peak_reserved = self.peak_reserved.max(self.reserved());
     }
@@ -6493,6 +6676,15 @@ impl ApplicationHandler<Ev> for App {
             return;
         }
         if self
+            .volumetry
+            .window
+            .as_ref()
+            .is_some_and(|m| m.window.id() == _id)
+        {
+            self.volumetry_event(el, event);
+            return;
+        }
+        if self
             .endo
             .window
             .as_ref()
@@ -6505,6 +6697,7 @@ impl ApplicationHandler<Ev> for App {
             || self.slab.is_parked(_id)
             || self.cinematic.is_parked(_id)
             || self.vessel.is_parked(_id)
+            || self.volumetry.is_parked(_id)
             || self.endo.is_parked(_id)
         {
             return;
@@ -6695,6 +6888,7 @@ impl ApplicationHandler<Ev> for App {
         self.slab_service(el);
         self.cinematic_service(el);
         self.vessel_service(el);
+        self.volumetry_service(el);
         self.endo_service(el);
         self.update_service();
         let saving = self.save_service();
@@ -6830,6 +7024,7 @@ impl ApplicationHandler<Ev> for App {
                 let cinematic = self.cinematic.window.as_mut().and_then(|w| w.tick());
                 let cine = self.cine.wake();
                 let vessel = self.vessel.window.as_mut().and_then(|w| w.tick());
+                let volumetry = self.volumetry.window.as_mut().and_then(|w| w.tick());
                 let endo = self.endo.window.as_mut().and_then(|w| w.tick());
                 let owed = self.moved_at.filter(|_| self.exposed).map(|t| t + MOVING);
                 match [
@@ -6840,6 +7035,7 @@ impl ApplicationHandler<Ev> for App {
                     slab,
                     cinematic,
                     vessel,
+                    volumetry,
                     endo,
                     cine,
                     saving,

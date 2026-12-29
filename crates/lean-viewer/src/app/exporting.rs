@@ -397,6 +397,7 @@ impl App {
             && self.slab.shots.is_empty()
             && self.cinematic.shots.is_empty()
             && self.vessel.shots.is_empty()
+            && self.volumetry.shots.is_empty()
             && self.endo.shots.is_empty())
             || self.mpr.window.as_ref().is_some_and(|w| form(&w.save))
             || self.slab.window.as_ref().is_some_and(|w| form(&w.save))
@@ -406,6 +407,11 @@ impl App {
                 .as_ref()
                 .is_some_and(|w| form(&w.save))
             || self.vessel.window.as_ref().is_some_and(|w| form(&w.save))
+            || self
+                .volumetry
+                .window
+                .as_ref()
+                .is_some_and(|w| form(&w.save))
             || self.endo.window.as_ref().is_some_and(|w| form(&w.save))
             || self
                 .export_form
@@ -440,6 +446,12 @@ impl App {
                     w.redraw();
                 }
             }
+            Origin::Volumetry => {
+                if let Some(w) = self.volumetry.window.as_mut() {
+                    w.save.note = text.clone();
+                    w.redraw();
+                }
+            }
             Origin::Endo => {
                 if let Some(w) = self.endo.window.as_mut() {
                     w.save.note = text.clone();
@@ -458,6 +470,7 @@ impl App {
             self.slab.window.as_mut().map(|w| &mut w.save),
             self.cinematic.window.as_mut().map(|w| &mut w.save),
             self.vessel.window.as_mut().map(|w| &mut w.save),
+            self.volumetry.window.as_mut().map(|w| &mut w.save),
             self.endo.window.as_mut().map(|w| &mut w.save),
         ]
         .into_iter()
@@ -474,6 +487,7 @@ impl App {
             self.slab.lost_save.take(),
             self.cinematic.lost_save.take(),
             self.vessel.lost_save.take(),
+            self.volumetry.lost_save.take(),
             self.endo.lost_save.take(),
         ];
         for why in lost.into_iter().flatten() {
@@ -485,6 +499,7 @@ impl App {
                 .or_else(|| self.slab.shots.pop())
                 .or_else(|| self.cinematic.shots.pop())
                 .or_else(|| self.vessel.shots.pop())
+                .or_else(|| self.volumetry.shots.pop())
                 .or_else(|| self.endo.shots.pop());
             self.png_shot = (closed.map(Box::new))
                 .or_else(|| self.mpr.window.as_mut().and_then(|w| w.save.shot.take()))
@@ -496,6 +511,12 @@ impl App {
                         .and_then(|w| w.save.shot.take())
                 })
                 .or_else(|| self.vessel.window.as_mut().and_then(|w| w.save.shot.take()))
+                .or_else(|| {
+                    self.volumetry
+                        .window
+                        .as_mut()
+                        .and_then(|w| w.save.shot.take())
+                })
                 .or_else(|| self.endo.window.as_mut().and_then(|w| w.save.shot.take()));
         }
         let busy = self.export_busy();
@@ -504,6 +525,7 @@ impl App {
             Origin::Slab,
             Origin::Cinematic,
             Origin::Vessel,
+            Origin::Volumetry,
             Origin::Endo,
         ] {
             let (save, view, series, handle) = match origin {
@@ -520,6 +542,18 @@ impl App {
                     None => continue,
                 },
                 Origin::Vessel => match self.vessel.window.as_mut() {
+                    Some(w) => {
+                        let view = w.save.asked.and_then(|_| w.save_view());
+                        (
+                            &mut w.save,
+                            view,
+                            w.series.clone(),
+                            super::owner_of(&w.window),
+                        )
+                    }
+                    None => continue,
+                },
+                Origin::Volumetry => match self.volumetry.window.as_mut() {
                     Some(w) => {
                         let view = w.save.asked.and_then(|_| w.save_view());
                         (
@@ -633,6 +667,13 @@ impl App {
                 }
                 Origin::Vessel => {
                     if let Some(w) = self.vessel.window.as_mut() {
+                        w.release();
+                        w.save.form = Some(form);
+                        w.redraw();
+                    }
+                }
+                Origin::Volumetry => {
+                    if let Some(w) = self.volumetry.window.as_mut() {
                         w.release();
                         w.save.form = Some(form);
                         w.redraw();

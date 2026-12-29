@@ -80,13 +80,33 @@ pub fn load(dir: &Path) -> Option<Place> {
 
 /// Writes only if it changed; an error does not matter (the next start has the default size).
 pub fn save(dir: &Path, place: Place) {
-    if load(dir) == Some(place) || std::fs::create_dir_all(dir).is_err() {
+    if load(dir) != Some(place) {
+        write(dir, FILE_NAME, &place.render());
+    }
+}
+
+/// The layout of the Volumetry window, one short line beside the place of the main window.
+const VOLUMETRY: &str = "volumetry.txt";
+
+pub fn volumetry(dir: &Path) -> Option<crate::volumetry::views::Plan> {
+    let path = dir.join(VOLUMETRY);
+    let small = std::fs::metadata(&path).is_ok_and(|m| m.is_file() && m.len() <= 256);
+    let text = small.then(|| std::fs::read_to_string(path).ok())??;
+    crate::volumetry::views::Plan::read(text.trim())
+}
+
+pub fn save_volumetry(dir: &Path, plan: &crate::volumetry::views::Plan) {
+    if volumetry(dir).map(|p| p.text()) != Some(plan.text()) {
+        write(dir, VOLUMETRY, &plan.text());
+    }
+}
+
+fn write(dir: &Path, name: &str, text: &str) {
+    if std::fs::create_dir_all(dir).is_err() {
         return;
     }
-    let tmp = dir.join(format!("{FILE_NAME}.{}.tmp", std::process::id()));
-    if std::fs::write(&tmp, place.render()).is_ok()
-        && std::fs::rename(&tmp, dir.join(FILE_NAME)).is_ok()
-    {
+    let tmp = dir.join(format!("{name}.{}.tmp", std::process::id()));
+    if std::fs::write(&tmp, text).is_ok() && std::fs::rename(&tmp, dir.join(name)).is_ok() {
         return;
     }
     let _ = std::fs::remove_file(&tmp);
@@ -130,6 +150,19 @@ mod tests {
         assert!(!Place { y: -400, ..P }.reachable(&two));
         assert!(!Place { y: 1070, ..P }.reachable(&two));
         assert!(!P.reachable(&[]));
+    }
+
+    #[test]
+    fn the_layout_of_the_volumetry_window_round_trips() {
+        use crate::volumetry::views::{Layout, Plan};
+        let dir = std::env::temp_dir().join(format!("lean-winpos-v-{}", std::process::id()));
+        assert!(volumetry(&dir).is_none());
+        let plan = Plan::of(Layout::ALL[6]);
+        save_volumetry(&dir, &plan);
+        assert_eq!(volumetry(&dir).map(|p| p.text()), Some(plan.text()));
+        std::fs::write(dir.join(VOLUMETRY), "quad aacc 1 2 3").unwrap();
+        assert!(volumetry(&dir).is_none(), "nonsense gives the default");
+        let _ = std::fs::remove_dir_all(dir);
     }
 
     #[test]

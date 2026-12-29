@@ -23,17 +23,6 @@ pub enum V {
 
 impl V {
     pub const SOURCE: [Self; 3] = [Self::Axial, Self::Coronal, Self::Sagittal];
-    pub const ALL: [Self; 9] = [
-        Self::Axial,
-        Self::Sagittal,
-        Self::Coronal,
-        Self::Overview,
-        Self::CprA,
-        Self::CprB,
-        Self::Section,
-        Self::Before,
-        Self::After,
-    ];
 
     pub fn id(self) -> u64 {
         self as u64

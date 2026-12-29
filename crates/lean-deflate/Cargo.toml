@@ -1,0 +1,6 @@
+[package]
+name = "lean-deflate"
+version = "0.3.0"
+edition = "2024"
+license.workspace = true
+publish = false

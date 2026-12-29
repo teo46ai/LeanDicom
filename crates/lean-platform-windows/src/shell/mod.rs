@@ -18,5 +18,5 @@ mod folder;
 mod owner;
 
 pub use clipboard::{ClipError, read_path_text, write_text};
-pub use folder::{PickError, pick_folder};
+pub use folder::{PickError, pick_file, pick_folder};
 pub use owner::Owner;

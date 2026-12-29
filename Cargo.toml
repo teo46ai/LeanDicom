@@ -1,13 +1,13 @@
 [package]
 name = "lean-pixel"
-version = "0.2.1"
+version = "0.3.0"
 edition = "2024"
 publish = false
 license.workspace = true
 
 [workspace]
 resolver = "3"
-members = ["crates/lean-geometry", "crates/lean-dicom", "crates/lean-index", "crates/lean-resources", "crates/lean-platform-windows", "crates/lean-decode", "crates/lean-render", "crates/lean-gpu", "crates/lean-viewer", "crates/lean-jpeg-ll", "crates/lean-jpeg-baseline", "crates/lean-jpeg-ls", "crates/lean-jpeg2000", "crates/lean-update", "crates/lean-volume", "crates/lean-series-volume", "crates/lean-mpr"]
+members = ["crates/lean-geometry", "crates/lean-dicom", "crates/lean-index", "crates/lean-resources", "crates/lean-platform-windows", "crates/lean-decode", "crates/lean-render", "crates/lean-gpu", "crates/lean-viewer", "crates/lean-jpeg-ll", "crates/lean-jpeg-baseline", "crates/lean-jpeg-ls", "crates/lean-jpeg2000", "crates/lean-update", "crates/lean-deflate", "crates/lean-volume", "crates/lean-series-volume", "crates/lean-mpr", "crates/lean-volumetry"]
 
 [workspace.package]
 # The project's own code. Dependencies stay under their own licenses (THIRD_PARTY_NOTICES.md).

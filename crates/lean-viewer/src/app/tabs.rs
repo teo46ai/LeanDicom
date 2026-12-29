@@ -529,6 +529,7 @@ impl App {
         self.slab.close_series(own);
         self.cinematic.close_series(own);
         self.vessel.close_series(own);
+        self.volumetry.close_series(own);
         self.endo.close_series(own);
         if self.dialog == Some(super::Dialog::Info) {
             self.dialog = None;
