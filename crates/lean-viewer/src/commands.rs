@@ -418,6 +418,7 @@ pub fn commands() -> &'static [Command] {
             c("mpr", "MPR — Multiplanar Reconstruction", Act::Mpr, None),
             c("mip", "3D / MIP / MinIP Window", Act::Mip, None),
             c("cinematic", "Cinematic Render Window", Act::Cinematic, None),
+            c("volumetry", "Volumetry Window", Act::Volumetry, None),
             c("vessel", "Vessel Analysis Window", Act::Vessel, None),
             c("endo", "Virtual Endoscopy Window", Act::Endo, None),
             c("preset.auto", "Preset: DICOM / Auto", p(0), None),
@@ -530,7 +531,7 @@ pub fn group_of(id: &str) -> usize {
         "preset" => 5,
         "layout" | "equalize" | "lines" | "series" | "tab" | "pane" | "picker" | "sync"
         | "panel" => 6,
-        "mpr" | "mip" | "cinematic" | "vessel" | "endo" => 7,
+        "mpr" | "mip" | "volumetry" | "cinematic" | "vessel" | "endo" => 7,
         _ => 8,
     }
 }

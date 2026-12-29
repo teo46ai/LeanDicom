@@ -350,6 +350,12 @@ const ITEMS: &[Item] = &[
     ),
     item(Icon::Text(MIP_TEXT), MIP_TEXT, Some(Act::Mip), 3),
     item(
+        Icon::Text(VOLUMETRY_TEXT),
+        VOLUMETRY_TEXT,
+        Some(Act::Volumetry),
+        3,
+    ),
+    item(
         Icon::Text(CINEMATIC_TEXT),
         CINEMATIC_TEXT,
         Some(Act::Cinematic),
@@ -422,6 +428,7 @@ fn tool_id(it: &Item) -> Option<&'static str> {
         Icon::Text("MPR") => "mpr",
         Icon::Text(CINEMATIC_TEXT) => "cinematic",
         Icon::Text(VESSEL_TEXT) => "vessel",
+        Icon::Text(VOLUMETRY_TEXT) => "volumetry",
         Icon::Text(ENDO_TEXT) => "endo",
         Icon::Text(_) => "mip",
         Icon::Gear => "settings",
@@ -500,6 +507,7 @@ pub(crate) const MIP_TEXT: &str = "3D / MIP / MinIP";
 /// A separate window, a separate button.
 pub(crate) const CINEMATIC_TEXT: &str = crate::cinematic::NAME;
 pub(crate) const VESSEL_TEXT: &str = crate::vessel::NAME;
+pub(crate) const VOLUMETRY_TEXT: &str = crate::volumetry::NAME;
 pub(crate) const ENDO_TEXT: &str = crate::endo::NAME;
 
 /// The technical text color of C++, `QColor(80, 216, 180, 235)`.
@@ -572,6 +580,7 @@ fn glyph(icon: Icon, last: Kind) -> Option<Glyph> {
         Icon::Text("MPR") => Glyph::Mpr,
         Icon::Text(CINEMATIC_TEXT) => Glyph::Cinematic,
         Icon::Text(VESSEL_TEXT) => Glyph::Vessel,
+        Icon::Text(VOLUMETRY_TEXT) => Glyph::Volumetry,
         Icon::Text(ENDO_TEXT) => Glyph::Endo,
         Icon::Text(_) => Glyph::Mip,
         Icon::Open => Glyph::FolderOpen,
@@ -654,6 +663,10 @@ fn tip(app: &App, it: &Item, on: bool) -> String {
             "Virtual Endoscopy (experimental) · virtual bronchoscopy: look from inside the airway \
              on CT and enter its branches"
         }
+        Some(Act::Volumetry) => {
+            "Volumetry (experimental) · mark structures by hand or with smart tools, see them in 3D \
+             and measure their volume"
+        }
         Some(Act::Vessel) => {
             "Vessel Analysis (experimental) · move along a vessel and examine cross-sections and \
              lumen measurements"
@@ -692,7 +705,7 @@ fn tip(app: &App, it: &Item, on: bool) -> String {
         format!("{what}\nUnavailable: {}", crate::app::COLOR_GRAY)
     } else if matches!(
         it.act,
-        Some(Act::Mpr | Act::Mip | Act::Cinematic | Act::Vessel | Act::Endo)
+        Some(Act::Mpr | Act::Mip | Act::Volumetry | Act::Cinematic | Act::Vessel | Act::Endo)
     ) {
         format!("{what}\nUnavailable: {}", app.mpr_reason())
     } else {
@@ -715,6 +728,7 @@ fn selected(app: &App, act: Option<Act>) -> bool {
         Some(Act::Mip) => app.slab.window.is_some(),
         Some(Act::Cinematic) => app.cinematic.window.is_some(),
         Some(Act::Vessel) => app.vessel.window.is_some(),
+        Some(Act::Volumetry) => app.volumetry.window.is_some(),
         Some(Act::Endo) => app.endo.window.is_some(),
         Some(Act::Cine) => app.cine.playing().is_some(),
         _ => false,
@@ -729,7 +743,9 @@ fn enabled(app: &App, act: Option<Act>) -> bool {
         Some(Act::Mpr) => app.mpr_enabled(),
         // MIP / MinIP / 3D only on a regular volume (the experimental variable-spacing path does
         // not open them).
-        Some(Act::Mip | Act::Cinematic | Act::Vessel | Act::Endo) => app.mpr_regular_enabled(),
+        Some(Act::Mip | Act::Volumetry | Act::Cinematic | Act::Vessel | Act::Endo) => {
+            app.mpr_regular_enabled()
+        }
         // While playing it can always be stopped.
         Some(Act::Cine) => app.cine.playing().is_some() || app.cine_blocked().is_none(),
         // No gray inversion in a color pane (the reason is in the tooltip).
@@ -861,7 +877,7 @@ fn menu_item(app: &mut App, ui: &mut Ui, it: &Item, acts: &mut Vec<Act>) {
 }
 
 /// Widths of the items. If the whole bar does not fit in `room`, "Cinematic Render" and "Vessel
-/// Analysis" drop their text and become icons only (the name is in the tooltip) and the groups move
+/// Analysis" drop their text (as does Volumetry) and become icons only (the name is in the tooltip) and the groups move
 /// closer; this way no other tool falls into the menu. If that is not enough, MPR and 3D / MIP /
 /// MinIP are reduced to icons too, in that order.
 fn bar_widths<'a>(ui: &Ui, items: impl Iterator<Item = &'a Item> + Clone, room: f32) -> Vec<f32> {
@@ -869,7 +885,9 @@ fn bar_widths<'a>(ui: &Ui, items: impl Iterator<Item = &'a Item> + Clone, room: 
     if widths.iter().sum::<f32>() > room {
         for (w, i) in widths.iter_mut().zip(items.clone()) {
             match i.icon {
-                Icon::Text(CINEMATIC_TEXT | VESSEL_TEXT | ENDO_TEXT) => *w = M.button,
+                Icon::Text(VOLUMETRY_TEXT | CINEMATIC_TEXT | VESSEL_TEXT | ENDO_TEXT) => {
+                    *w = M.button
+                }
                 Icon::Sep => *w = M.space[1],
                 _ => {}
             }
@@ -4831,6 +4849,22 @@ fn confirm_dialog(app: &mut App, kind: Dialog, ui: &mut Ui, acts: &mut Vec<Act>)
     if parts > 0 || !app.tabs.is_empty() {
         lines.push("Measurements and drawings are not kept.".into());
     }
+    let going: Vec<u64> = match kind {
+        Dialog::CloseApp => Vec::new(),
+        _ => (study.iter().flat_map(|s| s.parts()))
+            .filter(|p| !matches!(kind, Dialog::ClosePart(id) if p.id != id))
+            .map(|p| p.catalog.index.uid)
+            .collect(),
+    };
+    let lost =
+        |k: &lean_series_volume::SeriesRef| kind == Dialog::CloseApp || going.contains(&k.index);
+    if app.volumetry.unsaved(lost) {
+        lines.push(
+            "Segments of the Volumetry window are not saved; they will be lost. To keep them, \
+             save the project there first."
+                .into(),
+        );
+    }
     if kind == Dialog::CloseApp && app.settings.as_ref().is_some_and(|e| e.dirty()) {
         lines.push("The Settings window has unsaved changes; they will be lost too.".into());
     }
@@ -5105,9 +5139,21 @@ mod tests {
                 .size()
                 .x;
             assert!(width(ui, Icon::Text(MIP_TEXT)) >= text + M.icon + 2.0 * M.space[2]);
-            let icons = [MIP_TEXT, CINEMATIC_TEXT, VESSEL_TEXT, ENDO_TEXT]
-                .map(|t| glyph(Icon::Text(t), Kind::Length));
-            let own = [Glyph::Mip, Glyph::Cinematic, Glyph::Vessel, Glyph::Endo];
+            let icons = [
+                MIP_TEXT,
+                VOLUMETRY_TEXT,
+                CINEMATIC_TEXT,
+                VESSEL_TEXT,
+                ENDO_TEXT,
+            ]
+            .map(|t| glyph(Icon::Text(t), Kind::Length));
+            let own = [
+                Glyph::Mip,
+                Glyph::Volumetry,
+                Glyph::Cinematic,
+                Glyph::Vessel,
+                Glyph::Endo,
+            ];
             assert_eq!(icons, own.map(Some));
         });
         assert_eq!(glyph(Icon::SavePng, Kind::Length), Some(Glyph::ImageFile));

@@ -86,7 +86,7 @@ const PROFILE: &str = "Nöbet BT";
 /// The layout from before "Tile Slices" and "Cinematic Render" existed. When read, each is added
 /// once; because "3D / MIP / MinIP" is hidden in this layout, the second one goes to the end.
 const OLD_BAR: &str = "measure,open,|,scroll,window,zoom,|,preset,reset,|,grid,settings,|,save";
-const BAR: &str = "measure,open,|,scroll,window,zoom,|,preset,reset,|,grid,sheet,settings,|,save,cinematic,vessel,endo";
+const BAR: &str = "measure,open,|,scroll,window,zoom,|,preset,reset,|,grid,sheet,settings,|,save,cinematic,vessel,endo,volumetry";
 
 fn profile_id(app: &App) -> Option<u32> {
     app.prefs
@@ -902,7 +902,7 @@ impl GridCheck {
                      toolbar); no file is written",
                     crate::theme::current().name == "compact"
                         && app.toolbar.render()
-                            == "open,|,pan,|,settings,sheet,cinematic,vessel,endo,|,save"
+                            == "open,|,pan,|,settings,sheet,cinematic,vessel,endo,volumetry,|,save"
                         && file(app) == bytes
                         && scene(app) == was,
                 );

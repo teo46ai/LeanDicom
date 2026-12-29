@@ -3,7 +3,7 @@
 # LeanDicom
 
 **A local, GPU-accelerated DICOM viewer for Windows, written in Rust.**<br>
-2D viewing, linked MPR, MIP / MinIP, 3D surfaces and path-traced volume rendering.
+2D viewing, linked MPR, MIP / MinIP, segmentation and volumetry, 3D surfaces and path-traced volume rendering.
 
 [![CI](https://github.com/teo46ai/LeanDicom/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/teo46ai/LeanDicom/actions/workflows/ci.yml)
 [![Current version](https://img.shields.io/github/v/release/teo46ai/LeanDicom?label=version&color=2ea44f)](https://github.com/teo46ai/LeanDicom/releases/latest)
@@ -25,12 +25,21 @@
 
 LeanDicom opens a folder of DICOM files and shows it. There is no server and no account,
 and viewing works offline; only the check for updates, when you ask for it, contacts GitHub. *Four pictures on this page (Cinematic Render, Vessel Analysis, Virtual Endoscopy and
-MPR) show an anonymized CT study, used with permission. The other two show synthetic data generated
+MPR) show an anonymized CT study, used with permission. The others show synthetic data generated
 by the program itself.*
 
 ## Features
 
 <table>
+<tr>
+<td colspan="2" valign="top">
+<a href="docs/images/volumetry.png"><img src="docs/images/volumetry.png" alt="Volumetry: five colored segments of a generated abdomen on three linked slices and in 3D, with their volumes in a list and the measurements of one of them on the right"></a>
+<br><b>Volumetry</b> <sup>experimental</sup><br>
+Mark structures with brushes, contours, thresholds, region growing or a few seed strokes; correct them, measure
+them and compare them over time. DICOM Segmentation and NIfTI in and out, surfaces and tables out.
+<a href="docs/VOLUMETRY.md">How to use it</a> · <a href="docs/VOLUMETRY_VALIDATION.md">How exact it is, and where it fails</a>
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="docs/images/vessel-analysis.png"><img src="docs/images/vessel-analysis.png" alt="Vessel Analysis: straightened aorta in two directions, its cross-section with contour and a diameter curve"></a>
@@ -70,7 +79,8 @@ Presets and cutting tools.
 | **Export** | Save as PNG; Export DICOM (a copy of the source files) |
 | **Workspace** | Profiles, themes, toolbar layout, keyboard and mouse assignments |
 
-Experimental features have been checked with synthetic phantoms only. Studies are put in the same
+Experimental features have been checked with synthetic phantoms only, Volumetry also with seven cases of a public
+dataset. Studies are put in the same
 tab only when patient ID, issuer and birth date give a reliable match. Positions are never
 matched between different studies, because nothing proves that they share a coordinate system.
 
@@ -126,6 +136,7 @@ Read by the default build:
 - Enhanced CT and Enhanced MR objects, monochrome, one or many frames, uncompressed or in the lossless
   syntaxes above: grouped by phase, echo, b-value, direction, frame type and stack. What is and is not
   covered: [docs/ENHANCED.md](docs/ENHANCED.md)
+- Enhanced MR Color objects, 8-bit color in the encodings of the standard, as slices in 2D
 
 Color JPEG (`jpeg-color`), JPEG-LS (`jpeg-ls`) and JPEG 2000 (`jpeg-2000`) are features that are on
 by default. Color JPEG does not open monochrome JPEG. Two further
@@ -137,7 +148,7 @@ features are experimental and off by default:
 | `jpeg-baseline` | JPEG Baseline (`.50`) | lossy, 8-bit monochrome; no MPR, projections or 3D |
 
 Not read: HTJ2K, JPEG 2000 Part 2, MPEG, other JPEG processes, images with an ICC color profile, 16-bit
-color, Enhanced objects other than CT and MR, Big Endian and Deflated transfer syntaxes. Such files are listed as
+color, Enhanced objects other than CT, MR and MR Color, Big Endian and Deflated transfer syntaxes. Such files are listed as
 unsupported; they are not shown as something else.
 
 ## System Requirements
@@ -227,7 +238,7 @@ The data is in [CITATION.cff](CITATION.cff), for example:
 @software{leandicom,
   author  = {{teo46ai}},
   title   = {LeanDicom},
-  version = {0.2.0},
+  version = {0.3.0},
   year    = {2026},
   url     = {https://github.com/teo46ai/LeanDicom}
 }

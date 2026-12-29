@@ -117,7 +117,7 @@ fn window_memory(e: &mut Editor, ui: &mut Ui) {
             ui,
             "The main window opens where it was closed and at the same size; if it was maximized, \
              it stays maximized. If it was left on a display that is no longer connected, it \
-             opens at the default position.",
+             opens at the default position. The layout of the Volumetry window is remembered too.",
         );
     }
 }
@@ -375,8 +375,8 @@ pub fn mouse(e: &mut Editor, ui: &mut Ui) {
             "Reverse the wheel direction",
         )
         .on_hover_text(
-            "The slice and zoom directions reverse together; applies to the main window, MPR and \
-             3D / MIP / MinIP",
+            "The slice and zoom directions reverse together; applies to the main window, MPR, \
+             3D / MIP / MinIP and Volumetry",
         );
     }
     if e.on(Cat::Mouse, "Shift+wheel step") {
@@ -448,7 +448,7 @@ pub fn mouse(e: &mut Editor, ui: &mut Ui) {
             ui,
             "100% is the standard behavior. The factor applies to mouse movement only: \
              measurements, geometry and pixel values are not affected. The W/L sensitivity also \
-             applies in the MPR window. Pan follows the cursor one to one, so it has no setting; \
+             applies in the MPR and Volumetry windows. Pan follows the cursor one to one, so it has no setting; \
              the 3D rotation sensitivity is in the MPR and 3D section.",
         );
     }

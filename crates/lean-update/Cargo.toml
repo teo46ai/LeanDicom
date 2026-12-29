@@ -1,11 +1,12 @@
 [package]
 name = "lean-update"
-version = "0.2.1"
+version = "0.3.0"
 edition = "2024"
 license.workspace = true
 publish = false
 
 [dependencies]
+lean-deflate = { path = "../lean-deflate" }
 lean-platform-windows = { path = "../lean-platform-windows", features = ["update"] }
 
 [features]

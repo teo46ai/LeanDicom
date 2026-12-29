@@ -11,7 +11,7 @@
   "windows_dev": 49,
   "windows_normal": 123,
   "windows_reachable_unique": 144,
-  "workspace_members": 18
+  "workspace_members": 20
  },
  "coverage_problems": [],
  "note": "Project-specific format; not CycloneDX or SPDX. Not a release approval.",
@@ -4329,10 +4329,10 @@
   {
    "authors": [],
    "depends_on": [
-    "lean-dicom@0.1.0",
-    "lean-index@0.1.0",
-    "lean-platform-windows@0.1.0",
-    "lean-resources@0.1.0"
+    "lean-dicom@0.3.0",
+    "lean-index@0.3.0",
+    "lean-platform-windows@0.3.0",
+    "lean-resources@0.3.0"
    ],
    "direct": false,
    "distribution": "windows-exe",
@@ -4352,7 +4352,24 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
+   "workspace_member": true
+  },
+  {
+   "authors": [],
+   "depends_on": [],
+   "direct": false,
+   "distribution": "windows-exe",
+   "features": [],
+   "license_declared": "Apache-2.0",
+   "name": "lean-deflate",
+   "proc_macro": false,
+   "repository": null,
+   "scopes": [
+    "normal"
+   ],
+   "source": null,
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
@@ -4361,11 +4378,11 @@
     "dicom-core@0.10.1",
     "dicom-dictionary-std@0.10.1",
     "dicom-object@0.10.1",
-    "lean-geometry@0.1.0",
-    "lean-jpeg-baseline@0.1.0",
-    "lean-jpeg-ll@0.1.0",
-    "lean-jpeg-ls@0.1.0",
-    "lean-jpeg2000@0.1.0"
+    "lean-geometry@0.3.0",
+    "lean-jpeg-baseline@0.3.0",
+    "lean-jpeg-ll@0.3.0",
+    "lean-jpeg-ls@0.3.0",
+    "lean-jpeg2000@0.3.0"
    ],
    "direct": false,
    "distribution": "windows-exe",
@@ -4385,7 +4402,7 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
@@ -4403,21 +4420,21 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
    "authors": [],
    "depends_on": [
-    "lean-decode@0.1.0",
-    "lean-dicom@0.1.0",
-    "lean-geometry@0.1.0",
-    "lean-index@0.1.0",
-    "lean-pixel@0.1.0",
-    "lean-render@0.1.0",
-    "lean-resources@0.1.0",
-    "lean-series-volume@0.1.0",
-    "lean-volume@0.1.0",
+    "lean-decode@0.3.0",
+    "lean-dicom@0.3.0",
+    "lean-geometry@0.3.0",
+    "lean-index@0.3.0",
+    "lean-pixel@0.3.0",
+    "lean-render@0.3.0",
+    "lean-resources@0.3.0",
+    "lean-series-volume@0.3.0",
+    "lean-volume@0.3.0",
     "wgpu@30.0.2"
    ],
    "direct": false,
@@ -4436,15 +4453,15 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
    "authors": [],
    "depends_on": [
-    "lean-dicom@0.1.0",
-    "lean-geometry@0.1.0",
-    "lean-resources@0.1.0"
+    "lean-dicom@0.3.0",
+    "lean-geometry@0.3.0",
+    "lean-resources@0.3.0"
    ],
    "direct": false,
    "distribution": "windows-exe",
@@ -4458,7 +4475,7 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
@@ -4476,7 +4493,7 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
@@ -4494,7 +4511,7 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
@@ -4512,7 +4529,7 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
@@ -4532,17 +4549,17 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
    "authors": [],
    "depends_on": [
-    "lean-geometry@0.1.0",
-    "lean-pixel@0.1.0",
-    "lean-platform-windows@0.1.0",
-    "lean-resources@0.1.0",
-    "lean-volume@0.1.0"
+    "lean-geometry@0.3.0",
+    "lean-pixel@0.3.0",
+    "lean-platform-windows@0.3.0",
+    "lean-resources@0.3.0",
+    "lean-volume@0.3.0"
    ],
    "direct": false,
    "distribution": "windows-exe",
@@ -4556,7 +4573,7 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
@@ -4574,13 +4591,13 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
    "authors": [],
    "depends_on": [
-    "lean-resources@0.1.0",
+    "lean-resources@0.3.0",
     "windows@0.62.2"
    ],
    "direct": false,
@@ -4599,17 +4616,17 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
    "authors": [],
    "depends_on": [
-    "lean-decode@0.1.0",
-    "lean-dicom@0.1.0",
-    "lean-index@0.1.0",
-    "lean-pixel@0.1.0",
-    "lean-resources@0.1.0"
+    "lean-decode@0.3.0",
+    "lean-dicom@0.3.0",
+    "lean-index@0.3.0",
+    "lean-pixel@0.3.0",
+    "lean-resources@0.3.0"
    ],
    "direct": false,
    "distribution": "windows-exe",
@@ -4622,7 +4639,7 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
@@ -4640,20 +4657,20 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
    "authors": [],
    "depends_on": [
-    "lean-decode@0.1.0",
-    "lean-dicom@0.1.0",
-    "lean-geometry@0.1.0",
-    "lean-index@0.1.0",
-    "lean-mpr@0.1.0",
-    "lean-platform-windows@0.1.0",
-    "lean-resources@0.1.0",
-    "lean-volume@0.1.0"
+    "lean-decode@0.3.0",
+    "lean-dicom@0.3.0",
+    "lean-geometry@0.3.0",
+    "lean-index@0.3.0",
+    "lean-mpr@0.3.0",
+    "lean-platform-windows@0.3.0",
+    "lean-resources@0.3.0",
+    "lean-volume@0.3.0"
    ],
    "direct": false,
    "distribution": "windows-exe",
@@ -4673,13 +4690,14 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
    "authors": [],
    "depends_on": [
-    "lean-platform-windows@0.1.0"
+    "lean-deflate@0.3.0",
+    "lean-platform-windows@0.3.0"
    ],
    "direct": false,
    "distribution": "windows-exe",
@@ -4694,7 +4712,7 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
@@ -4705,18 +4723,19 @@
     "egui-wgpu@0.38.1",
     "egui-winit@0.38.1",
     "egui@0.38.1",
-    "lean-decode@0.1.0",
-    "lean-dicom@0.1.0",
-    "lean-geometry@0.1.0",
-    "lean-gpu@0.1.0",
-    "lean-index@0.1.0",
-    "lean-mpr@0.1.0",
-    "lean-platform-windows@0.1.0",
-    "lean-render@0.1.0",
-    "lean-resources@0.1.0",
-    "lean-series-volume@0.1.0",
-    "lean-update@0.1.0",
-    "lean-volume@0.1.0",
+    "lean-decode@0.3.0",
+    "lean-dicom@0.3.0",
+    "lean-geometry@0.3.0",
+    "lean-gpu@0.3.0",
+    "lean-index@0.3.0",
+    "lean-mpr@0.3.0",
+    "lean-platform-windows@0.3.0",
+    "lean-render@0.3.0",
+    "lean-resources@0.3.0",
+    "lean-series-volume@0.3.0",
+    "lean-update@0.3.0",
+    "lean-volume@0.3.0",
+    "lean-volumetry@0.3.0",
     "wgpu@30.0.2",
     "winit@0.30.13"
    ],
@@ -4740,14 +4759,14 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
    "workspace_member": true
   },
   {
    "authors": [],
    "depends_on": [
-    "lean-geometry@0.1.0",
-    "lean-resources@0.1.0"
+    "lean-geometry@0.3.0",
+    "lean-resources@0.3.0"
    ],
    "direct": false,
    "distribution": "windows-exe",
@@ -4761,7 +4780,30 @@
     "normal"
    ],
    "source": null,
-   "version": "0.1.0",
+   "version": "0.3.0",
+   "workspace_member": true
+  },
+  {
+   "authors": [],
+   "depends_on": [
+    "lean-deflate@0.3.0",
+    "lean-geometry@0.3.0",
+    "lean-platform-windows@0.3.0",
+    "lean-resources@0.3.0",
+    "lean-volume@0.3.0"
+   ],
+   "direct": false,
+   "distribution": "windows-exe",
+   "features": [],
+   "license_declared": "Apache-2.0",
+   "name": "lean-volumetry",
+   "proc_macro": false,
+   "repository": null,
+   "scopes": [
+    "normal"
+   ],
+   "source": null,
+   "version": "0.3.0",
    "workspace_member": true
   },
   {

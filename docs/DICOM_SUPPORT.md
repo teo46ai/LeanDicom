@@ -108,6 +108,7 @@ Things that are easy to misread:
 | Cinematic Render (experimental) | the same stack; for MR a signal appearance only | S |
 | Vessel Analysis (experimental) | the same stack; density statistics need CT with verified HU | S |
 | Virtual Endoscopy (experimental) | the same stack and CT with verified HU | S |
+| Volumetry (experimental) | the same stack; presets and the unit HU need CT with verified HU | S |
 | MPR of a stack with smoothly drifting spacing | only with `--experimental-irregular-mpr`; CPU, MPR only | S |
 
 "Verified HU" means modality CT and either the rescale type HU, or no rescale type in an original,
@@ -116,6 +117,18 @@ non-localizer, single-energy image.
 A stack that does not qualify stays a 2D stack, and the volume button gives the reason. The
 tolerances are not widened to accept more series, because a wrong grid gives wrong distances. One
 card in the series list is not a statement that its images form one physical volume.
+
+## DICOM Segmentation
+
+Read and written by [Volumetry](VOLUMETRY.md) only, for the series that is open.
+
+| | Written | Read |
+|---|---|---|
+| Kind | binary | binary, fractional (from one half), label map |
+| Transfer syntax | Explicit VR Little Endian | Explicit and Implicit VR Little Endian, uncompressed |
+| Place | position, orientation and spacing of every frame, and the image it was drawn on | the same; it has to match the voxels of the open series |
+
+A file that names another frame of reference or other images is refused or named, never moved to fit.
 
 ## Why a file may not open
 

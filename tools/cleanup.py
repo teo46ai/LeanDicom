@@ -36,8 +36,8 @@ GB = 1e9
 HOUR = 3600.0
 # Names our tests and checks give (a new prefix in the code is added here; test_cleanup.py compares).
 TEMP = re.compile(
-    r"(?:lean-(?:09d1|09f|audit|codec|decode|decode-bench|dicom-test|export|index|index-worker|jpeg50-measure|prefs-test|render|"
-    r"series-volume|transfer-test|update|usage|viewer|winpos)(?:-[a-z]+)*|ld-10d1-rapor)-(?:[a-z_0-9]*[a-z_][a-z_0-9]*-)?(\d+)(?:-[a-z0-9_]+)*(?:\.dcm)?|"
+    r"(?:lean-(?:09d1|09f|audit|codec|decode|decode-bench|dicom-test|export|index|index-worker|jpeg50-measure|prefs-test|render|replace|"
+    r"series-volume|transfer-test|update|usage|viewer|vol|winpos)(?:-[a-z]+)*|ld-10d1-rapor)-(?:[a-z_0-9]*[a-z_][a-z_0-9]*-)?(\d+)(?:-[a-z0-9_]+)*(?:\.dcm)?|"
     r"lean-update-real-[a-z0-9_]{8}"
 )
 PROFILES = {"debug", "release", "debugging", "public-release", "matrix", "tmp"}

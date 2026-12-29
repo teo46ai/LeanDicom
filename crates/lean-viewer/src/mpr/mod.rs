@@ -277,30 +277,10 @@ impl Hub {
             // On Vulkan, destroying and recreating the surface grows dedicated GPU memory per cycle
             // (also measured without the application, with `examples/surface_life.rs`); the window
             // is hidden and reused. On DX12 there is no growth: the window is destroyed.
-            if w.presenter.info.backend == "Vulkan" && !w.presenter.lost() {
-                let MprWindow {
-                    window,
-                    mut presenter,
-                    ..
-                } = *w;
-                for view in 0..3 {
-                    presenter.clear_image(view);
-                }
-                // No frame of the old series may stay on the surface: when the window is shown
-                // again an empty frame is visible. If it cannot be presented, the window is not
-                // kept (the risk of old content outweighs the memory growth).
-                let mut blank = UiPaint {
-                    jobs: Vec::new(),
-                    textures: Default::default(),
-                    pixels_per_point: window.scale_factor() as f32,
-                };
-                let cleared = matches!(presenter.present(&mut blank, &[]), Presented::Yes);
-                window.set_visible(false);
-                if cleared {
-                    window.set_title(TITLE);
-                    self.parked = Some((window, presenter));
-                }
-            }
+            let MprWindow {
+                window, presenter, ..
+            } = *w;
+            self.parked = presenter.park(window, TITLE);
         }
     }
 
@@ -310,6 +290,12 @@ impl Hub {
     #[doc(hidden)]
     pub fn parked_blank(&self) -> Option<bool> {
         self.parked.as_ref().map(|(_, p)| p.last_present == (0, 0))
+    }
+
+    /// Diagnostics: a closed window is kept to be used again (Vulkan).
+    #[doc(hidden)]
+    pub fn keeps_window(&self) -> bool {
+        self.parked.is_some()
     }
 
     pub fn is_parked(&self, id: WindowId) -> bool {
@@ -778,8 +764,11 @@ impl MprWindow {
     /// Uploads newly published frames to textures; drawing and interaction rely ONLY on uploaded
     /// frames.
     fn upload(&mut self) -> bool {
-        // Waiting for the retry time of a failed upload.
-        if self.upload_at.is_some_and(|at| at > Instant::now()) {
+        // The retries are used up: nothing is tried until the MPR command renews the window.
+        // Otherwise wait for the retry time of a failed upload.
+        if matches!(self.phase, Phase2::Failed(_))
+            || self.upload_at.is_some_and(|at| at > Instant::now())
+        {
             return false;
         }
         let Some(s) = &mut self.session else {
@@ -817,8 +806,7 @@ impl MprWindow {
                         Some(d) => self.upload_at = Instant::now().checked_add(d),
                         None => {
                             self.phase = Phase2::Failed(format!(
-                                "The image texture could not be \
-                                                                 uploaded: {e}"
+                                "The image texture could not be uploaded: {e}"
                             ));
                         }
                     }

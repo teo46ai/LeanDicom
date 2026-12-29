@@ -1,9 +1,13 @@
 # Release Notes
 
-## 0.2.1 (not released)
+## 0.3.0 (2026-12-30)
 
 **For education, research, and software development. Not for clinical use.**
 
+- New window **Volumetry** (experimental): mark structures by hand or with help, measure them, compare them over time.
+  Projects can be saved; DICOM Segmentation and NIfTI open and save, surfaces and tables export.
+  [How to use it](VOLUMETRY.md), [how exact it is and where it fails](VOLUMETRY_VALIDATION.md).
+- MPR opens again after a failed upload under Vulkan.
 - Enhanced MR Color objects open as slices in color, 2D only. The encodings and the limits are in
   [ENHANCED.md](ENHANCED.md#enhanced-mr-color).
 - When nothing can be shown, the message says why.

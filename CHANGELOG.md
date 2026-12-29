@@ -1,13 +1,24 @@
 # Changelog
 
-## 0.2.1 (not released)
+## 0.3.0 (2026-12-30)
 
 ### Added
 
+- **Volumetry** (experimental): a window for marking structures and measuring them. Brush, Smart Brush, contours
+  with live wire and interpolation between slices, threshold, region growing, growing from seeds, cutting,
+  morphology and combining; volume, surface, diameters, statistics, histogram and area by slice; undo.
+  Views in three directions and 3D.
+- Volumes of several examinations side by side, with changes and a chart.
+- Project files; DICOM Segmentation and NIfTI in both directions; STL, OBJ, PLY, CSV and JSON.
 - Enhanced MR Color objects open as slices in color: uncompressed, RLE Lossless, JPEG Baseline, JPEG-LS
   and JPEG 2000 in the combinations the standard names. 2D only.
 - When a file or a folder has no image that can be shown, the message gives the reason; for a folder
   with several reasons, the number of files for each.
+
+### Fixed
+
+- MPR opens again after its first upload to the graphics adapter has failed under Vulkan.
+- Saving over a file that another program holds for a moment no longer fails at once.
 
 ### Faster
 

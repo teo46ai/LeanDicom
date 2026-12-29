@@ -352,6 +352,8 @@ pub struct Presenter {
     pub fail_configures: u32,
     /// TEST: the next this many Gray8 uploads fail (the real error path runs).
     pub fail_uploads: u32,
+    /// The last upload of an image failed.
+    upload_failed: bool,
     /// Diagnostics: number of image and interface parts in the last frame that was presented
     /// SUCCESSFULLY.
     pub last_present: (usize, usize),
@@ -382,6 +384,17 @@ impl ImageQuad {
     fn turned(&self) -> bool {
         self.turn != IDENTITY
     }
+    /// The matrix whose transpose leads from the screen back to the source: `turn` itself for a
+    /// rotation or mirroring; a sheared picture needs its inverse.
+    fn back(&self) -> [f64; 4] {
+        let [a, b, c, d] = self.turn;
+        let near = |x: f64, y: f64| (x - y).abs() < 1e-9;
+        if near(a * a + c * c, 1.0) && near(b * b + d * d, 1.0) && near(a * b + c * d, 0.0) {
+            return self.turn;
+        }
+        let det = a * d - b * c;
+        [d / det, -c / det, -b / det, a / det]
+    }
     /// Canvas point (`size` = columns, rows) to the screen (physical px).
     pub fn to_screen(self, p: (f64, f64), size: (f64, f64)) -> (f64, f64) {
         let r = self.rect;
@@ -405,7 +418,7 @@ impl ImageQuad {
             return Some(((s.0 - r.x) / r.w * size.0, (s.1 - r.y) / r.h * size.1));
         }
         let d = (s.0 - r.x - r.w / 2.0, s.1 - r.y - r.h / 2.0);
-        let m = self.turn;
+        let m = self.back();
         let l = (m[0] * d.0 + m[2] * d.1, m[1] * d.0 + m[3] * d.1);
         Some(((l.0 / r.w + 0.5) * size.0, (l.1 / r.h + 0.5) * size.1))
     }
@@ -560,6 +573,7 @@ impl Presenter {
                 configured: false,
                 fail_configures: 0,
                 fail_uploads: 0,
+                upload_failed: false,
                 last_present: (0, 0),
                 lost,
             },
@@ -610,6 +624,7 @@ impl Presenter {
             configured: false,
             fail_configures: self.fail_configures,
             fail_uploads: 0,
+            upload_failed: false,
             last_present: (0, 0),
             lost: self.lost.clone(),
         })
@@ -784,6 +799,43 @@ impl Presenter {
         Ok(())
     }
 
+    /// Replaces some columns and rows of an image that [`Self::set_rgba8`] put there.
+    pub fn set_rgba8_part(
+        &mut self,
+        pane: u64,
+        bytes: &[u8],
+        at: [u32; 2],
+        size: [u32; 2],
+    ) -> Result<(), String> {
+        let upload = (self.images.get(&pane))
+            .and_then(|i| i.upload.as_ref())
+            .filter(|u| u.format == wgpu::TextureFormat::Rgba8Unorm)
+            .ok_or("no image to change")?;
+        let fits = at[0] + size[0] <= upload.size.0 && at[1] + size[1] <= upload.size.1;
+        if !fits || bytes.len() as u64 != u64::from(size[0]) * u64::from(size[1]) * 4 {
+            return Err("the changed part does not fit the image".into());
+        }
+        let mut place = upload.texture.as_image_copy();
+        (place.origin.x, place.origin.y) = (at[0], at[1]);
+        self.queue.write_texture(
+            place,
+            bytes,
+            wgpu::TexelCopyBufferLayout {
+                offset: 0,
+                bytes_per_row: Some(size[0] * 4),
+                rows_per_image: None,
+            },
+            wgpu::Extent3d {
+                width: size[0],
+                height: size[1],
+                depth_or_array_layers: 1,
+            },
+        );
+        self.counters.cpu_uploads += 1;
+        self.counters.cpu_upload_bytes += bytes.len() as u64;
+        Ok(())
+    }
+
     /// Number of panes with a texture (MPR leak check).
     pub fn image_textures(&self) -> usize {
         self.images.values().filter(|i| i.upload.is_some()).count()
@@ -868,6 +920,19 @@ impl Presenter {
     /// Texture of the pane: recreated when size or format changes; the budget is taken BEFORE the
     /// texture.
     fn upload(
+        &mut self,
+        upload: &mut Option<Upload>,
+        bytes: &[u8],
+        columns: u32,
+        rows: u32,
+        format: wgpu::TextureFormat,
+    ) -> Result<wgpu::Texture, String> {
+        let done = self.try_upload(upload, bytes, columns, rows, format);
+        self.upload_failed = done.is_err();
+        done
+    }
+
+    fn try_upload(
         &mut self,
         upload: &mut Option<Upload>,
         bytes: &[u8],
@@ -1006,7 +1071,7 @@ impl Presenter {
             ] {
                 data.extend_from_slice(&v.to_le_bytes());
             }
-            for v in q.turn {
+            for v in q.back() {
                 data.extend_from_slice(&(v as f32).to_le_bytes());
             }
             self.queue.write_buffer(uniform, 0, &data);
@@ -1135,6 +1200,35 @@ impl Presenter {
     /// kind; not assumed for the others.
     pub fn keeps_frame(&self) -> bool {
         self.info.backend == "Dx12"
+    }
+
+    /// Takes a closing window apart. On Vulkan every surface that is destroyed and created again
+    /// leaves dedicated memory behind (also without the application, `examples/surface_life.rs`):
+    /// the window is hidden, blank, and used again. Elsewhere it is destroyed.
+    ///
+    /// Never kept: a presenter whose last upload failed or whose device is gone, because the next
+    /// window would start inside the same failure; and one that could not show an empty frame,
+    /// because the old series would be seen when it opens again.
+    pub fn park(
+        mut self,
+        window: Arc<winit::window::Window>,
+        title: &str,
+    ) -> Option<(Arc<winit::window::Window>, Self)> {
+        if self.info.backend != "Vulkan" || self.lost() || self.upload_failed {
+            return None;
+        }
+        self.images.clear();
+        let mut blank = UiPaint {
+            jobs: Vec::new(),
+            textures: Default::default(),
+            pixels_per_point: window.scale_factor() as f32,
+        };
+        let cleared = matches!(self.present(&mut blank, &[]), Presented::Yes);
+        window.set_visible(false);
+        cleared.then(|| {
+            window.set_title(title);
+            (window, self)
+        })
     }
 
     pub fn lost(&self) -> bool {

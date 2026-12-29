@@ -188,6 +188,46 @@ pub fn publish_file(dir: &Path, name: &str, bytes: &[u8]) -> Result<PathBuf, Str
     result
 }
 
+/// Access denied, or a sharing violation: another program has the file open.
+fn held(e: &std::io::Error) -> bool {
+    matches!(e.raw_os_error(), Some(5 | 32 | 33))
+}
+
+/// Puts new contents in the place of an own earlier file, whole or not at all.
+pub fn replace_file(target: &Path, bytes: &[u8]) -> Result<(), String> {
+    let (Some(dir), Some(name)) = (target.parent(), target.file_name()) else {
+        return Err("Invalid file name.".into());
+    };
+    let name = name.to_string_lossy();
+    let temp = dir.join(format!(".{name}.{}.part", unique_suffix()));
+    let done = (|| {
+        let mut f = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&temp)?;
+        f.write_all(bytes)?;
+        f.sync_all()?;
+        drop(f);
+        // A virus scanner or a sync program may hold the earlier version for a moment.
+        let mut tries = 0;
+        loop {
+            match std::fs::rename(&temp, target) {
+                Err(e) if tries < 40 && held(&e) => {
+                    tries += 1;
+                    std::thread::sleep(std::time::Duration::from_millis(50));
+                }
+                done => return done,
+            }
+        }
+    })();
+    done.map_err(|_: std::io::Error| {
+        let _ = std::fs::remove_file(&temp);
+        "The file could not be written (space, permission or drive error). The earlier version is \
+         unchanged."
+            .to_string()
+    })
+}
+
 /// Lossless RGB PNG. Each row uses the smallest of the none / sub / up filters, and the result is
 /// written as deflate with the fixed Huffman tables (no dependency). `None` if cancelled.
 pub fn png_rgb(width: u32, height: u32, rgb: Vec<u8>, cancel: &AtomicBool) -> Option<Vec<u8>> {
@@ -938,5 +978,36 @@ mod tests {
         );
         remove(&src);
         remove(&dst);
+    }
+
+    #[test]
+    #[cfg(windows)]
+    fn a_file_that_is_held_for_a_moment_is_still_replaced() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let dir = std::env::temp_dir().join(format!("lean-replace-{}", unique_suffix()));
+        std::fs::create_dir(&dir).unwrap();
+        let file = dir.join("own.bin");
+        std::fs::write(&file, b"one").unwrap();
+        // Others may read it, but not delete or replace it, as a scanner does.
+        let hold = |ms| {
+            let f = (std::fs::OpenOptions::new().read(true).share_mode(1))
+                .open(&file)
+                .unwrap();
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_millis(ms));
+                drop(f);
+            })
+        };
+        let t = hold(200);
+        assert_eq!(replace_file(&file, b"two"), Ok(()));
+        t.join().unwrap();
+        assert_eq!(std::fs::read(&file).unwrap(), b"two");
+        // Held for good: refused, the earlier version stays, and no rest is left.
+        let t = hold(3500);
+        assert!(replace_file(&file, b"three").is_err());
+        assert_eq!(std::fs::read(&file).unwrap(), b"two");
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
+        t.join().unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

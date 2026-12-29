@@ -36,6 +36,10 @@ const CINEMATIC_HIDDEN: &str = "-cinematic";
 const VESSEL: &str = "vessel";
 const VESSEL_HIDDEN: &str = "-vessel";
 
+/// 14D: Volumetry. The same rule: an older file gains the button once, right of 3D / MIP / MinIP.
+const VOLUMETRY: &str = "volumetry";
+const VOLUMETRY_HIDDEN: &str = "-volumetry";
+
 /// 12H: Virtual Endoscopy. The same rule: an older file gains the button once, right of Vessel
 /// Analysis.
 const ENDO: &str = "endo";
@@ -79,6 +83,7 @@ pub const TOOLS: &[Tool] = &[
     tool("sync", "Synchronized Scrolling"),
     tool("mpr", "MPR"),
     tool("mip", "3D / MIP / MinIP"),
+    tool(VOLUMETRY, crate::volumetry::NAME),
     tool(CINEMATIC, "Cinematic Render"),
     tool(VESSEL, crate::vessel::NAME),
     tool(ENDO, crate::endo::NAME),
@@ -125,6 +130,7 @@ pub const DEFAULT: &[&str] = &[
     SEP,
     "mpr",
     "mip",
+    VOLUMETRY,
     CINEMATIC,
     VESSEL,
     ENDO,
@@ -176,7 +182,7 @@ impl Layout {
     pub fn parse(text: &str) -> Result<Self, String> {
         let mut slots: Vec<&'static str> = Vec::new();
         let (mut save_hidden, mut sheet_hidden, mut cinematic_hidden) = (false, false, false);
-        let (mut vessel_hidden, mut endo_hidden) = (false, false);
+        let (mut vessel_hidden, mut endo_hidden, mut volumetry_hidden) = (false, false, false);
         for part in text.split(',').map(str::trim).filter(|p| !p.is_empty()) {
             if part == SEP {
                 slots.push(SEP);
@@ -198,6 +204,10 @@ impl Layout {
                 vessel_hidden = true;
                 continue;
             }
+            if part == VOLUMETRY_HIDDEN {
+                volumetry_hidden = true;
+                continue;
+            }
             if part == ENDO_HIDDEN {
                 endo_hidden = true;
                 continue;
@@ -211,15 +221,17 @@ impl Layout {
         let mut l = Self { slots };
         l.normalize();
         for (id, beside, hidden) in [
-            (SHEET, ["grid", "grid"], sheet_hidden),
-            (CINEMATIC, ["mip", "mpr"], cinematic_hidden),
-            (VESSEL, [CINEMATIC, "mip"], vessel_hidden),
-            (ENDO, [VESSEL, CINEMATIC], endo_hidden),
+            (SHEET, &["grid"][..], sheet_hidden),
+            (CINEMATIC, &[VOLUMETRY, "mip", "mpr"], cinematic_hidden),
+            (VESSEL, &[CINEMATIC, "mip"], vessel_hidden),
+            (ENDO, &[VESSEL, CINEMATIC], endo_hidden),
+            // Last, so it comes between 3D / MIP / MinIP and Cinematic Render.
+            (VOLUMETRY, &["mip", "mpr"], volumetry_hidden),
         ] {
             if !hidden && !l.shows(id) {
                 // If its neighbors are hidden, it is added at the end.
-                let place = |b| l.slots.iter().position(|s| *s == b);
-                let at = place(beside[0]).or_else(|| place(beside[1]));
+                let place = |b: &&str| l.slots.iter().position(|s| s == b);
+                let at = beside.iter().find_map(place);
                 l.slots.insert(at.map_or(l.slots.len(), |k| k + 1), id);
             }
         }
@@ -233,6 +245,7 @@ impl Layout {
         let mut text = self.slots.join(",");
         for (id, hidden) in [
             (SHEET, SHEET_HIDDEN),
+            (VOLUMETRY, VOLUMETRY_HIDDEN),
             (CINEMATIC, CINEMATIC_HIDDEN),
             (VESSEL, VESSEL_HIDDEN),
             (ENDO, ENDO_HIDDEN),
@@ -362,12 +375,15 @@ mod tests {
         assert_eq!(
             l.slots(),
             [
-                "open", SEP, "pan", SEP, "settings", SHEET, CINEMATIC, VESSEL, ENDO, SEP, "save"
+                "open", SEP, "pan", SEP, "settings", SHEET, CINEMATIC, VESSEL, ENDO, VOLUMETRY,
+                SEP, "save"
             ]
         );
         assert_eq!(
             Layout::parse("").unwrap().slots(),
-            ["settings", SHEET, CINEMATIC, VESSEL, ENDO, SEP, "save"]
+            [
+                "settings", SHEET, CINEMATIC, VESSEL, ENDO, VOLUMETRY, SEP, "save"
+            ]
         );
     }
 
@@ -379,18 +395,21 @@ mod tests {
         assert_eq!(
             old.slots(),
             [
-                "zoom", "open", SEP, "settings", "pan", SHEET, CINEMATIC, VESSEL, ENDO, SEP, SAVE
+                "zoom", "open", SEP, "settings", "pan", SHEET, CINEMATIC, VESSEL, ENDO, VOLUMETRY,
+                SEP, SAVE
             ]
         );
         // A new file keeps the group in its own place.
-        let moved = Layout::parse("save,|,open,settings,-sheet,-cinematic,-vessel,-endo").unwrap();
+        let moved =
+            Layout::parse("save,|,open,settings,-sheet,-volumetry,-cinematic,-vessel,-endo")
+                .unwrap();
         assert_eq!(moved.slots(), [SAVE, SEP, "open", "settings"]);
         assert_eq!(Layout::parse(&moved.render()).unwrap(), moved);
         let mut hidden = moved;
         hidden.set_shown(SAVE, false);
         assert_eq!(
             hidden.render(),
-            "open,settings,-sheet,-cinematic,-vessel,-endo,-save"
+            "open,settings,-sheet,-volumetry,-cinematic,-vessel,-endo,-save"
         );
         assert_eq!(Layout::parse(&hidden.render()).unwrap(), hidden);
         assert!(hidden.hidden().iter().any(|t| t.id == SAVE));
@@ -404,7 +423,8 @@ mod tests {
         assert_eq!(
             old.slots(),
             [
-                "zoom", "grid", SHEET, "mpr", CINEMATIC, VESSEL, ENDO, SEP, "settings", SEP, SAVE
+                "zoom", "grid", SHEET, "mpr", VOLUMETRY, CINEMATIC, VESSEL, ENDO, SEP, "settings",
+                SEP, SAVE
             ]
         );
         assert_eq!(
@@ -434,14 +454,17 @@ mod tests {
         assert_eq!(
             old.slots(),
             [
-                "mip", CINEMATIC, VESSEL, ENDO, "zoom", SEP, SHEET, "mpr", SEP, "settings", SEP,
-                SAVE
+                "mip", VOLUMETRY, CINEMATIC, VESSEL, ENDO, "zoom", SEP, SHEET, "mpr", SEP,
+                "settings", SEP, SAVE
             ]
         );
         assert_eq!(Layout::parse(&old.render()).unwrap(), old);
         let mut moved = old.clone();
-        moved.place(1, 0);
-        assert_eq!(moved.slots()[..5], [CINEMATIC, "mip", VESSEL, ENDO, "zoom"]);
+        moved.place(2, 0);
+        assert_eq!(
+            moved.slots()[..6],
+            [CINEMATIC, "mip", VOLUMETRY, VESSEL, ENDO, "zoom"]
+        );
         assert_eq!(Layout::parse(&moved.render()).unwrap(), moved);
         let mut hidden = old;
         hidden.set_shown(CINEMATIC, false);
@@ -464,7 +487,8 @@ mod tests {
         assert_eq!(
             old.slots(),
             [
-                VESSEL, ENDO, "zoom", SEP, CINEMATIC, "mip", "mpr", SEP, "settings", SEP, SAVE
+                VESSEL, ENDO, "zoom", SEP, CINEMATIC, "mip", VOLUMETRY, "mpr", SEP, "settings",
+                SEP, SAVE
             ]
         );
         // Written and read again: once, not twice.
@@ -479,7 +503,8 @@ mod tests {
         let again = Layout::parse(&hidden.render()).unwrap();
         assert!(!again.shows(ENDO) && again == hidden);
         // Vessel Analysis hidden: beside Cinematic Render.
-        let alone = Layout::parse("mip,cinematic,mpr,settings,-sheet,-vessel,-save").unwrap();
+        let alone =
+            Layout::parse("mip,cinematic,mpr,settings,-sheet,-volumetry,-vessel,-save").unwrap();
         assert_eq!(alone.slots(), ["mip", CINEMATIC, ENDO, "mpr", "settings"]);
         let before: Vec<_> = DEFAULT.iter().filter(|s| **s != ENDO).copied().collect();
         assert!(Layout::parse(&before.join(",")).unwrap().is_default());
@@ -495,8 +520,8 @@ mod tests {
         assert_eq!(
             old.slots(),
             [
-                CINEMATIC, VESSEL, ENDO, "zoom", SEP, SHEET, "mip", "mpr", SEP, "settings", SEP,
-                SAVE
+                CINEMATIC, VESSEL, ENDO, "zoom", SEP, SHEET, "mip", VOLUMETRY, "mpr", SEP,
+                "settings", SEP, SAVE
             ]
         );
         assert_eq!(Layout::parse(&old.render()).unwrap(), old);
@@ -509,16 +534,49 @@ mod tests {
         let again = Layout::parse(&hidden.render()).unwrap();
         assert!(!again.shows(VESSEL) && again == hidden);
         // Cinematic hidden: beside the classic window's button.
-        let alone = Layout::parse("mip,mpr,settings,-sheet,-cinematic,-endo,-save").unwrap();
+        let alone =
+            Layout::parse("mip,mpr,settings,-sheet,-volumetry,-cinematic,-endo,-save").unwrap();
         assert_eq!(alone.slots(), ["mip", VESSEL, "mpr", "settings"]);
         let before: Vec<_> = DEFAULT.iter().filter(|s| **s != VESSEL).copied().collect();
         assert!(Layout::parse(&before.join(",")).unwrap().is_default());
-        // MPR, 3D, Cinematic Render, Vessel Analysis: next to each other in this order.
+        // MPR, 3D, Volumetry, Cinematic Render, Vessel Analysis: next to each other in this order.
         let at = |id| DEFAULT.iter().position(|s| *s == id).unwrap();
         assert_eq!(
-            [at("mip"), at(CINEMATIC), at(VESSEL)],
-            [1, 2, 3].map(|k| at("mpr") + k)
+            [at("mip"), at(VOLUMETRY), at(CINEMATIC), at(VESSEL)],
+            [1, 2, 3, 4].map(|k| at("mpr") + k)
         );
+    }
+
+    /// 14D: a file of 0.2 gains the button once, right of 3D / MIP / MinIP; the order of the others,
+    /// a later move and hiding stay.
+    #[test]
+    fn an_older_file_gains_the_volumetry_button_once_beside_the_3d_window() {
+        let old =
+            Layout::parse("zoom,mpr,mip,|,settings,cinematic,endo,vessel,|,sheet,save").unwrap();
+        assert_eq!(
+            old.slots(),
+            [
+                "zoom", "mpr", "mip", VOLUMETRY, SEP, "settings", CINEMATIC, ENDO, VESSEL, SEP,
+                SHEET, SAVE
+            ]
+        );
+        assert_eq!(Layout::parse(&old.render()).unwrap(), old);
+        let mut moved = old.clone();
+        moved.place(3, 0);
+        assert_eq!(moved.slots()[..2], [VOLUMETRY, "zoom"]);
+        assert_eq!(Layout::parse(&moved.render()).unwrap(), moved);
+        let mut hidden = old;
+        hidden.set_shown(VOLUMETRY, false);
+        let again = Layout::parse(&hidden.render()).unwrap();
+        assert!(!again.shows(VOLUMETRY) && again == hidden);
+        assert!(again.hidden().iter().any(|t| t.id == VOLUMETRY));
+        // The default bar of 0.2 becomes the default bar of today.
+        let before: Vec<_> = DEFAULT
+            .iter()
+            .filter(|s| **s != VOLUMETRY)
+            .copied()
+            .collect();
+        assert!(Layout::parse(&before.join(",")).unwrap().is_default());
     }
 
     #[test]
@@ -530,14 +588,17 @@ mod tests {
         l.set_shown("pan", true);
         assert_eq!(l.slots().last(), Some(&"pan"));
         // Hiding a group of one tool leaves no double separator.
-        let mut l =
-            Layout::parse("open,|,pan,|,zoom,|,settings,-sheet,-cinematic,-vessel,-endo,-save")
-                .unwrap();
+        let mut l = Layout::parse(
+            "open,|,pan,|,zoom,|,settings,-sheet,-volumetry,-cinematic,-vessel,-endo,-save",
+        )
+        .unwrap();
         l.set_shown("pan", false);
         assert_eq!(l.slots(), ["open", SEP, "zoom", SEP, "settings"]);
         // Moving.
-        let mut l =
-            Layout::parse("open,pan,zoom,settings,-sheet,-cinematic,-vessel,-endo,-save").unwrap();
+        let mut l = Layout::parse(
+            "open,pan,zoom,settings,-sheet,-volumetry,-cinematic,-vessel,-endo,-save",
+        )
+        .unwrap();
         assert_eq!(l.nudge(1, 1), 2);
         assert_eq!(l.slots(), ["open", "zoom", "pan", "settings"]);
         assert_eq!(l.nudge(0, -1), 0, "stays at the end");

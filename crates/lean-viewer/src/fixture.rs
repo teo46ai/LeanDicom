@@ -2370,6 +2370,7 @@ pub fn by_name(name: &str) -> Option<std::io::Result<DemoDir>> {
         "codec" => codec::codec(),
         // Cinematic Render trial (synthetic chest CT + a small MR).
         "chest" | "toraks" => crate::cinematic::check::chest(256, 236),
+        "volumetry" => crate::volumetry::demo::studies(),
         "audit" | "denetim" => audit(),
         "geometry" | "geometri" => geometry(),
         "spacing" | "aralik" => spacing(),

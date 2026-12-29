@@ -1,0 +1,17 @@
+[package]
+name = "lean-volumetry"
+version = "0.3.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+# Segmentation, editing and measurement of labelled volumes. No window, GPU, file or network
+# access and no external dependency: the viewer owns those.
+[dependencies]
+lean-deflate = { path = "../lean-deflate" }
+lean-geometry = { path = "../lean-geometry" }
+lean-volume = { path = "../lean-volume" }
+
+[dev-dependencies]
+lean-resources = { path = "../lean-resources" }
+lean-platform-windows = { path = "../lean-platform-windows" }

@@ -44,6 +44,20 @@ impl Backend {
         rx
     }
 
+    /// The same for one file to open.
+    pub fn begin_pick_file(&self, owner: Option<isize>, title: &'static str) -> Receiver<Pick> {
+        let (tx, rx) = channel();
+        match self {
+            Self::System => system::pick_a_file(owner, title, tx),
+            Self::Fake(f) => {
+                let mut f = f.lock().unwrap_or_else(|e| e.into_inner());
+                f.picks += 1;
+                f.pending = Some(tx);
+            }
+        }
+        rx
+    }
+
     /// Writes the text to the system clipboard. The returned error message carries no content.
     pub fn copy_text(&self, owner: Option<isize>, text: &str) -> Result<(), &'static str> {
         match self {
@@ -67,7 +81,9 @@ impl Backend {
 #[cfg(windows)]
 mod system {
     use super::Pick;
-    use lean_platform_windows::shell::{ClipError, Owner, pick_folder, write_text};
+    use lean_platform_windows::shell::{
+        ClipError, Owner, PickError, pick_file, pick_folder, write_text,
+    };
     use std::sync::mpsc::Sender;
 
     pub fn copy(owner: Option<isize>, text: &str) -> Result<(), &'static str> {
@@ -85,6 +101,18 @@ mod system {
     }
 
     pub fn pick(owner: Option<isize>, tx: Sender<Pick>) {
+        show(owner, tx, pick_folder);
+    }
+
+    pub fn pick_a_file(owner: Option<isize>, title: &'static str, tx: Sender<Pick>) {
+        show(owner, tx, move |o| pick_file(o, title));
+    }
+
+    fn show(
+        owner: Option<isize>,
+        tx: Sender<Pick>,
+        ask: impl FnOnce(Owner) -> Result<Option<std::path::PathBuf>, PickError> + Send + 'static,
+    ) {
         let Some(owner) = owner.and_then(Owner::validate) else {
             let _ = tx.send(Pick::Failed(
                 "The folder picker could not be opened: the main window was not found.".into(),
@@ -97,7 +125,7 @@ mod system {
         let spawned = std::thread::Builder::new()
             .name("klasor-secici".into())
             .spawn(move || {
-                let result = match pick_folder(owner) {
+                let result = match ask(owner) {
                     Ok(None) => Pick::Cancelled,
                     Ok(Some(path)) => match path.into_os_string().into_string() {
                         Ok(text) => Pick::Chosen(text),
@@ -124,6 +152,10 @@ mod system {
 
     pub fn copy(_: Option<isize>, _: &str) -> Result<(), &'static str> {
         Err("Could not copy: this system has no clipboard")
+    }
+
+    pub fn pick_a_file(_: Option<isize>, _: &'static str, _: [&'static str; 2], tx: Sender<Pick>) {
+        pick(None, tx);
     }
 
     pub fn pick(_: Option<isize>, tx: Sender<Pick>) {

@@ -505,8 +505,8 @@ impl SlabCheck {
             );
             let bar = app.toolbar.render();
             ck.check(
-                "toolbar: MPR, 3D, Cinematic, Vessel, Virtual Endoscopy side by side",
-                bar.contains("mpr,mip,cinematic,vessel,endo"),
+                "toolbar: MPR, 3D, Volumetry, Cinematic, Vessel, Virtual Endoscopy side by side",
+                bar.contains("mpr,mip,volumetry,cinematic,vessel,endo"),
             );
             ck.check(
                 "a command can be assigned",
