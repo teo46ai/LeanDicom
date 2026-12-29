@@ -425,6 +425,10 @@ fn candidate(
     acq.sort_unstable();
     acq.dedup();
 
+    let mut refusals: Vec<_> = members.iter().filter_map(|m| m.common.refusal).collect();
+    refusals.sort_unstable();
+    refusals.dedup();
+
     let image_type = names.get(first.ids.image_type);
     StackCandidate {
         signature: StackSignature {
@@ -462,6 +466,7 @@ fn candidate(
             protocol: x.protocol.clone(),
         }),
         group,
+        refusals,
     }
 }
 

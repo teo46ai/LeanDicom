@@ -54,6 +54,7 @@ meaning of the data is certain.
 |---|---|---|---|
 | Secondary Capture | RGB, YBR_FULL, YBR_FULL_422 | RGB, YBR_FULL | YBR_FULL_422; YBR_FULL (beyond); RGB when the stream itself says RGB |
 | Ultrasound, single frame and clip | RGB, YBR_FULL, YBR_FULL_422 | RGB, YBR_FULL (interleaved tag: beyond) | YBR_FULL_422; YBR_FULL (beyond) |
+| Enhanced MR Color | RGB, interleaved | RGB, YBR_FULL | YBR_FULL_422 |
 | Multi-frame True Color SC | RGB, interleaved | RGB, YBR_FULL | YBR_FULL_422; YBR_FULL (beyond) |
 
 - JPEG: 8 bit, SOF0, 4:4:4, 4:2:2, 4:4:0 and 4:2:0, one common scan or one scan per component, restart
@@ -80,7 +81,8 @@ kind that is missing here was not looked at; that does not mean that it is refus
 | Secondary Capture, single frame | monochrome or 8-bit color | – | only when the file states position and spacing | normally not |
 | Secondary Capture, several frames | grayscale byte and word; true color | yes | no, pixels | no |
 | Enhanced CT, Enhanced MR, one or several frames | yes, monochrome | slices; phases when the object states their times | yes, when the frame states position, orientation and spacing | yes, for each phase, echo or other group that is a regular stack |
-| Legacy Converted Enhanced CT, MR and PET, Enhanced MR Color, Enhanced PET, Enhanced XA and XRF | no, the list gives the reason | no | – | no |
+| Enhanced MR Color | yes, 8-bit color in the encodings of the standard ([list](ENHANCED.md#enhanced-mr-color)) | slices | no, color | no |
+| Legacy Converted Enhanced CT, MR and PET, Enhanced PET, Enhanced XA and XRF | no, the list gives the reason | no | – | no |
 | Structured report, PDF, presentation state, segmentation, RT, waveform, DICOMDIR | no, not an image for this program | – | – | – |
 
 Things that are easy to misread:

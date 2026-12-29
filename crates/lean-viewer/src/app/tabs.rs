@@ -404,6 +404,15 @@ impl App {
             self.enter(i);
         }
         if self.scanning.is_none() {
+            let shown = |s: &crate::catalog::Study| s.stacks.iter().any(|s| s.displayable);
+            let file = self.wanted_file.as_deref();
+            self.wanted_refusal = crate::catalog::refusals(&catalog.index, file);
+            if file.is_none()
+                && !catalog.studies.iter().any(shown)
+                && let Some(why) = self.wanted_refusal.take()
+            {
+                self.notice = format!("No image can be shown: {why}.");
+            }
             self.show_wanted_file();
         }
         self.redraw();
@@ -705,7 +714,10 @@ impl App {
             return;
         };
         let Some((t, stack, at)) = self.find_file(&file) else {
-            self.notice = "No displayable DICOM image was found in the selected file.".into();
+            self.notice = match self.wanted_refusal.take() {
+                Some(why) => format!("The selected file cannot be shown: {why}."),
+                None => "No displayable DICOM image was found in the selected file.".into(),
+            };
             return;
         };
         self.activate_tab(t);

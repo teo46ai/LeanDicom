@@ -15,7 +15,9 @@ use lean_dicom::{Enhanced, Record, TagId};
 use lean_geometry::ImagePlane;
 
 use crate::identity::{Collected, Interner, plane_close};
-use crate::model::{Axis, AxisKind, AxisValue, ClipHead, DuplicateState, GroupInfo, SourceId};
+use crate::model::{
+    Axis, AxisKind, AxisValue, COLOR_MARKED_GRAY, ClipHead, DuplicateState, GroupInfo, SourceId,
+};
 
 /// Frame `frame` (0-based) of an Enhanced object. The table is shared by all its frames and is
 /// released when the scan ends.
@@ -612,6 +614,15 @@ fn finish(
                 axes: axes.clone(),
                 at: at.into(),
                 refused,
+                note: all
+                    .iter()
+                    .any(|&i| {
+                        let table = items[members[i].item].common.enhanced.as_ref();
+                        table.is_some_and(|e| e.table.kind == lean_dicom::EnhancedKind::MrColor)
+                            && members[i].record.presentation.as_deref().map(str::trim)
+                                == Some("MONOCHROME")
+                    })
+                    .then_some(COLOR_MARKED_GRAY),
                 real_world_mapping: all
                     .iter()
                     .filter_map(table)

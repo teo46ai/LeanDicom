@@ -110,20 +110,9 @@ fn decode(
     let per_row = w.div_ceil(8);
     syntax::walk::<true>(&p, cancel, |i, coef| {
         let (bx, by) = ((i as usize % per_row) * 8, (i as usize / per_row) * 8);
-        let mut px = [0u8; 64];
         // Inverse quantization: |coefficient| ≤ 2047, Q ≤ 255 → |value| ≤ 522 000, exact in i32 and
         // f32.
-        if coef[1..].iter().all(|&c| c == 0) {
-            px = [idct::dc_only(&basis, (coef[0] * i32::from(q[0])) as f32); 64];
-        } else {
-            let mut s = [0f32; 64];
-            for (k, &c) in coef.iter().enumerate() {
-                if c != 0 {
-                    s[usize::from(ZIGZAG[k])] = (c * i32::from(q[k])) as f32;
-                }
-            }
-            idct::block(&basis, &s, &mut px);
-        }
+        let px = idct::samples(&basis, coef, &q);
         // Right and bottom edges: only samples inside the image are written.
         let cols = 8.min(w - bx);
         for y in 0..8.min(h - by) {

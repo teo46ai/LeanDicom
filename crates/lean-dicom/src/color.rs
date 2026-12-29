@@ -21,6 +21,7 @@
 //! | Secondary Capture | yes | yes | yes | yes* | yes, if the stream says so |
 //! | US Image, US Multi-frame | yes | p1 yes, p0 yes* | yes | yes* | no (IOD: YBR_FULL_422) |
 //! | Multi-frame True Color SC | p0 | yes | yes | yes* | no (IOD: YBR_FULL_422) |
+//! | Enhanced MR Color | p0 | p0 | yes | no | no |
 //!
 //! RLE streams are always color by plane, so Planar Configuration does not change how they are read.
 //! For `.50` it must be 0. An odd width is fine in a JPEG stream; the rule below is for Native.
@@ -29,7 +30,7 @@
 //! tied to compression syntaxes in this IOD; a combination that cannot be verified is not opened
 //! silently). Common conditions: SamplesPerPixel 3, BitsAllocated = BitsStored = 8, HighBit 7,
 //! PixelRepresentation 0, Native (defined length), no ICC profile (out of scope for a stated
-//! reason: color management is not applied). For multi-frame objects the structure and timing rules
+//! reason: color management is not applied). For classic clips the structure and timing rules
 //! of gray clips (no functional groups, Dimension Index or mask; Frame Increment Pointer only Frame
 //! Time or Frame Time Vector) apply unchanged.
 //!
@@ -55,6 +56,7 @@ use crate::transfer_syntax::{PixelCodec, TransferSyntax};
 
 const SAMPLES: TagId = TagId(0x0028, 0x0002);
 const PLANAR: TagId = TagId(0x0028, 0x0006);
+const FRAMES: TagId = TagId(0x0028, 0x0008);
 
 /// The color encoding in the source.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -116,7 +118,7 @@ pub(crate) enum Carrier {
     Stream(PixelCodec),
 }
 
-/// SOP classes accepted in color: (UID, name).
+/// Classic color classes (UID, name). Enhanced objects have a separate check.
 pub const COLOR_SOP_CLASSES: [(&str, &str); 4] = [
     ("1.2.840.10008.5.1.4.1.1.7", "Secondary Capture Image"),
     ("1.2.840.10008.5.1.4.1.1.6.1", "Ultrasound Image"),
@@ -148,6 +150,35 @@ fn class_of(uid: &str) -> Option<ColorClass> {
             _ => ColorClass::TrueColorMultiframe,
         },
     )
+}
+
+/// The user's sentence for a color object that is not opened.
+pub(crate) fn refusal_text(e: &DicomError) -> &'static str {
+    match e {
+        DicomError::UnsupportedColorProfile(code) => match *code {
+            "icc-profili" => "color with an ICC profile is not supported",
+            "16-bit-renk" | "bit-derinligi" | "isaretli-renk" => {
+                "color is supported only with 8 unsigned bits per sample"
+            }
+            "ybr-partial" | "palet" | "renk-yorumu" | "ybr-ict-rct" => {
+                "this color space is not supported"
+            }
+            "sikistirilmis-renk" => "color with this compression is not supported",
+            "mr-renk-kodlamasi" => {
+                "the color space does not fit the compression of an Enhanced MR Color image"
+            }
+            "sop-sinifi-renk" | "sop-cok-kare" => "color is not supported for this kind of object",
+            // The sentences of `enhanced.rs` pass unchanged; every other code is a profile limit.
+            text if text.contains(' ') => text,
+            _ => "this combination of color attributes is not supported",
+        },
+        DicomError::UnsupportedTransferSyntax(_) => "color with this compression is not supported",
+        DicomError::MissingRequiredTag(_) | DicomError::InvalidTagValue(_) => {
+            "the color attributes are missing or contradict each other"
+        }
+        DicomError::UnsupportedPixelFormat(PixelFormatIssue::NoPixelData) => "no pixel data",
+        _ => "the color image is damaged or too large",
+    }
 }
 
 fn unsupported(r: &'static str) -> DicomError {
@@ -295,6 +326,49 @@ impl DicomMetadata {
         if self.color.icc_profile {
             return Err(unsupported("icc-profili"));
         }
+        // A.36.4.3. This spatial object has functional groups, not a classic clip clock.
+        // Run all shared format checks above, including the carrier and the ICC guard.
+        if self
+            .identity
+            .sop_class_uid
+            .as_ref()
+            .is_some_and(|u| u.as_str() == crate::enhanced::ENHANCED_MR_COLOR)
+        {
+            let enhanced = self
+                .enhanced
+                .as_ref()
+                .ok_or(unsupported("mr-color-groups"))?;
+            if let Some(why) = enhanced.refusal() {
+                return Err(unsupported(why));
+            }
+            if !self.multiframe.frames_tag_present {
+                return Err(DicomError::MissingRequiredTag(FRAMES));
+            }
+            if self.multiframe.mask_subtraction {
+                return Err(unsupported("maske-cikarma"));
+            }
+            // Table C.8-82: Planar Configuration 0 for every color interpretation.
+            if planar {
+                return Err(DicomError::InvalidTagValue(PLANAR));
+            }
+            // A.36.4.3 ties each interpretation to its transfer syntaxes. Near-lossless JPEG-LS is
+            // not named there.
+            let stated = match carrier {
+                Carrier::Native | Carrier::Stream(PixelCodec::JpegLsLossless) => {
+                    source == ColorSource::Rgb
+                }
+                Carrier::Rle => matches!(source, ColorSource::Rgb | ColorSource::YbrFull),
+                Carrier::Stream(PixelCodec::Jpeg2000Lossless) => source == ColorSource::YbrRct,
+                Carrier::Stream(PixelCodec::Jpeg2000) => source == ColorSource::YbrIct,
+                #[cfg(feature = "jpeg-color")]
+                Carrier::Jpeg => source == ColorSource::YbrFull422,
+                Carrier::Stream(_) => false,
+            };
+            if !stated {
+                return Err(unsupported("mr-renk-kodlamasi"));
+            }
+            return Ok(ColorLayout { source, planar });
+        }
         let class = self
             .identity
             .sop_class_uid
@@ -375,15 +449,25 @@ fn native_combination(class: ColorClass, source: ColorSource, planar: bool) -> R
 /// YBR_FULL → RGB (full range). 16-bit fixed-point coefficients (1.402, 0.344136, 0.714136, 1.772).
 #[inline]
 pub fn ybr_full_to_rgb(y: u8, cb: u8, cr: u8) -> [u8; 3] {
+    chroma(cb, cr).map(|c| shift(y, c))
+}
+
+/// What a chroma pair adds to R, G and B. Y counts in whole steps, so the rounding of the sum is
+/// the rounding of this part alone.
+#[inline(always)]
+fn chroma(cb: u8, cr: u8) -> [i32; 3] {
     const KR: i32 = 91_881;
     const KGB: i32 = 22_554;
     const KGR: i32 = 46_802;
     const KB: i32 = 116_130;
-    let y = (i32::from(y) << 16) + 32_768;
     let cb = i32::from(cb) - 128;
     let cr = i32::from(cr) - 128;
-    let c = |v: i32| (v >> 16).clamp(0, 255) as u8;
-    [c(y + KR * cr), c(y - KGB * cb - KGR * cr), c(y + KB * cb)]
+    [KR * cr, -KGB * cb - KGR * cr, KB * cb].map(|v| (v + 32_768) >> 16)
+}
+
+#[inline(always)]
+fn shift(y: u8, by: i32) -> u8 {
+    (i32::from(y) + by).clamp(0, 255) as u8
 }
 
 /// Converts interleaved full-size Y Cb Cr samples to RGB, once, in place.
@@ -392,7 +476,26 @@ pub(crate) fn ybr_in_place(data: &mut [u8], cancelled: &dyn Fn() -> bool) -> Res
         if cancelled() {
             return Err(DicomError::Cancelled);
         }
-        for p in part.as_chunks_mut::<3>().0 {
+        // Neighbours share their chroma sample in 4:2:2 and 4:2:0, the usual case.
+        let (pairs, rest) = part.as_chunks_mut::<6>();
+        for p in pairs {
+            let [y1, cb, cr, y2, cb2, cr2] = *p;
+            let [r, g, b] = chroma(cb, cr);
+            let [r2, g2, b2] = if (cb2, cr2) == (cb, cr) {
+                [r, g, b]
+            } else {
+                chroma(cb2, cr2)
+            };
+            *p = [
+                shift(y1, r),
+                shift(y1, g),
+                shift(y1, b),
+                shift(y2, r2),
+                shift(y2, g2),
+                shift(y2, b2),
+            ];
+        }
+        for p in rest.as_chunks_mut::<3>().0 {
             *p = ybr_full_to_rgb(p[0], p[1], p[2]);
         }
     }

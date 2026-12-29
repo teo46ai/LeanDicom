@@ -983,7 +983,10 @@ mod tests {
             queue: queue.clone(),
             gpu: gpu_rx,
         };
-        for (slot, &(series, slice)) in list.iter().enumerate() {
+        // The next request starts when the one before is answered: with a small budget two at once
+        // would compete for the same bytes.
+        let put = |slot: usize| {
+            let (series, slice) = list[slot];
             queue.put(
                 slot,
                 Command {
@@ -998,7 +1001,8 @@ mod tests {
                 },
                 true,
             );
-        }
+        };
+        put(0);
         let results = Mutex::new(Vec::new());
         worker.run(|r| {
             let Published::Frame(r) = r else {
@@ -1006,8 +1010,9 @@ mod tests {
             };
             let mut all = results.lock().unwrap();
             all.push((*r).map_err(|e| e.1));
-            if all.len() == list.len() {
-                queue.close();
+            match all.len() {
+                n if n == list.len() => queue.close(),
+                n => put(n),
             }
         });
         let mut results = results.into_inner().unwrap();

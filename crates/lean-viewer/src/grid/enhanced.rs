@@ -18,7 +18,20 @@ pub(super) struct State {
     /// Marks seen while the phases played.
     played: Vec<(usize, usize)>,
     last: u64,
+    /// A single file: every slice as the reader gives it, RGB.
+    expected: Vec<Vec<u8>>,
 }
+
+/// Slice shown (from 0; 0 is the first and -1 the last, -2 the middle) and how it is reached.
+const FILE_STEPS: [(i64, &str); 7] = [
+    (0, "opened directly"),
+    (3, "wheel"),
+    (-1, "jump to the last"),
+    (0, "jump back to the first"),
+    (-2, "jump to the middle"),
+    (-2, "turned right"),
+    (-2, "turned back"),
+];
 
 /// The stacks with this title, in card order.
 fn stacks(app: &App, title: &str) -> Vec<usize> {
@@ -69,7 +82,17 @@ fn choose(app: &mut App, pane: usize, kind: AxisKind, value: usize) {
 fn mark(app: &App, shot: &Capture, pane: usize) -> Option<(usize, usize)> {
     let quad = quad_of(app, pane)?;
     let block = SIDE / 8;
+    let color = app.panes[pane].series;
+    let color = (app.study.as_ref()?.stacks().get(color)?.title).starts_with("MR color");
     let digit = |d: usize| {
+        if color {
+            // `digit_color` of the generator: all three channels have to agree.
+            let [r, g, b] = shot.rgb(app, quad, d * 2 * block + block / 2, block / 2)?;
+            let n = ((f64::from(r) - 60.0) / 8.0).round().max(0.0) as usize;
+            let near = |v: u8, want: usize| usize::from(v).abs_diff(want) <= 3;
+            return (n < BASE && near(r, 60 + 8 * n) && near(g, 200 - 8 * n) && near(b, 30))
+                .then_some(n);
+        }
         let v = shot.pixel(app, quad, d * 2 * block + block / 2, block / 2)?;
         Some((f64::from(v) / STEP).round() as usize)
     };
@@ -99,6 +122,7 @@ const fn case(
 }
 
 const PHASES: &str = "CT four phases";
+const COLOR: &str = "MR color JPEG";
 const TWIN: &str = "Classic twin of phase 2";
 
 fn count_of(app: &App, title: &str) -> Option<String> {
@@ -304,7 +328,7 @@ const CASES: &[Case] = &[
         |app| !mpr(app) && app.panes[0].shown.is_some(),
     ),
     case(
-        "a class out of scope says so",
+        "the monochrome fixture with a color SOP class is still refused",
         |_| (),
         None,
         |app| {
@@ -313,9 +337,83 @@ const CASES: &[Case] = &[
                 !s.stacks()[k].displayable
                     && s.stacks()[k]
                         .notes
-                        .contains(&"Enhanced MR Color is not supported")
+                        .contains(&"Enhanced MR Color requires TRUE_COLOR presentation")
             })
         },
+    ),
+    case(
+        "a color object is one card of slices x phases, without volume or gray tools",
+        |app| {
+            open(app, 0, COLOR, 0);
+            app.go_to(0, 0);
+        },
+        Some((0, (0, 0))),
+        |app| {
+            count_of(app, COLOR).as_deref() == Some("24 slices × 2 phases")
+                && !mpr(app)
+                && stacks(app, COLOR)
+                    .iter()
+                    .all(|&k| (app.study.as_ref()).is_some_and(|s| !s.stacks()[k].clip))
+                && warned(app, lean_index::model::COLOR_MARKED_GRAY)
+                && !warned(app, "ambiguous")
+                && (app.panes[0].shown.as_ref())
+                    .is_some_and(|s| crate::ui::lossy_text(s, false).is_some())
+        },
+    ),
+    case(
+        "the wheel turns the color slices",
+        |app| wheel(app, 0, 5),
+        Some((0, (5, 0))),
+        |app| app.position_in(0) == (5, 24),
+    ),
+    case(
+        "a jump to the middle",
+        |app| app.go_to(0, 13),
+        Some((0, (13, 0))),
+        |_| true,
+    ),
+    case(
+        "a jump to the last color slice",
+        |app| app.go_to(0, 23),
+        Some((0, (23, 0))),
+        |_| true,
+    ),
+    case(
+        "the other color phase keeps the slice",
+        |app| {
+            app.go_to(0, 17);
+            choose(app, 0, AxisKind::Phase, 1);
+        },
+        Some((0, (17, 1))),
+        |_| true,
+    ),
+    case(
+        "RLE color is shown without a note",
+        |app| {
+            open(app, 0, "MR color RLE", 0);
+            app.go_to(0, 7);
+        },
+        Some((0, (7, 0))),
+        |app| !mpr(app) && !warned(app, "monochrome") && app.position_in(0) == (7, 12),
+    ),
+    case(
+        "color slices in the tiled view",
+        |app| {
+            open(app, 0, COLOR, 0);
+            app.act(Act::Sheet(SheetAct::Toggle));
+        },
+        None,
+        |app| app.sheet_range().is_some_and(|r| r.2 == 24),
+    ),
+    case(
+        "back to one pane",
+        |app| {
+            app.act(Act::Sheet(SheetAct::Toggle));
+            app.act(Act::Layout(1, 1));
+            open(app, 0, PHASES, 0);
+        },
+        None,
+        mpr,
     ),
     case(
         "the tiled view holds one phase",
@@ -353,8 +451,136 @@ const CASES: &[Case] = &[
     ),
 ];
 
+/// Every frame of the first stack in its order of slices, decoded by the reader without the engine.
+fn frames_of(app: &App) -> Option<Vec<Vec<u8>>> {
+    let stack = app.study.as_ref()?.stacks().get(app.panes[0].series)?;
+    let path = &stack.slices.first()?.key.path;
+    let bytes = std::fs::read(&**path).ok()?;
+    let (len, reader) = (bytes.len() as u64, lean_dicom::DicomReader::default());
+    let open = || std::io::Cursor::new(&bytes);
+    let (meta, _) = reader.read_metadata_from(open(), len).ok()?;
+    let control = lean_dicom::DecodeControl::new(&|| false);
+    (stack.slices.iter())
+        .map(|s| {
+            let k = s.key.frame;
+            let (d, _) =
+                (reader.decode_frame_at_controlled(open(), len, &meta, k, &control)).ok()?;
+            match d.pixels {
+                lean_dicom::PixelBuffer::Rgb8(v) => Some(v),
+                _ => None,
+            }
+        })
+        .collect()
+}
+
 impl GridCheck {
+    /// One color file given by its path. The report holds counts only: no name, path or picture.
+    fn enhanced_file_step(&mut self, app: &mut App) {
+        let at = self.enhanced_state.case;
+        match self.step {
+            0 => self.open_folder(app),
+            1 => {
+                if app.thumbs_pending() {
+                    return;
+                }
+                let shown = app.panes[0].shown.is_some();
+                let stacks = app.study.as_ref().map_or(0, |s| s.stacks().len());
+                self.check(format!("the file is shown: {stacks} stacks"), shown);
+                self.check(
+                    "it has a thumbnail",
+                    app.thumbs
+                        .get(&app.panes[0].series)
+                        .is_some_and(|t| t.texture.is_some()),
+                );
+                self.enhanced_state.expected = frames_of(app).unwrap_or_default();
+                let n = self.enhanced_state.expected.len();
+                self.check(
+                    format!("{n} color slices"),
+                    n > 0 && app.position_in(0).1 == n,
+                );
+                self.check("no volume tools", !app.mpr_enabled());
+                if n == 0 {
+                    return self.finish(app);
+                }
+                self.next();
+            }
+            2 => {
+                let n = self.enhanced_state.expected.len();
+                match FILE_STEPS.get(at) {
+                    None => return self.finish(app),
+                    Some((_, "wheel")) => wheel(app, 0, 3.min(n as i32 - 1)),
+                    Some((_, "turned right")) => app.act(Act::Turn(crate::app::TurnOp::Right)),
+                    Some((_, "turned back")) => app.act(Act::Turn(crate::app::TurnOp::Left)),
+                    Some((-1, _)) => app.go_to(0, n as i64 - 1),
+                    Some((-2, _)) => app.go_to(0, n as i64 / 2),
+                    Some(_) if at > 0 => app.go_to(0, 0),
+                    Some(_) => {}
+                }
+                self.wait();
+                self.next();
+            }
+            3 => {
+                if FILE_STEPS[at].1 != "turned right" {
+                    Self::native(app, 0);
+                }
+                app.redraw();
+                self.wait();
+                self.next();
+            }
+            4 => {
+                let (Some(shot), Some(quad)) = (capture(app), quad_of(app, 0)) else {
+                    self.check("the screen was captured", false);
+                    return self.finish(app);
+                };
+                let slice = app.position_in(0).0;
+                let all = &self.enhanced_state.expected;
+                let (step, name) = FILE_STEPS[at];
+                let want = match step {
+                    -1 => all.len() - 1,
+                    -2 => all.len() / 2,
+                    k => (k as usize).min(all.len() - 1),
+                };
+                let (w, h) = app.panes[0]
+                    .shown
+                    .as_ref()
+                    .map_or((0, 0), |s| (s.columns as usize, s.rows as usize));
+                let turned = name == "turned right";
+                // Compared with every slice: only the right one may fit.
+                let mut differ = vec![0u64; all.len()];
+                let (mut seen, mut color) = (0u64, 0u64);
+                for (x, y) in (0..w * h).map(|i| (i % w, i / w)) {
+                    let (sx, sy) = if turned { (h - 1 - y, x) } else { (x, y) };
+                    let Some(p) = shot.rgb(app, quad, sx, sy) else {
+                        continue;
+                    };
+                    seen += 1;
+                    color += u64::from(p[0] != p[1] || p[1] != p[2]);
+                    for (d, px) in differ.iter_mut().zip(all) {
+                        *d += u64::from(px[(y * w + x) * 3..][..3] != p);
+                    }
+                }
+                let fits: Vec<_> = (0..all.len()).filter(|&k| differ[k] == 0).collect();
+                let ok = slice == want && fits == [want] && seen > (w * h / 2) as u64 && color > 0;
+                self.check(
+                    format!(
+                        "{name}: slice {}, {seen} screen pixels, {color} colored, {} differ, fits {:?}",
+                        slice + 1,
+                        differ[want],
+                        fits.iter().map(|k| k + 1).collect::<Vec<_>>()
+                    ),
+                    ok,
+                );
+                self.enhanced_state.case += 1;
+                self.goto(2);
+            }
+            _ => self.finish(app),
+        }
+    }
+
     pub(super) fn enhanced_step(&mut self, app: &mut App) {
+        if self.stream.as_ref().is_some_and(|p| p.is_file()) {
+            return self.enhanced_file_step(app);
+        }
         let at = self.enhanced_state.case;
         match self.step {
             0 => self.open_folder(app),

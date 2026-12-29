@@ -678,7 +678,7 @@ pub(crate) fn build<D: Dataset>(
     groups: Groups,
     limits: &ReadLimits,
 ) -> Result<DicomMetadata> {
-    let grouped = !groups.ranges.is_empty();
+    let grouped = groups.found;
     let identity = Identity {
         study_instance_uid: uid(d, STUDY_UID)?,
         series_instance_uid: uid(d, SERIES_UID)?,

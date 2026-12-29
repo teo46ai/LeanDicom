@@ -225,6 +225,7 @@ mod tests {
             axes: axes.clone(),
             at: at.into(),
             refused: None,
+            note: None,
             real_world_mapping: false,
             object_frames: 0,
         }

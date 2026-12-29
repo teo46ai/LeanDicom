@@ -36,6 +36,8 @@ pub(crate) struct Common {
     pub temporal: Option<i64>,
     pub b_value: Option<f64>,
     pub decodable: bool,
+    /// Why not, if the reader says it in words.
+    pub refusal: Option<&'static str>,
     /// NumberOfFrames (1 if missing). If >1, it is a classic multi-frame clip; each clip is a
     /// separate candidate.
     pub frames: u32,
@@ -171,7 +173,10 @@ pub(crate) fn extract(m: DicomMetadata, limits: &ReadLimits) -> Option<Parsed> {
     let decodable = m.capabilities(limits).pixel_displayable;
     let table = m.enhanced.clone().filter(|_| decodable);
     let Some(table) = table else {
-        let frames = vec![record(m, decodable)?];
+        let refusal = m.refusal(limits);
+        let (ids, mut common) = record(m, decodable)?;
+        common.refusal = refusal;
+        let frames = vec![(ids, common)];
         return Some(Parsed { frames });
     };
     let n = m.image?.number_of_frames;
@@ -241,6 +246,7 @@ fn record(m: DicomMetadata, decodable: bool) -> Option<(Ids<Box<str>>, Common)> 
         temporal: m.mr.temporal_position_identifier,
         b_value: m.mr.diffusion_b_value,
         decodable,
+        refusal: None,
         frames: d.number_of_frames,
         transfer_syntax: m.file.transfer_syntax,
         plane,
@@ -454,6 +460,7 @@ mod tests {
                 temporal: None,
                 b_value: None,
                 decodable: true,
+                refusal: None,
                 frames: 1,
                 transfer_syntax: TransferSyntax::ExplicitVrLittleEndian,
                 plane: None,

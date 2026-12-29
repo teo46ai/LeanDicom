@@ -799,6 +799,8 @@ pub struct App {
     /// A single file was opened: when the scan ends, the patient and series of that image come to
     /// the front.
     pub(super) wanted_file: Option<PathBuf>,
+    /// Why the wanted file is not shown.
+    pub(super) wanted_refusal: Option<String>,
     /// The open DICOM information text (the image at the time it was opened).
     pub info_text: String,
     /// Outcome of the last copy, without the content.
@@ -1290,6 +1292,7 @@ impl App {
             pick_from: None,
             series_view: 0,
             wanted_file: None,
+            wanted_refusal: None,
             info_text: String::new(),
             info_note: "",
             export_form: None,

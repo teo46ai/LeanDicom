@@ -71,13 +71,35 @@ cine (Space) plays the slices of the phase shown.
 Frames are found through a Basic or Extended Offset Table, or without one when each frame is one
 fragment. Only the frame that is needed is read and decoded.
 
+## Enhanced MR Color
+
+Enhanced MR Color Image Storage (`1.2.840.10008.5.1.4.1.1.4.3`) opens as a stack of slices, with the
+same grouping, order, orientation and scale as Enhanced MR.
+
+| | |
+|---|---|
+| The standard (PS3.3 A.36.4.3, C.8.13.1) | 8 bits unsigned, 3 samples, Planar Configuration 0, Pixel Presentation TRUE_COLOR, and one color space for each compression |
+| Read by LeanDicom | uncompressed RGB; RLE Lossless RGB and YBR_FULL; JPEG-LS `.80` RGB; JPEG 2000 `.90` YBR_RCT and `.91` YBR_ICT; JPEG Baseline YBR_FULL_422 |
+| Not read | every other combination, ICC profiles, a missing shared or per-frame group, near-lossless JPEG-LS, the MPEG and HTJ2K forms |
+
+- The colors are converted to RGB once and shown as they are. There is no window, no gray
+  statistics, no MPR, no projection, no 3D and no analysis window for them.
+- Some files say TRUE_COLOR for the object and MONOCHROME for its frames. The pixels decide what is
+  shown, and the image carries the note "color image whose frames are marked as monochrome".
+- JPEG color samples of 4:2:0 and 4:2:2 are repeated, not smoothed. A program that smooths them shows
+  slightly other colors at sharp edges.
+- One file of this kind, 64 slices in JPEG Baseline, was compared outside this repository with
+  libjpeg-turbo. With color samples repeated on both sides the largest difference of a channel was 3 of
+  255 and 98.8 % of the pixels were equal. With the smoothing of libjpeg-turbo the mean difference was
+  0.84 and the largest 71.
+
 ## Not supported
 
-Legacy Converted Enhanced CT and MR, Enhanced MR Color, Enhanced PET, Enhanced XA and XRF,
-Segmentation, Parametric Map and other classes with functional groups are listed with their name and
+Legacy Converted Enhanced CT and MR, Enhanced PET, Enhanced XA and XRF, Segmentation, Parametric Map and other classes with functional groups are listed with their name and
 the reason. An object of these classes with a single plain monochrome frame is shown with its stored
-values only, with a warning, without geometry and without volume tools. Palette and other color frames, float pixels, Modality LUT and VOI LUT
-sequences are not supported either. ADC maps are shown when the file holds them; they are not computed.
+values only, with a warning, without geometry and without volume tools. Palette and supplemental
+color, color frames in Enhanced CT and Enhanced MR, float pixels, Modality LUT and VOI LUT sequences
+are not supported either. ADC maps are shown when the file holds them; they are not computed.
 
 ## Tests
 
@@ -88,7 +110,8 @@ sequences are not supported either. ADC maps are shown when the file holds them;
 | Frame identity, one header read | `crates/lean-decode/tests/enhanced.rs` |
 | Volume of a phase against its classic twin | `crates/lean-series-volume/tests/enhanced.rs` |
 | Cards and exported files | `crates/lean-viewer/src/catalog/enhanced_tests.rs` |
-| The window: 42 checks read from the pixels on screen | `--enhanced-smoke` |
+| Colors of every encoding, wrong channel order, neighbouring frames, refusals | `crates/lean-dicom/tests/enhanced_color.rs` |
+| The window: 43 checks read from the pixels on screen; 11 for one color file | `--enhanced-smoke FOLDER`, `--enhanced-smoke FILE` |
 | Independent samples written and read with pydicom | `tools/14c/enhanced.py` |
 | Seven deliberate mistakes, each caught by a test | `tools/14c/mutate.py` |
 
@@ -108,6 +131,16 @@ in the cache of the operating system, 512 × 512 at 16 bit. Median / 95th percen
 The first opening of files that the system has not cached takes longer; for 1000 new classic files it
 was 0.7 seconds. Classic series and compressed clips were measured against version 0.1.0 with the same
 method; the differences were within the noise.
+
+Color, 300 slices of 512 × 512 in JPEG Baseline 4:2:0 (a synthetic file of 6 MB), before and after the
+faster decoder of 0.2.1; median of 7 paired runs:
+
+| | Before | 0.2.1 |
+|---|---|---|
+| Jump to a new slice, median / 95th percentile | 2.7 / 3.0 | 1.8 / 2.1 |
+| Last of 20 fast wheel steps | 5.2 | 3.4 |
+| Slices at 30 per second | 29.7 | 29.3 |
+| Compressed bytes read for a frame | 20 500 | 20 500 |
 
 ## Files of real scanners
 
@@ -130,7 +163,7 @@ What came out besides:
 - Siemens marks its diffusion and similar echo-planar frames as `DISTORTED` (Volumetric Properties).
   Such a stack opens in 2D; MPR, projections and 3D stay closed for it and say why.
 - Philips arterial spin labeling keeps label and control apart as an unknown dimension; it opens in 2D.
-- Enhanced MR Color and frames with supplemental color are refused with a message.
+- Enhanced MR Color outside the table above and supplemental color are refused with a message.
 - JPEG Lossless (`.70`, a build option) refuses files whose precision differs from Bits Stored.
 - All of these are MR. The only Enhanced CT tried that this project did not generate is a sample object
   with supplemental color, which is refused. No Enhanced CT of a real scanner has been tried.

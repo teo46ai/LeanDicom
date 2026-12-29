@@ -7,7 +7,7 @@
 The pictures are formulas; names, dates and UIDs are invented. OUT_FOLDER must not exist. Every
 frame of `samples` carries its slice and its group in three gray blocks at the top (base 20: slice,
 slice / 20, group; 20 HU a step from -160 HU), so that a picture on screen says itself which frame it
-is. `verify` reads the files back with pydicom only, applies the calibration of every frame and
+is. The two color objects carry the same digits as colors (`digit_color`). `verify` reads the files back with pydicom only, applies the calibration of every frame and
 compares block, position and group.
 """
 import json
@@ -24,6 +24,7 @@ from pydicom.tag import Tag
 
 ROOT = "1.2.826.0.1.3680043.10.999.143"
 NATIVE, RLE, J2K = "1.2.840.10008.1.2.1", "1.2.840.10008.1.2.5", "1.2.840.10008.1.2.4.90"
+JPEG = "1.2.840.10008.1.2.4.50"
 ECT, EMR = "1.2.840.10008.5.1.4.1.1.2.1", "1.2.840.10008.5.1.4.1.1.4.1"
 CT = "1.2.840.10008.5.1.4.1.1.2"
 EMR_COLOR = "1.2.840.10008.5.1.4.1.1.4.3"
@@ -81,11 +82,12 @@ def save(path, d, arrays, ts, offsets="basic"):
     meta.MediaStorageSOPClassUID, meta.MediaStorageSOPInstanceUID = d.SOPClassUID, d.SOPInstanceUID
     meta.TransferSyntaxUID = ts
     d.file_meta = meta
-    raw = [a.astype("<u2").tobytes() for a in arrays]
     if ts == NATIVE:
-        d.PixelData = b"".join(raw)
+        d.PixelData = b"".join(a.astype("<u2").tobytes() for a in arrays)
     else:
-        if ts == RLE:
+        if isinstance(arrays[0], bytes):
+            frames = arrays
+        elif ts == RLE:
             from pydicom.pixels.encoders import RLELosslessEncoder
             frames = [RLELosslessEncoder.encode(a.astype("<u2"), rows=a.shape[0], columns=a.shape[1], samples_per_pixel=1,
                                                 bits_allocated=16, bits_stored=16, pixel_representation=0,
@@ -200,6 +202,66 @@ def classic(folder, number, name, side, slices, group, enhance):
         save(folder / f"{slices - k:04}.dcm", d, [(f["hu"] - f["intercept"]) // f["slope"]], NATIVE)
 
 
+def digit_color(digit):
+    """Three channels that cannot be exchanged or converted once more without notice."""
+    return 60 + 8 * digit, 200 - 8 * digit, 30
+
+
+def color_picture(side, k, group, slices):
+    """A color map over the gray picture; not symmetric, with the digits as flat color blocks."""
+    hu = picture(side, k, group, slices, 200).astype(np.float32)
+    g = np.clip((hu + 160) / 900, 0, 1)
+    y, x = np.mgrid[:side, :side] / side
+    out = np.stack([255 * g, 255 * g * (1 - x), 255 * g * y], -1)
+    block = side // 8
+    out[:block] = 0
+    for d, digit in enumerate((k % 20, k // 20, group)):
+        out[:block, 2 * d * block:(2 * d + 1) * block] = digit_color(digit)
+    return np.rint(out).astype(np.uint8)
+
+
+def color_map(path, number, name, side, frames, pointers, ts, marked):
+    """Enhanced MR Color. `marked` is the Pixel Presentation of the frame groups."""
+    d = header(EMR_COLOR, number, name, side, "MR")
+    d.SOPInstanceUID = f"{ROOT}.1.{number}.1"
+    d.ImageType, d.PixelPresentation = ["DERIVED", "PRIMARY", "VOLUME", "NONE"], "TRUE_COLOR"
+    d.FrameOfReferenceUID, d.NumberOfFrames = f"{ROOT}.7", len(frames)
+    d.SamplesPerPixel, d.PlanarConfiguration = 3, 0
+    d.BitsAllocated, d.BitsStored, d.HighBit = 8, 8, 7
+    dimensions(d, pointers)
+    d.SharedFunctionalGroupsSequence = Sequence([item(
+        PixelMeasuresSequence=Sequence([item(PixelSpacing=[320 / side] * 2, SliceThickness=2.5, SpacingBetweenSlices=2.5)]),
+        PlaneOrientationSequence=Sequence([item(ImageOrientationPatient=AXIAL)]),
+        MRImageFrameTypeSequence=Sequence([item(FrameType=list(d.ImageType), PixelPresentation=marked,
+                                                VolumetricProperties="VOLUME", VolumeBasedCalculationTechnique="NONE")]))])
+    groups = []
+    for f in frames:
+        content = item(StackID="1", InStackPositionNumber=f["k"] + 1, DimensionIndexValues=f["index"], FrameAcquisitionNumber=1)
+        if "phase" in f:
+            content.TemporalPositionIndex = f["phase"] + 1
+        groups.append(item(FrameContentSequence=Sequence([content]),
+                           PlanePositionSequence=Sequence([item(ImagePositionPatient=list(f["at"]))])))
+    d.PerFrameFunctionalGroupsSequence = Sequence(groups)
+    if ts == JPEG:
+        import io
+
+        from PIL import Image
+        d.PhotometricInterpretation = "YBR_FULL_422"
+        d.LossyImageCompression, d.LossyImageCompressionRatio, d.LossyImageCompressionMethod = "01", "10", "ISO_10918_1"
+        parts = []
+        for f in frames:
+            out = io.BytesIO()
+            Image.fromarray(f["rgb"]).save(out, "JPEG", quality=90, subsampling=2)
+            parts.append(out.getvalue())
+    else:
+        from pydicom.pixels.encoders import RLELosslessEncoder
+        d.PhotometricInterpretation = "RGB"
+        parts = [RLELosslessEncoder.encode(f["rgb"], rows=side, columns=side, samples_per_pixel=3, bits_allocated=8,
+                                           bits_stored=8, pixel_representation=0, photometric_interpretation="RGB",
+                                           planar_configuration=0, number_of_frames=1) for f in frames]
+    save(path, d, parts, ts, "empty" if ts == JPEG else "basic")
+
+
 ENHANCE = [0, 260, 160, 80, 40, 20, 10, 4]
 
 
@@ -255,6 +317,12 @@ def samples(out):
             f = cell(side, k, 12, s, stack=s + 1, orientation=o, index=[s + 1, k + 1])
             planes.append({**f, "at": at(k)})
     enhanced(out / "13-two-stacks" / "a.dcm", EMR, 13, "MR two stacks", side, planes, [(STACK, FRAME_CONTENT), (IN_STACK, FRAME_CONTENT)])
+    maps = [dict(k=k, phase=p, at=(-160.0, -160.0, 100 - 2.5 * k), index=[p + 1, k + 1], rgb=color_picture(side, k, p, 24))
+            for p in range(2) for k in range(24)]
+    random.Random(14).shuffle(maps)
+    color_map(out / "14-color-jpeg" / "a.dcm", 14, "MR color JPEG", side, maps, TIME, JPEG, "MONOCHROME")
+    plain = [dict(k=k, at=(-160.0, -160.0, 100 - 2.5 * k), index=[k + 1], rgb=color_picture(side, k, 0, 12)) for k in range(12)]
+    color_map(out / "15-color-rle" / "a.dcm", 15, "MR color RLE", side, plain, [(IN_STACK, FRAME_CONTENT)], RLE, "TRUE_COLOR")
 
 
 def bench(out, side, slices, count, form, coding="native"):
@@ -281,11 +349,22 @@ def verify(folder):
             pixels = np.stack([decode(b) for b in generate_frames(d.PixelData, number_of_frames=int(d.NumberOfFrames),
                                extended_offsets=(d.ExtendedOffsetTable, d.ExtendedOffsetTableLengths))])
         else:
-            pixels = d.pixel_array.reshape(-1, side, side)
+            pixels = d.pixel_array.reshape(-1, side, side, d.SamplesPerPixel)
+            if d.SamplesPerPixel == 3 and "YBR" in d.PhotometricInterpretation:
+                from pydicom.pixels import pixel_array
+                pixels = pixel_array(path)
+            if d.SamplesPerPixel == 1:
+                pixels = pixels[..., 0]
         for i, g in enumerate(d.PerFrameFunctionalGroupsSequence):
-            t = g.PixelValueTransformationSequence[0]
-            hu = pixels[i].astype(float) * float(t.RescaleSlope) + float(t.RescaleIntercept)
-            digits = [round((hu[block // 2, 2 * n * block + block // 2] + 160) / 20) for n in range(3)]
+            at = [(block // 2, 2 * n * block + block // 2) for n in range(3)]
+            if d.SamplesPerPixel == 3:
+                digits = [round((int(pixels[i][a][0]) - 60) / 8) for a in at]
+                if any(abs(int(v) - w) > 3 for a, n in zip(at, digits) for v, w in zip(pixels[i][a], digit_color(n))):
+                    wrong.append((path.parent.name, i, "color"))
+            else:
+                t = g.PixelValueTransformationSequence[0]
+                hu = pixels[i].astype(float) * float(t.RescaleSlope) + float(t.RescaleIntercept)
+                digits = [round((hu[a] + 160) / 20) for a in at]
             content = g.FrameContentSequence[0]
             seen += 1
             ok = digits[0] + 20 * digits[1] == content.InStackPositionNumber - 1

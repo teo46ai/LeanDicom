@@ -130,6 +130,7 @@ fn object_of(s: &lean_index::model::StackSignature) -> Object {
         Some("1.2.840.10008.5.1.4.1.1.4") => "MR Image",
         Some("1.2.840.10008.5.1.4.1.1.2.1") => "Enhanced CT",
         Some("1.2.840.10008.5.1.4.1.1.4.1") => "Enhanced MR",
+        Some(lean_dicom::enhanced::ENHANCED_MR_COLOR) => "Enhanced MR Color",
         Some(_) => "other",
         None => "not specified",
     };
@@ -196,6 +197,7 @@ impl Stack {
                             | "US calibration not applied (pixels)"
                             | "frame limit exceeded"
                             | REAL_WORLD
+                            | lean_index::model::COLOR_MARKED_GRAY
                             | STORED_ONLY
                     )
             })
@@ -313,6 +315,37 @@ pub struct Catalog {
     pub counts: Counts,
     /// The reason if the scan did not complete: the list is not final.
     pub partial: Option<&'static str>,
+}
+
+/// Every fixed reason why pixels are not shown, the most frequent first and with its number of files
+/// if there are several. Only for `file`, or for the whole index.
+pub fn refusals(index: &lean_index::StudyIndex, file: Option<&std::path::Path>) -> Option<String> {
+    let mut files: std::collections::BTreeMap<&str, std::collections::BTreeSet<u32>> =
+        Default::default();
+    for c in index.candidates() {
+        if c.class != lean_index::StackClass::UnsupportedPixels {
+            continue;
+        }
+        for i in &c.instances {
+            let hit = file.is_none_or(|f| index.source(i.source).is_some_and(|s| *s.path == *f));
+            if hit {
+                let known = !c.refusals.is_empty();
+                for why in c.refusals.iter().copied().chain(
+                    (!known).then_some("the pixel format or the compression is not supported"),
+                ) {
+                    files.entry(why).or_default().insert(i.source.0);
+                }
+            }
+        }
+    }
+    let mut all: Vec<_> = files.into_iter().map(|(why, n)| (n.len(), why)).collect();
+    all.sort_by_key(|&(n, why)| (std::cmp::Reverse(n), why));
+    let several = file.is_none() && all.iter().map(|a| a.0).sum::<usize>() > 1;
+    let text = |&(n, why): &(usize, &str)| match several {
+        true => format!("{why} ({n} {})", if n == 1 { "file" } else { "files" }),
+        false => why.to_string(),
+    };
+    (!all.is_empty()).then(|| all.iter().map(text).collect::<Vec<_>>().join("; "))
 }
 
 #[cfg(test)]
@@ -1175,7 +1208,10 @@ fn notes(
         StackClass::UnsupportedPixels => {
             // A class with functional groups says itself why it is not shown.
             let class = c.signature.sop_class.as_deref();
-            out.extend(lean_dicom::enhanced::unsupported_class(class));
+            if c.refusals.is_empty() {
+                out.extend(lean_dicom::enhanced::unsupported_class(class));
+            }
+            out.extend(&c.refusals);
             out.push("unsupported pixel format");
             out.extend(build_hint(&c.signature));
         }
@@ -1204,6 +1240,7 @@ fn notes(
     }
     if let Some(g) = &c.group {
         out.extend(g.refused);
+        out.extend(g.note);
         if g.real_world_mapping {
             out.push(REAL_WORLD);
         }

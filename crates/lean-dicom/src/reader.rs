@@ -309,7 +309,7 @@ impl<B: Backend> DicomReader<B> {
         if len != meta.file.file_size {
             return Err(DicomError::InvalidDicom(InvalidReason::FileChanged));
         }
-        if meta.color_route() && meta.enhanced.is_none() {
+        if meta.color_route() {
             return self.decode_color(source, len, meta, frame, control);
         }
         meta.multiframe_support()
@@ -403,16 +403,16 @@ impl<B: Backend> DicomReader<B> {
         if let Some(Err(why)) = meta.enhanced_support() {
             return Err(DicomError::UnsupportedMultiframeProfile(why));
         }
+        // A color photometric interpretation has its own narrow profile and its own codec choice.
+        if meta.color_route() && meta.image.is_some_and(|d| d.number_of_frames == 1) {
+            return self.decode_color(source, len, meta, 0, control);
+        }
         let codestream = meta.file.transfer_syntax.pixel_codec();
         if meta.enhanced.is_some()
             && meta.file.pixel_data.is_some_and(|p| p.length.is_none())
             && !codestream.is_some_and(PixelCodec::codestream)
         {
             return self.decode_enhanced(source, len, meta, 0, control);
-        }
-        // A color photometric interpretation has its own narrow profile and its own codec choice.
-        if meta.color_route() && meta.image.is_some_and(|d| d.number_of_frames == 1) {
-            return self.decode_color(source, len, meta, 0, control);
         }
         let ts = meta.file.transfer_syntax;
         let codec = ts

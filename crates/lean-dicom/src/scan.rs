@@ -98,6 +98,25 @@ struct Scanner<'a, R: Read + Seek> {
 }
 
 /// One data element header; the position of the scanner is at its value.
+/// Sequences of the top level that the metadata model asks for.
+pub(crate) const ASKED: [TagId; 8] = [
+    TagId(0x0018, 0x6011), // Sequence of Ultrasound Regions
+    TagId(0x0020, 0x9222), // Dimension Index
+    TagId(0x0028, 0x3000), // Modality LUT
+    TagId(0x0028, 0x3010), // VOI LUT
+    TagId(0x0028, 0x6100), // Mask Subtraction
+    TagId(0x2050, 0x0010), // Presentation LUT
+    TagId(0x5200, 0x9229), // Shared Functional Groups
+    TagId(0x5200, 0x9230), // Per-Frame Functional Groups
+];
+
+/// Private elements and the other sequences are walked and checked here, but the back end does not
+/// get them: they are most of a real header and nothing asks for them. With implicit VR a sequence
+/// is not recognised and stays.
+fn unread(id: TagId, vr: Option<[u8; 2]>) -> bool {
+    id.0 & 1 == 1 || (vr == Some(*b"SQ") && !ASKED.contains(&id))
+}
+
 #[derive(Clone, Copy)]
 struct Element {
     id: TagId,
@@ -462,6 +481,9 @@ impl<R: Read + Seek> Scanner<'_, R> {
             };
             if !(top && self.capture(element, container_end, depth, header_offset)?) {
                 self.skip_value(element, container_end, depth)?;
+                if top && unread(id, vr) {
+                    self.groups.leave_out(header_offset, self.pos);
+                }
             }
             // Once the value is consumed: the budget is also applied at the end of the file or
             // container (otherwise the last element could carry a value exceeding the budget).

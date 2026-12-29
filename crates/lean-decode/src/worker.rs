@@ -186,7 +186,8 @@ pub(crate) fn decode(
         // A color frame with its own verified layout; the payload is the decoded RGB bytes (not raw
         // × 3/2).
         let format = if meta.color_route() {
-            meta.color_support()
+            // frame_view deliberately drops the functional groups. Check the original object.
+            head.color_support()
                 .and_then(|l| PixelFormat::color(desc.rows, desc.columns, l, &cfg.read_limits))
         } else {
             PixelFormat::from_descriptor(&desc, &cfg.read_limits)

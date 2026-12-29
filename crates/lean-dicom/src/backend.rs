@@ -33,7 +33,8 @@ pub trait Dataset {
 pub trait Backend {
     type Data: Dataset;
     /// `stream` holds the bytes from the start of the file (preamble included) up to the PixelData
-    /// header; the backend sees nothing beyond this limit.
+    /// header, without private elements and without sequences the metadata model does not ask for;
+    /// the backend sees nothing beyond this limit.
     fn read_header<R: Read>(&self, stream: R) -> Result<Self::Data>;
 }
 
@@ -100,6 +101,7 @@ impl Dataset for DicomRsData {
     }
 
     fn has_sequence_items(&self, t: TagId) -> bool {
+        debug_assert!(crate::scan::ASKED.contains(&t), "{t:?} is left out");
         self.0
             .get(tag(t))
             .and_then(|e| e.items())

@@ -24,8 +24,15 @@ MISTAKES = [
     ("volume takes the first frame", V + "build.rs", "Arc::clone(&s.path), s.frame,", "Arc::clone(&s.path), 0 * s.frame,"),
     ("incomplete object accepted as whole", I + "enhanced.rs", "fn whole(items: &[Collected], files: &[Vec<usize>]) -> Result<(), (&'static str, bool)> {",
      "fn whole(items: &[Collected], files: &[Vec<usize>]) -> Result<(), (&'static str, bool)> {\n    if files.len() < 99 { return Ok(()); }"),
+    ("color of the first frame for all", D + "reader.rs", "decode_color(source, len, meta, frame, control)", "decode_color(source, len, meta, 0 * frame, control)"),
+    ("color converted twice", D + "jpeg_color.rs", "        ybr_in_place(&mut out, control.cancelled)?;\n", "        ybr_in_place(&mut out, control.cancelled)?;\n" * 2),
+    ("color not converted", D + "jpeg_color.rs", "        ybr_in_place(&mut out, control.cancelled)?;\n", "        let _ = ybr_in_place;\n"),
+    ("chroma samples exchanged", D + "color.rs", "    let cb = i32::from(cb) - 128;\n    let cr = i32::from(cr) - 128;\n    [KR", "    let (cb, cr) = (i32::from(cr) - 128, i32::from(cb) - 128);\n    [KR"),
+    ("color space not tied to the compression", D + "color.rs", "if !stated {", "if !stated && planar {"),
+    ("left out elements taken for frame groups", D + "metadata.rs", "groups.found", "!groups.ranges.is_empty()"),
 ]
-TESTS = ["-p", "lean-dicom", "-p", "lean-index", "-p", "lean-decode", "-p", "lean-series-volume", "--test", "enhanced"]
+TESTS = ["-p", "lean-dicom", "-p", "lean-index", "-p", "lean-decode", "-p", "lean-series-volume", "--test", "enhanced", "--test", "enhanced_color",
+         "--test", "left_out", "--features", "lean-dicom/jpeg-color,lean-dicom/jpeg-ls,lean-dicom/jpeg-2000"]
 
 
 def run(copy):

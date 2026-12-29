@@ -66,18 +66,38 @@ pub fn image_plane(meta: &DicomMetadata) -> Result<ImagePlane> {
 }
 
 impl DicomMetadata {
+    /// Why the pixels are not shown, as one fixed sentence without any value of the file. `None`:
+    /// they are shown, or the reason is only the pixel format or the compression.
+    pub fn refusal(&self, limits: &crate::limits::ReadLimits) -> Option<&'static str> {
+        if self.capabilities(limits).pixel_displayable {
+            return None;
+        }
+        if self.color_route() && self.enhanced.is_none() {
+            return self
+                .color_support()
+                .err()
+                .map(|e| crate::color::refusal_text(&e));
+        }
+        match self.enhanced_support() {
+            Some(result) => Some(result.err().unwrap_or("the image is too large")),
+            None => crate::enhanced::unsupported_class(
+                self.identity.sop_class_uid.as_ref().map(|u| u.as_str()),
+            ),
+        }
+    }
+
     pub fn capabilities(&self, limits: &crate::limits::ReadLimits) -> Capabilities {
         let color = self.color_route();
         let displayable = self.image.is_some_and(|d| {
-            if let Some(support) = self.enhanced_support() {
-                return support.is_ok() && PixelFormat::from_descriptor(&d, limits).is_ok();
-            }
             if color {
                 // Narrow color profile; the size limits are the same as for decoding.
                 return self
                     .color_support()
                     .and_then(|l| PixelFormat::color(d.rows, d.columns, l, limits))
                     .is_ok();
+            }
+            if let Some(support) = self.enhanced_support() {
+                return support.is_ok() && PixelFormat::from_descriptor(&d, limits).is_ok();
             }
             (d.number_of_frames == 1 || self.multiframe_support().is_ok())
                 && self.file.pixel_data.is_some_and(|p| {

@@ -186,6 +186,8 @@ pub struct StackCandidate {
     pub clip: Option<ClipHead>,
     /// Only for frames of Enhanced CT and MR objects.
     pub group: Option<GroupInfo>,
+    /// Why the pixels are not shown: every different reason of the members, sorted.
+    pub refusals: Vec<&'static str>,
 }
 
 /// What separates the groups of one Enhanced object.
@@ -226,6 +228,9 @@ pub struct Axis {
     pub values: Vec<AxisValue>,
 }
 
+/// The object states TRUE_COLOR, its frame groups MONOCHROME; the pixels are color.
+pub const COLOR_MARKED_GRAY: &str = "color image whose frames are marked as monochrome";
+
 /// Place of a candidate among the groups of its Enhanced object.
 #[derive(Debug, Clone, PartialEq)]
 pub struct GroupInfo {
@@ -239,6 +244,8 @@ pub struct GroupInfo {
     pub at: Box<[u16]>,
     /// Why this group gives no volume although its geometry may be regular.
     pub refused: Option<&'static str>,
+    /// Something the user should know about the pixels. It does not change the classification.
+    pub note: Option<&'static str>,
     /// A Real World Value Mapping exists and is not applied.
     pub real_world_mapping: bool,
     /// Frames of the object, over all its groups and files.

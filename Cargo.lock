@@ -976,7 +976,7 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "lean-decode"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lean-dicom",
  "lean-index",
@@ -986,7 +986,7 @@ dependencies = [
 
 [[package]]
 name = "lean-dicom"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "dicom-core",
  "dicom-dictionary-std",
@@ -1000,11 +1000,11 @@ dependencies = [
 
 [[package]]
 name = "lean-geometry"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "lean-gpu"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lean-decode",
  "lean-dicom",
@@ -1020,7 +1020,7 @@ dependencies = [
 
 [[package]]
 name = "lean-index"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lean-dicom",
  "lean-geometry",
@@ -1029,26 +1029,26 @@ dependencies = [
 
 [[package]]
 name = "lean-jpeg-baseline"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "lean-jpeg-ll"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "lean-jpeg-ls"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "lean-jpeg2000"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "hayro-jpeg2000",
 ]
 
 [[package]]
 name = "lean-mpr"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lean-geometry",
  "lean-pixel",
@@ -1059,11 +1059,11 @@ dependencies = [
 
 [[package]]
 name = "lean-pixel"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "lean-platform-windows"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lean-resources",
  "windows",
@@ -1071,7 +1071,7 @@ dependencies = [
 
 [[package]]
 name = "lean-render"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lean-decode",
  "lean-dicom",
@@ -1082,11 +1082,11 @@ dependencies = [
 
 [[package]]
 name = "lean-resources"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "lean-series-volume"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lean-decode",
  "lean-dicom",
@@ -1100,14 +1100,14 @@ dependencies = [
 
 [[package]]
 name = "lean-update"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lean-platform-windows",
 ]
 
 [[package]]
 name = "lean-viewer"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "egui",
  "egui-wgpu",
@@ -1130,7 +1130,7 @@ dependencies = [
 
 [[package]]
 name = "lean-volume"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lean-geometry",
  "lean-resources",

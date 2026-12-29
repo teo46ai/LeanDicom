@@ -1,5 +1,14 @@
 # Release Notes
 
+## 0.2.1 (not released)
+
+**For education, research, and software development. Not for clinical use.**
+
+- Enhanced MR Color objects open as slices in color, 2D only. The encodings and the limits are in
+  [ENHANCED.md](ENHANCED.md#enhanced-mr-color).
+- When nothing can be shown, the message says why.
+- Color JPEG Baseline frames and folders with long DICOM headers are read faster.
+
 ## 0.2.0 (2026-12-27)
 
 **For education, research, and software development. Not for clinical use.**

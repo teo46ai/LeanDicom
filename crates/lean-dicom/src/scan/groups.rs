@@ -192,10 +192,23 @@ pub struct Groups {
     /// Items of the Per-Frame Functional Groups Sequence, in frame order.
     pub frames: Vec<Record>,
     pub dimensions: Vec<Dimension>,
-    /// File ranges (element header to end of value) of the two sequences.
+    /// Ascending file ranges (element header to end of value) the back end does not get: the two
+    /// sequences and what nothing asks for.
     pub(crate) ranges: Vec<(u64, u64)>,
+    /// One of the two sequences was read.
+    pub(crate) found: bool,
     /// The Dimension Index Sequence cannot be read as such.
     pub(crate) bad_dimensions: bool,
+}
+
+impl Groups {
+    /// Neighbouring elements become one range.
+    pub(super) fn leave_out(&mut self, from: u64, to: u64) {
+        match self.ranges.last_mut() {
+            Some(last) if last.1 == from => last.1 = to,
+            _ => self.ranges.push((from, to)),
+        }
+    }
 }
 
 macro_rules! fields {
@@ -562,7 +575,8 @@ impl<R: Read + Seek> Scanner<'_, R> {
         self.budget()?;
         self.group_bytes += self.pos - start;
         self.in_groups = None;
-        self.groups.ranges.push((header, self.pos));
+        self.groups.leave_out(header, self.pos);
+        self.groups.found = true;
         if element.id == SHARED {
             self.groups.shared = records;
         } else {

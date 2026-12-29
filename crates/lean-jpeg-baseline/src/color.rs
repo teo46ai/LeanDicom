@@ -9,10 +9,10 @@
 //! filter). Each block is therefore written straight to its place: no component plane and no second
 //! frame is kept, for separate scans too.
 
+use crate::idct;
 use crate::syntax::{
     Bits, Huffman, MAX_COMPRESSED, MAX_SIDE, Quant, Reject, Tables, be16, block, dht, dqt, segment,
 };
-use crate::{ZIGZAG, idct};
 use Reject::{Corrupt, Limit, Unsupported};
 
 /// What the headers up to the first scan say.
@@ -373,7 +373,7 @@ fn scan(
                     for bx in 0..h {
                         coef.fill(0);
                         block::<true>(&mut bits, c.dc, c.ac, &mut c.pred, &mut coef)?;
-                        let px = samples(basis, &coef, &c.quant);
+                        let px = idct::samples(basis, &coef, &c.quant);
                         put(frame, c, mx * h + bx, my * v + by, &px, out);
                     }
                 }
@@ -383,26 +383,26 @@ fn scan(
     Ok(r.pos + bits.end_of_scan()?)
 }
 
-/// Inverse quantization and transform of one block.
-fn samples(basis: &idct::Basis, coef: &[i32; 64], quant: &[u16; 64]) -> [u8; 64] {
-    if coef[1..].iter().all(|&c| c == 0) {
-        return [idct::dc_only(basis, (coef[0] * i32::from(quant[0])) as f32); 64];
-    }
-    let mut s = [0f32; 64];
-    for (k, &c) in coef.iter().enumerate() {
-        if c != 0 {
-            s[usize::from(ZIGZAG[k])] = (c * i32::from(quant[k])) as f32;
-        }
-    }
-    let mut px = [0u8; 64];
-    idct::block(basis, &s, &mut px);
-    px
-}
-
 /// Writes block (`bx`, `by`) of a component over the pixels it covers; what lies outside the image
 /// is dropped.
 fn put(f: &Frame, c: &Channel<'_>, bx: usize, by: usize, px: &[u8; 64], out: &mut [u8]) {
-    let (fx, fy) = (c.part.fx, c.part.fy);
+    // The place in the pixel is fixed at compile time: this is the innermost loop of the decoder.
+    match c.index {
+        0 => put_at::<0>(f, c.part, bx, by, px, out),
+        1 => put_at::<1>(f, c.part, bx, by, px, out),
+        _ => put_at::<2>(f, c.part, bx, by, px, out),
+    }
+}
+
+fn put_at<const I: usize>(
+    f: &Frame,
+    part: Component,
+    bx: usize,
+    by: usize,
+    px: &[u8; 64],
+    out: &mut [u8],
+) {
+    let (fx, fy) = (part.fx, part.fy);
     let (x0, y0) = (bx * 8 * fx, by * 8 * fy);
     if x0 >= f.width || y0 >= f.height {
         return;
@@ -414,11 +414,21 @@ fn put(f: &Frame, c: &Channel<'_>, bx: usize, by: usize, px: &[u8; 64], out: &mu
         let to = out[start..start + cols * 3].as_chunks_mut::<3>().0;
         if fx == 1 {
             for (t, &s) in to.iter_mut().zip(from) {
-                t[c.index] = s;
+                t[I] = s;
+            }
+        } else if fx == 2 {
+            let (pairs, rest) = to.as_chunks_mut::<2>();
+            for (p, &s) in pairs.iter_mut().zip(from) {
+                p[0][I] = s;
+                p[1][I] = s;
+            }
+            // An odd width ends in the middle of a sample.
+            if let (Some(t), Some(&s)) = (rest.first_mut(), from.get(pairs.len())) {
+                t[I] = s;
             }
         } else {
             for (x, t) in to.iter_mut().enumerate() {
-                t[c.index] = from[x / fx];
+                t[I] = from[x / fx];
             }
         }
     }

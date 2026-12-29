@@ -319,8 +319,8 @@ impl Object {
         let mut meta = Vec::new();
         write(&mut meta, (2, 1), &Val::Bytes("OB", vec![0, 1]), explicit);
         for (t, v) in [
-            ((2, 2), text("UI", ENHANCED_CT)),
-            ((2, 3), text("UI", format!("{ROOT}.1"))),
+            ((2, 2), top[&(0x08, 0x16)].clone()),
+            ((2, 3), top[&(0x08, 0x18)].clone()),
             ((2, 0x10), text("UI", &self.transfer_syntax)),
             ((2, 0x12), text("UI", format!("{ROOT}.0"))),
         ] {

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.1 (not released)
+
+### Added
+
+- Enhanced MR Color objects open as slices in color: uncompressed, RLE Lossless, JPEG Baseline, JPEG-LS
+  and JPEG 2000 in the combinations the standard names. 2D only.
+- When a file or a folder has no image that can be shown, the message gives the reason; for a folder
+  with several reasons, the number of files for each.
+
+### Faster
+
+- Color JPEG Baseline frames decode in 54 % of the time at 512 × 512, with the same bytes.
+- Folders of files with many private elements and sequences are indexed in about three quarters of the
+  time. Files with short headers take as long as before.
+
 ## 0.2.0 (2026-12-27)
 
 ### Added

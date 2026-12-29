@@ -5,7 +5,7 @@
 //! into the metadata of an equivalent single image; geometry, calibration and window code then has
 //! one path for classic and Enhanced images.
 //!
-//! Only these two SOP classes are read this way. Legacy Converted Enhanced CT/MR, Enhanced MR Color,
+//! Enhanced MR Color shares the frame table but uses a narrow color profile. Legacy Converted CT/MR,
 //! PET, Enhanced XA and others have their own IODs: their functional groups are not applied.
 
 use crate::error::{Result, TagId};
@@ -21,8 +21,10 @@ use crate::transfer_syntax::PixelCodec;
 pub const ENHANCED_CT: &str = "1.2.840.10008.5.1.4.1.1.2.1";
 pub const ENHANCED_MR: &str = "1.2.840.10008.5.1.4.1.1.4.1";
 
+pub const ENHANCED_MR_COLOR: &str = "1.2.840.10008.5.1.4.1.1.4.3";
+
 /// Objects with functional groups that are known but not supported.
-const OTHER_CLASSES: [(&str, &str); 14] = [
+const OTHER_CLASSES: [(&str, &str); 13] = [
     (
         "1.2.840.10008.5.1.4.1.1.2.2",
         "Legacy Converted Enhanced CT is not supported",
@@ -30,10 +32,6 @@ const OTHER_CLASSES: [(&str, &str); 14] = [
     (
         "1.2.840.10008.5.1.4.1.1.4.4",
         "Legacy Converted Enhanced MR is not supported",
-    ),
-    (
-        "1.2.840.10008.5.1.4.1.1.4.3",
-        "Enhanced MR Color is not supported",
     ),
     (
         "1.2.840.10008.5.1.4.1.1.4.2",
@@ -81,7 +79,7 @@ const OTHER_CLASSES: [(&str, &str); 14] = [
     ),
 ];
 
-/// Why an object with functional groups is out of scope; `None` for the two supported classes and
+/// Why an object with functional groups is out of scope; `None` for supported classes and
 /// for a class this program does not know by name.
 pub fn unsupported_class(sop_class: Option<&str>) -> Option<&'static str> {
     let uid = sop_class?.trim();
@@ -95,6 +93,7 @@ pub fn unsupported_class(sop_class: Option<&str>) -> Option<&'static str> {
 pub enum EnhancedKind {
     Ct,
     Mr,
+    MrColor,
 }
 
 /// One part of an object that was split for transfer (C.7.6.16.1.3).
@@ -146,6 +145,7 @@ impl Enhanced {
         let kind = match sop_class?.as_str().trim() {
             ENHANCED_CT => EnhancedKind::Ct,
             ENHANCED_MR => EnhancedKind::Mr,
+            ENHANCED_MR_COLOR => EnhancedKind::MrColor,
             _ => return None,
         };
         let mut shared = groups.shared.into_iter();
@@ -159,11 +159,32 @@ impl Enhanced {
         } else {
             None
         };
+        let first_missing = first.is_none();
         let shared = first.unwrap_or_default();
         // Frame Content may not be shared (tables A.36-2 and A.38-2): one index for all frames says
         // nothing about any of them.
         let color = |v: Option<&str>| matches!(v, Some("COLOR" | "MIXED" | "TRUE_COLOR"));
         let refusal = refusal.or_else(|| {
+            if kind == EnhancedKind::MrColor {
+                // Some objects declare MONOCHROME in their MR frame type.
+                // Decode only the verified three-component profile. Surface the discrepancy
+                // on the affected group and keep it out of scalar volume tools.
+                if object.presentation.as_deref().map(str::trim) != Some("TRUE_COLOR") {
+                    return Some("Enhanced MR Color requires TRUE_COLOR presentation");
+                }
+                if first_missing || groups.frames.is_empty() {
+                    return Some("Enhanced MR Color needs shared and per-frame groups");
+                }
+                let unsupported = |r: &Record| {
+                    r.presentation
+                        .as_deref()
+                        .is_some_and(|v| !matches!(v.trim(), "TRUE_COLOR" | "MONOCHROME"))
+                };
+                if unsupported(&shared) || groups.frames.iter().any(unsupported) {
+                    return Some("unsupported Enhanced MR Color frame presentation");
+                }
+                return None;
+            }
             (color(object.presentation.as_deref().map(str::trim))
                 || color(shared.presentation.as_deref()))
             .then_some("supplemental color is not supported")
@@ -411,6 +432,12 @@ impl DicomMetadata {
             return Err(why);
         }
         let d = self.image.ok_or("no image pixel module")?;
+        if e.kind == EnhancedKind::MrColor {
+            return match self.color_support() {
+                Ok(_) => Ok(()),
+                Err(e) => Err(crate::color::refusal_text(&e)),
+            };
+        }
         if d.samples_per_pixel != 1
             || !matches!(
                 d.photometric,
@@ -423,6 +450,7 @@ impl DicomMetadata {
         let bits = match e.kind {
             EnhancedKind::Ct => d.bits_allocated == 16,
             EnhancedKind::Mr => matches!(d.bits_allocated, 8 | 16),
+            EnhancedKind::MrColor => false,
         };
         if !bits {
             return Err("this bit depth is not supported");

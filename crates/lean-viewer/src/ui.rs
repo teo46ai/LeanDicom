@@ -4092,6 +4092,7 @@ fn draw_pane(
                 "frame limit exceeded" => "frame limit",
                 crate::catalog::REAL_WORLD => "no real world values",
                 crate::catalog::STORED_ONLY => "stored values only",
+                lean_index::model::COLOR_MARKED_GRAY => "color marked as gray",
                 w if stack.and_then(|s| s.group.as_ref()?.refused) == Some(w) => "uncertain group",
                 other => other,
             }
