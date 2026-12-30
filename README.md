@@ -14,7 +14,8 @@
 [![Download for Windows](https://img.shields.io/badge/Download_for_Windows-portable_ZIP,_64_bit-0078D4?style=for-the-badge)](https://github.com/teo46ai/LeanDicom/releases/latest)
 
 [Quick Start](#quick-start) · [Features](#features) · [What It Opens](#what-it-opens) ·
-[Limitations](#known-limitations) · [Development](#development) · [Contributing](CONTRIBUTING.md)
+[Limitations](#known-limitations) · [Development](#development) · [Contributing](CONTRIBUTING.md) ·
+[Projects We Use](#projects-we-use)
 
 <a href="docs/images/cinematic-render.png"><img src="docs/images/cinematic-render.png" width="820" alt="Cinematic Render: CT of a torso under soft light, on the left with soft tissue, on the right the bones only"></a>
 
@@ -177,9 +178,10 @@ More in [docs/PRIVACY.md](docs/PRIVACY.md) and [SECURITY.md](SECURITY.md).
 - Not validated clinically. Measurements, reconstructions and renderings may contain errors.
 - Cinematic Render, Vessel Analysis, Virtual Endoscopy and the optional JPEG decoders are
   experimental. They have been checked with synthetic phantoms only; no real scanner file has
-  been used to validate them.
-- No PACS, no DICOMweb, no DICOMDIR, no printing, no reports, no structured reports,
-  segmentations or presentation states.
+  been used to validate them. Volumetry is experimental too: small lung tumors and structures that
+  touch others often need corrections by hand ([results](docs/VOLUMETRY_VALIDATION.md)).
+- No PACS, no DICOMweb, no DICOMDIR, no printing, no reports, no structured reports
+  and no presentation states. DICOM Segmentation opens in Volumetry only.
 - Series with irregular spacing, mixed orientation or missing slices are shown in 2D; volume
   views are refused for them, with the reason.
 - English interface only.
@@ -247,3 +249,49 @@ The data is in [CITATION.cff](CITATION.cff), for example:
 DICOM® is the registered trademark of the National Electrical Manufacturers Association for its
 Standards publications relating to digital communications of medical information. LeanDicom is
 not affiliated with, or endorsed by, NEMA.
+
+## Projects We Use
+
+LeanDicom stands on the work of others. Thank you to everyone behind these projects. None of them endorses LeanDicom.
+
+### In the program
+
+| Project | What it does here | License |
+|---|---|---|
+| [DICOM-rs](https://github.com/Enet4/dicom-rs) | Reads the structure and the attributes of DICOM files. Its attribute dictionary is adapted from [DCMTK](https://github.com/DCMTK/dcmtk). | MIT or Apache-2.0; DCMTK notice |
+| [egui](https://github.com/emilk/egui) | Windows, panels, buttons and dialogs | MIT or Apache-2.0 |
+| [winit](https://github.com/rust-windowing/winit) | Opens the windows; mouse and keyboard | Apache-2.0 |
+| [wgpu](https://github.com/gfx-rs/wgpu) | Draws images, 3D and Cinematic Render on the graphics adapter, through DirectX 12 or Vulkan | MIT or Apache-2.0 |
+| [hayro-jpeg2000](https://github.com/LaurenzV/hayro) | Decodes JPEG 2000 | Apache-2.0 or MIT |
+| [windows-rs](https://github.com/microsoft/windows-rs) | Windows functions: file dialogs, clipboard, download and signature check of updates | MIT or Apache-2.0 |
+| [Fontations](https://github.com/googlefonts/fontations) and [Vello](https://github.com/linebender/vello) | Text, through egui | MIT or Apache-2.0 |
+| [Rust](https://github.com/rust-lang/rust) | Language and standard library | MIT or Apache-2.0 |
+
+Two small pieces of published work are in the shaders of Cinematic Render: the random numbers of
+[PCG](https://www.pcg-random.org) (Melissa O'Neill, Apache-2.0 or MIT) and the
+[film curve](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/) of Krzysztof Narkowicz
+(CC0 or MIT).
+
+These are the direct building blocks. The [full list](docs/licenses/THIRD_PARTY_NOTICES-windows-exe.md) has every
+package in the Windows program with its license text.
+
+### For testing only
+
+Not part of the program or its download. They show whether LeanDicom gets the same result as other software.
+
+| Project | What we compare with it |
+|---|---|
+| [pydicom](https://github.com/pydicom/pydicom) and [NumPy](https://github.com/numpy/numpy) | Attributes, pixel values and positions; writing test files |
+| [CharLS](https://github.com/team-charls/charls), through [pyjpegls](https://github.com/pydicom/pyjpegls) | JPEG-LS |
+| [OpenJPEG](https://github.com/uclouvain/openjpeg), through [pylibjpeg-openjpeg](https://github.com/pydicom/pylibjpeg-openjpeg) | JPEG 2000 |
+| [pylibjpeg-libjpeg](https://github.com/pydicom/pylibjpeg-libjpeg) and [Pillow](https://github.com/python-pillow/Pillow) | The other JPEG formats |
+| [highdicom](https://github.com/ImagingDataCommons/highdicom), [NiBabel](https://github.com/nipy/nibabel), [ITK](https://github.com/InsightSoftwareConsortium/ITK) and [3D Slicer](https://github.com/Slicer/Slicer) | Segmentations saved by Volumetry, as DICOM or NIfTI |
+
+### Public test data
+
+Used on the development computer; not in this repository or in the download.
+
+| Data | What for |
+|---|---|
+| dcm_qa: [enh](https://github.com/neurolabusc/dcm_qa_enh), [canon_enh](https://github.com/neurolabusc/dcm_qa_canon_enh), [xa30](https://github.com/neurolabusc/dcm_qa_xa30), [philips_enh](https://github.com/neurolabusc/dcm_qa_philips_enh) | Enhanced MR files of Canon, Philips and Siemens scanners |
+| [Medical Segmentation Decathlon](https://doi.org/10.1038/s41467-022-30695-9) (Antonelli et al. 2022, CC BY-SA 4.0) | Seven CT cases with borders drawn by experts, to judge Volumetry |

@@ -97,7 +97,7 @@ within 40 touches. A person would draw outlines instead, so this does not say ho
 
 ## Images of people
 
-Cases of the [Medical Segmentation Decathlon](https://medicaldecathlon.com) (CC BY-SA 4.0, Antonelli et al. 2022) with
+Cases of the [Medical Segmentation Decathlon](http://medicaldecathlon.com) (CC BY-SA 4.0, Antonelli et al. 2022) with
 the borders that experts drew: the four smallest files of the spleen task, the three smallest of the lung tumor task.
 Seven cases are a trial, not a study. The data are not part of this repository; `tools/14d/open_data.py` fetches them.
 Nothing was tuned on them.

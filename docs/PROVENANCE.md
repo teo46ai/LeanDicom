@@ -31,6 +31,7 @@ search for notices and markers does not prove that no unmarked copy exists.
 | `cinematic_film.wgsl`, `curve` | Fitted film curve | K. Narkowicz, [ACES filmic tone mapping curve](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/), CC0 or MIT |
 | `cinematic.wgsl` | Free-flight sampling with a majorant (Woodcock tracking), ratio tracking, Henyey-Greenstein phase function, GGX highlights, turning a direction to a normal with two reflections | Methods from the literature; own code |
 | `cinematic_film.wgsl` | Edge-avoiding à-trous filter | Method from the literature; own code |
+| `lean-volumetry` | Minimum cut, GrowCut, live wire, blending of distance fields, surface nets, Crofton's formula | Methods from the literature, named in [SEGMENTATION_ALGORITHMS.md](SEGMENTATION_ALGORITHMS.md); own code |
 
 ## Checking it yourself
 
